@@ -96,7 +96,6 @@ class HandleInertiaRequests extends Middleware
         $module = match (true) {
             $scheme !== null => null,
             is_string($path) && ($path === '/blog' || str_starts_with($path, '/blog/')) => 'posts',
-            is_string($path) && ($path === '/paket-cctv' || str_starts_with($path, '/paket-cctv/')) => 'cctv',
             is_string($path) && in_array($path, ['/layanan', '/tim', '/testimoni', '/pengumuman', '/galeri'], true) => 'site_content',
             default => null,
         };

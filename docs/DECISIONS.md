@@ -15,7 +15,7 @@
 - UI/UX Pro Max was installed only as a workspace design skill in `.agents/skills`, not as an application dependency.
 - Laravel Boost was installed as development tooling and generated local Laravel/Inertia guidance.
 - The CMS admin uses a dense, light, Minimalist/Swiss visual direction with enterprise-blue tokens.
-- The SentraGuard public website uses a bright security-blue and green conversion direction with restrained motion.
+- Public website branding and presentation are selected per project profile; no client palette is a CoreCMS default.
 - No Tailwind, shadcn, icon package, GSAP dependency, or UI component library was added merely from skill recommendations.
 - Public rich text is initially rendered as escaped plain text; HTML sanitization remains required before enabling a rich-text editor.
 
@@ -31,10 +31,3 @@
 - The component system applies to Dashboard, Login, Pages, Media, Menus, Settings, Users, and shared admin shell.
 - Radix primitives provide accessible dropdown and checkbox behavior; native selects remain acceptable for simple server-backed forms.
 - Tailwind and the component libraries are application dependencies because the user explicitly selected a modern component-library approach.
-
-## SentraGuard demo
-- SentraGuard is a fictional test project and must never be presented as a real customer or real security claim.
-- Package records are stored in SQLite and rendered by the public Laravel/Inertia application.
-- WhatsApp numbers and message templates are settings/configuration data, not hardcoded React values.
-- Active promotions are calculated server-side from configured start/end timestamps.
-- Public package routes return 404 for draft or archived packages.

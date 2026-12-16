@@ -75,16 +75,13 @@ class ModuleAndSeoTest extends TestCase
     {
         config([
             'cms.modules.posts' => false,
-            'cms.modules.cctv' => false,
             'cms.modules.site_content' => false,
         ]);
         $admin = User::query()->where('email', 'admin@corecms.test')->firstOrFail();
 
         $this->get('/blog')->assertNotFound();
-        $this->get('/paket-cctv')->assertNotFound();
         $this->get('/layanan')->assertNotFound();
         $this->actingAs($admin)->get('/admin/posts')->assertNotFound();
-        $this->actingAs($admin)->get('/admin/cctv-packages')->assertNotFound();
         $this->actingAs($admin)->get('/admin/site-content')->assertNotFound();
         $sitemapContent = $this->get('/sitemap.xml')->assertOk()->getContent();
         $this->assertStringNotContainsString('<loc>'.rtrim(url('/'), '/').'/</loc>', $sitemapContent);
@@ -92,7 +89,6 @@ class ModuleAndSeoTest extends TestCase
             ->get('/admin')
             ->assertInertia(fn ($page) => $page
                 ->where('modules.posts', false)
-                ->where('modules.cctv', false)
                 ->where('modules.site_content', false));
     }
 

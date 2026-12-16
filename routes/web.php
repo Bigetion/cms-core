@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\Admin\ActivityLogController;
-use App\Http\Controllers\Admin\CctvPackageController;
 use App\Http\Controllers\Admin\CommentController;
 use App\Http\Controllers\Admin\ContactSubmissionController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -21,7 +20,6 @@ use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Frontend\PageController as FrontendPageController;
 use App\Http\Controllers\Public\BlogController;
-use App\Http\Controllers\Public\CctvController;
 use App\Http\Controllers\Public\ContactController;
 use App\Http\Controllers\Public\PostCommentController;
 use App\Http\Controllers\Public\SeoController;
@@ -34,11 +32,6 @@ Route::get('/', [FrontendPageController::class, 'home'])->name('public.home');
 
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('public.sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('public.robots');
-
-Route::middleware('module:cctv')->group(function (): void {
-    Route::get('/paket-cctv', [CctvController::class, 'listing'])->name('public.packages');
-    Route::get('/paket-cctv/{slug}', [CctvController::class, 'detail'])->name('public.package.detail');
-});
 
 Route::middleware('module:posts')->group(function (): void {
     Route::get('/blog', [BlogController::class, 'index'])->name('public.blog.index');
@@ -134,9 +127,6 @@ Route::middleware(['auth', RecordAdminActivity::class])->prefix('admin')->name('
     Route::match(['get', 'post'], 'settings', SettingController::class)
         ->middleware('can:settings.manage')
         ->name('settings');
-    Route::resource('cctv-packages', CctvPackageController::class)
-        ->except(['create', 'edit', 'show'])
-        ->middleware(['can:cctv.packages.manage', 'module:cctv']);
     Route::resource('posts', PostController::class)
         ->except(['show'])
         ->middleware(['can:posts.view', 'module:posts']);

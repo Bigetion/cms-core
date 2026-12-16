@@ -24,7 +24,7 @@ class CoreCmsSeeder extends Seeder
             Role::query()->updateOrCreate(['slug' => $role['slug']], $role);
         }
 
-        foreach ([
+        $permissionGroups = [
             'Dashboard' => ['dashboard.view'],
             'Users' => ['users.manage'],
             'Pages' => ['pages.view', 'pages.create', 'pages.update', 'pages.delete', 'pages.publish'],
@@ -32,14 +32,38 @@ class CoreCmsSeeder extends Seeder
             'Menus' => ['menus.manage'],
             'Settings' => ['settings.manage'],
             'Activity' => ['activity.view'],
-            'CCTV Packages' => ['cctv.packages.manage'],
-            'Posts' => ['posts.view', 'posts.create', 'posts.update', 'posts.delete', 'posts.publish'],
-            'Post Categories' => ['posts.categories.manage'],
-            'Post Tags' => ['posts.tags.manage'],
-            'Comments' => ['comments.manage'],
             'Contact Inbox' => ['contacts.manage'],
-            'Site Content' => ['site-content.manage'],
-        ] as $group => $permissions) {
+        ];
+        $modulePermissionGroups = [
+            'posts' => [
+                'Posts' => ['posts.view', 'posts.create', 'posts.update', 'posts.delete', 'posts.publish'],
+                'Post Categories' => ['posts.categories.manage'],
+                'Post Tags' => ['posts.tags.manage'],
+                'Comments' => ['comments.manage'],
+            ],
+            'site_content' => [
+                'Site Content' => ['site-content.manage'],
+            ],
+        ];
+
+        foreach ($modulePermissionGroups as $module => $groups) {
+            $modulePermissionSlugs = collect($groups)->flatten()->all();
+
+            if (config("cms.modules.{$module}", false)) {
+                $permissionGroups = [...$permissionGroups, ...$groups];
+
+                continue;
+            }
+
+            Permission::query()->whereIn('slug', $modulePermissionSlugs)->get()->each(
+                function (Permission $permission): void {
+                    $permission->roles()->detach();
+                    $permission->delete();
+                },
+            );
+        }
+
+        foreach ($permissionGroups as $group => $permissions) {
             foreach ($permissions as $slug) {
                 Permission::query()->updateOrCreate(
                     ['slug' => $slug],
