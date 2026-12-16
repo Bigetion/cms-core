@@ -39,11 +39,11 @@ class SiteContentWorkflowTest extends TestCase
             ->post('/admin/site-content', $this->contentData())
             ->assertRedirect();
 
-        $content = SiteContent::query()->where('title', 'CCTV Installation')->firstOrFail();
+        $content = SiteContent::query()->where('title', 'Managed Services')->firstOrFail();
         $this->assertDatabaseHas('site_contents', [
             'id' => $content->id,
             'type' => 'service',
-            'slug' => 'cctv-installation',
+            'slug' => 'managed-services',
             'status' => 'published',
             'created_by' => $editor->id,
         ]);
@@ -53,20 +53,20 @@ class SiteContentWorkflowTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Admin/SiteContent/Editor')
-                ->where('item.slug', 'cctv-installation'));
+                ->where('item.slug', 'managed-services'));
 
         $this->actingAs($editor)
             ->put("/admin/site-content/{$content->id}", [
                 ...$this->contentData(),
-                'title' => 'CCTV System Design',
-                'slug' => 'cctv-system-design',
+                'title' => 'Service Planning',
+                'slug' => 'service-planning',
             ])
             ->assertRedirect("/admin/site-content/{$content->id}/edit");
 
         $this->assertDatabaseHas('site_contents', [
             'id' => $content->id,
-            'title' => 'CCTV System Design',
-            'slug' => 'cctv-system-design',
+            'title' => 'Service Planning',
+            'slug' => 'service-planning',
             'updated_by' => $editor->id,
         ]);
     }
@@ -94,14 +94,14 @@ class SiteContentWorkflowTest extends TestCase
         $this->get('/layanan')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->component('Website/SentraGuard/SiteContent/Index')
-                ->has('items.data', 3)
+                ->component('Website/SiteContent/Index')
+                ->has('items.data', 1)
                 ->where('items.data.0.slug', $published->slug));
 
         $this->get('/layanan/published-service')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->component('Website/SentraGuard/SiteContent/Show')
+                ->component('Website/SiteContent/Show')
                 ->where('item.slug', $published->slug));
 
         $this->get('/layanan/draft-service')->assertNotFound();
@@ -191,7 +191,7 @@ class SiteContentWorkflowTest extends TestCase
     {
         return [
             'type' => 'service',
-            'title' => 'CCTV Installation',
+            'title' => 'Managed Services',
             'slug' => '',
             'subtitle' => 'Site planning',
             'excerpt' => 'A sample service description.',

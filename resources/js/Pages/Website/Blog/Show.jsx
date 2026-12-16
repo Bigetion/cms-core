@@ -1,12 +1,12 @@
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import { useState } from 'react';
-import Layout from '../Layout';
-import { Button } from '../../../../Components/UI/button';
-import { Input } from '../../../../Components/UI/input';
-import { Label } from '../../../../Components/UI/label';
-import { Textarea } from '../../../../Components/UI/textarea';
-import RichTextContent from '../../../../Components/RichTextContent';
-import { ArrowLeft, CalendarDays, MessageSquareText, Send, ShieldCheck } from 'lucide-react';
+import WebsiteLayout from '../../../Layouts/WebsiteLayout';
+import { Button } from '../../../Components/UI/button';
+import { Input } from '../../../Components/UI/input';
+import { Label } from '../../../Components/UI/label';
+import { Textarea } from '../../../Components/UI/textarea';
+import RichTextContent from '../../../Components/RichTextContent';
+import { ArrowLeft, CalendarDays, FileText, MessageSquareText, Send } from 'lucide-react';
 
 function formatDate(value) {
     if (!value) return '';
@@ -30,7 +30,7 @@ export default function Show({ post, comments, settings }) {
     }
 
     return (
-        <Layout settings={settings}>
+        <WebsiteLayout settings={settings}>
             <Head title={post.seo_title || post.title}>
                 {description && <meta name="description" content={description} />}
                 <meta name="robots" content={robots} />
@@ -66,7 +66,7 @@ export default function Show({ post, comments, settings }) {
                             <div className="relative mt-8 grid aspect-[16/7] place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-sky-950 via-sky-800 to-emerald-700">
                                 <div className="absolute -right-14 -top-20 h-72 w-72 rounded-full border border-white/10" />
                                 <div className="absolute -bottom-32 -left-12 h-80 w-80 rounded-full border border-white/10" />
-                                <ShieldCheck className="relative h-14 w-14 text-white/85" strokeWidth={1.4} aria-hidden="true" />
+                                <FileText className="relative h-14 w-14 text-white/85" strokeWidth={1.4} aria-hidden="true" />
                             </div>
                         )}
                         <div className="mx-auto mt-10 max-w-3xl">
@@ -156,6 +156,6 @@ export default function Show({ post, comments, settings }) {
                     </section>
                 </div>
             </main>
-        </Layout>
+        </WebsiteLayout>
     );
 }

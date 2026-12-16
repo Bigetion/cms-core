@@ -17,7 +17,6 @@ const actionVerbs = {
 };
 
 const subjectLabels = {
-    'cctv-packages': 'CCTV package',
     'contact-submissions': 'contact submission',
     items: 'menu item',
     pages: 'page',
@@ -34,7 +33,6 @@ const subjectLabels = {
 };
 
 const subjectTypeLabels = {
-    CctvPackage: 'CCTV package',
     ContactSubmission: 'contact submission',
     MenuItem: 'menu item',
     PageRevision: 'page revision',

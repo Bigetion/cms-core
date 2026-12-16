@@ -8,7 +8,6 @@ use App\Models\PostCategory;
 use App\Models\Role;
 use App\Models\User;
 use Database\Seeders\CoreCmsSeeder;
-use Database\Seeders\NewsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
@@ -40,7 +39,7 @@ class NewsPublishingTest extends TestCase
         $this->get('/blog')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->component('Website/SentraGuard/Blog/Index')
+                ->component('Website/Blog/Index')
                 ->has('posts.data', 1)
                 ->where('posts.data.0.slug', 'published-article'));
 
@@ -97,20 +96,6 @@ class NewsPublishingTest extends TestCase
             'status' => 'published',
             'created_by' => $editor->id,
         ]);
-    }
-
-    public function test_news_seeder_creates_publishable_articles_and_taxonomy(): void
-    {
-        $this->seed(NewsSeeder::class);
-
-        $post = Post::query()->where('slug', 'hal-yang-perlu-diperiksa-sebelum-memasang-cctv-di-rumah')->firstOrFail();
-
-        $this->assertSame('published', $post->status);
-        $this->assertSame('Panduan', $post->category->name);
-        $this->assertEqualsCanonicalizing(
-            ['Rumah', 'Instalasi', 'Kamera'],
-            $post->tags()->pluck('name')->all(),
-        );
     }
 
     public function test_media_referenced_by_a_post_cannot_be_deleted(): void

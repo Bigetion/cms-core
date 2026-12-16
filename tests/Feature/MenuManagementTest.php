@@ -211,9 +211,16 @@ class MenuManagementTest extends TestCase
 
     public function test_public_header_uses_enabled_menu_items_and_hides_unpublished_pages(): void
     {
-        $menu = Menu::query()->where('location', 'header')->firstOrFail();
-        $menu->items()->delete();
-        $aboutPage = Page::query()->where('slug', 'tentang')->firstOrFail();
+        $menu = Menu::factory()->create(['location' => 'header']);
+        $aboutPage = Page::query()->create([
+            'title' => 'About',
+            'slug' => 'about',
+            'template' => 'default',
+            'status' => 'published',
+            'published_at' => now(),
+            'robots_index' => true,
+            'robots_follow' => true,
+        ]);
         $draftPage = Page::factory()->create([
             'title' => 'Draft page',
             'slug' => 'draft-nav-page',
@@ -265,7 +272,7 @@ class MenuManagementTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->has('publicNavigation', 2)
-                ->where('publicNavigation.0.href', '/tentang')
+                ->where('publicNavigation.0.href', '/about')
                 ->where('publicNavigation.1.children.0.href', '/blog'));
     }
 

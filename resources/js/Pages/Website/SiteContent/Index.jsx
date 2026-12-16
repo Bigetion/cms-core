@@ -1,8 +1,8 @@
 import { Head, Link } from '@inertiajs/react';
-import Layout from '../Layout';
-import { Badge } from '../../../../Components/UI/badge';
-import { Button } from '../../../../Components/UI/button';
-import { Card, CardContent } from '../../../../Components/UI/card';
+import WebsiteLayout from '../../../Layouts/WebsiteLayout';
+import { Badge } from '../../../Components/UI/badge';
+import { Button } from '../../../Components/UI/button';
+import { Card, CardContent } from '../../../Components/UI/card';
 import { ArrowRight, CalendarDays, Image as ImageIcon, Quote, Star, Users } from 'lucide-react';
 
 function ContentVisual({ item, type }) {
@@ -67,7 +67,7 @@ function ItemCard({ item, type }) {
 
 export default function Index({ collection, items, settings }) {
     return (
-        <Layout settings={settings}>
+        <WebsiteLayout settings={settings}>
             <Head title={collection.title} />
             <main>
                 <section className="border-b border-sky-100 bg-gradient-to-br from-sky-50 via-white to-emerald-50">
@@ -105,6 +105,6 @@ export default function Index({ collection, items, settings }) {
                     )}
                 </section>
             </main>
-        </Layout>
+        </WebsiteLayout>
     );
 }

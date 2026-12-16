@@ -11,8 +11,8 @@
 3. Phase 2: pages, media, menus, settings, SEO, revisions, and public rendering.
 4. Phase 3: section registry, editor, validation, reordering, preview, and renderer.
 5. Phase 4: reusable modules, configuration, disabled-route enforcement, and public routes.
-6. Phase 5: CCTV package/catalog module and WhatsApp consultation behavior.
-7. Phase 6: fictional CCTV website preset and end-to-end seeded experience.
+6. Phase 5: optional project-specific module, only when requested by the active project.
+7. Phase 6: end-to-end website for the selected project profile; CCTV is an optional legacy example.
 8. Phase 7: security, test matrix, build, documentation, backup, and deployment.
 
 ## Completion rule

@@ -15,19 +15,18 @@ function settingBoolean(value, defaultValue = true) {
     return value === true || value === 1 || value === '1' || value === 'true';
 }
 
-function selectedHomepage(settings, homepages, modules) {
+function selectedHomepage(settings, homepages) {
     const configuredSlug = settings?.homepage_slug;
     const hasConfiguredPage = homepages.some((page) => page.slug === configuredSlug);
 
-    if (configuredSlug && (hasConfiguredPage || (configuredSlug === 'home' && modules?.cctv))) {
+    if (configuredSlug && hasConfiguredPage) {
         return configuredSlug;
     }
 
-    return modules?.cctv ? 'home' : homepages[0]?.slug || '';
+    return homepages[0]?.slug || '';
 }
 
-export default function Index({ settings, homepages = [], modules = {} }) {
-    const homePage = homepages.find((page) => page.slug === 'home');
+export default function Index({ settings, homepages = [] }) {
     const form = useForm({
         website_name: settings?.website_name || '',
         website_description: settings?.website_description || '',
@@ -35,7 +34,7 @@ export default function Index({ settings, homepages = [], modules = {} }) {
         contact_phone: settings?.contact_phone || '',
         address: settings?.address || '',
         whatsapp_number: settings?.whatsapp_number || '',
-        homepage_slug: selectedHomepage(settings, homepages, modules),
+        homepage_slug: selectedHomepage(settings, homepages),
         search_engine_indexing: settingBoolean(settings?.search_engine_indexing),
         brand_primary: settings?.brand_primary || '#1E40AF',
         brand_accent: settings?.brand_accent || '#D97706',
@@ -89,14 +88,13 @@ export default function Index({ settings, homepages = [], modules = {} }) {
                                 <Select value={form.data.homepage_slug || 'none'} onValueChange={(value) => form.setData('homepage_slug', value === 'none' ? '' : value)}>
                                     <SelectTrigger id="homepage_slug"><SelectValue /></SelectTrigger>
                                     <SelectContent>
-                                        {modules.cctv && <SelectItem value="home">{homePage?.title || 'Built-in CCTV landing page'}</SelectItem>}
-                                        {homepages.filter((page) => !modules.cctv || page.slug !== 'home').map((page) => (
+                                        {homepages.length === 0 && <SelectItem value="none" disabled>No published pages available</SelectItem>}
+                                        {homepages.map((page) => (
                                             <SelectItem key={page.slug} value={page.slug}>{page.title}</SelectItem>
                                         ))}
-                                        {!modules.cctv && homepages.length === 0 && <SelectItem value="none" disabled>No published pages available</SelectItem>}
                                     </SelectContent>
                                 </Select>
-                                <p className="text-xs text-slate-500">Choose a published page, or keep the built-in CCTV homepage.</p>
+                                <p className="text-xs text-slate-500">Choose a published page to use as the homepage.</p>
                                 {form.errors.homepage_slug && <p className="text-sm text-red-600">{form.errors.homepage_slug}</p>}
                             </div>
                             <div className="md:col-span-2">

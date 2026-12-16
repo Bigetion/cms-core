@@ -2,6 +2,10 @@
 
 > **Use this document together with `app_summary.md`.** The app summary defines the product and functional requirements. This playbook tells an AI coding agent how to implement, test, and validate the product. Give both files to your coding agent.
 
+## Active project profile
+
+CoreCMS is the reusable foundation; the website currently being built is a separate project. Check `CMS_PROJECT_PROFILE` and the enabled modules before seeding or adding project-specific features. Do not carry demo content, routes, permissions, navigation, or modules from another project into the active profile. The CCTV brief in Part 2 is an optional legacy example, not the default project.
+
 ---
 
 # PART 1 — MASTER PROMPT
@@ -69,6 +73,7 @@ Inspect and report:
 - SQLite configuration and whether the application can connect.
 - Existing test, lint, and build commands.
 - Existing styling and UI conventions.
+- The active `CMS_PROJECT_PROFILE`, enabled modules, and profile-specific seeders.
 
 Do not overwrite working implementation without understanding it. If the repository is empty, initialize a compatible Laravel + Inertia React application with SQLite.
 
@@ -160,7 +165,7 @@ The application must distinguish:
 
 **Reusable Domain Modules** — enabled per installation, such as Posts/News, Services, Portfolio, Team, Testimonials, and FAQ.
 
-**Project-Specific Modules** — added to a project without changing core functionality, such as CCTV Packages, CCTV Equipment Catalog, Installation Services, Maintenance Plans, and Security Projects/Case Studies.
+**Project-Specific Modules** — added only to a selected project without changing core functionality. Examples include travel packages, CCTV catalogs, or village administration features; none is enabled by default.
 
 Module registration must have a clear, documented contract. A module should be able to register its routes, permissions, admin navigation, migrations, and public capabilities using Laravel conventions.
 
@@ -170,7 +175,7 @@ A disabled module must not merely disappear from the sidebar. Its routes and ope
 
 #### E4. Project presets
 
-Provide starter presets such as Company Profile, News Portal, Blog, Education, and CCTV / Security Solutions. A preset may define enabled modules, default menu locations, and optional demo content. Presets are configuration starting points, not separate products. Developers can customize them.
+Provide project profiles such as Blank, Company Profile, News Portal, Blog, Education, Village, or CCTV / Security Solutions. A profile may define enabled modules, a project seeder, default menu locations, and optional demo content. Presets are configuration starting points, not separate products. Developers can customize them. Use only the profile selected for the current task.
 
 ### F. UI/UX expectations
 
@@ -230,18 +235,20 @@ Deliver:
 - Local development, build, and test commands.
 - Deployment and SQLite backup guidance.
 - Automated tests for critical paths.
-- The completed test project in Part 2.
+- A completed project-specific example only when the user selects one; Part 2 is not a default deliverable.
 - `docs/IMPLEMENTATION_STATUS.md` listing completed, partial, and deferred items.
 
 Never mark deferred items as complete.
 
 ---
 
-# PART 2 — END-TO-END TEST PROJECT
+# PART 2 — OPTIONAL LEGACY CCTV EXAMPLE
 
-## Selected test case: CCTV & Security Solutions Company Website
+This section documents the first CoreCMS example project. It is not part of CoreCMS core and must not be used as the active website unless the user explicitly requests the SentraGuard/CCTV profile.
 
-Build a fictional, conversion-oriented company profile website for a business that sells CCTV packages, CCTV equipment, and installation services. This is the primary end-to-end test project for CoreCMS.
+## Example profile: CCTV & Security Solutions Company Website
+
+Build a fictional, conversion-oriented company profile website for a business that sells CCTV packages, CCTV equipment, and installation services. This is a project-specific example used to validate extensibility, not the default end-to-end project for future CoreCMS work.
 
 **Reference website:** https://www.nusratech.id/paket-cctv/
 
@@ -644,7 +651,9 @@ Exit criteria:
 - CRUD, publication, and public rendering work for enabled modules.
 - Module permissions are enforced.
 
-## Phase 5 — CCTV project-specific modules
+## Phase 5 — Optional project-specific modules
+
+This phase is optional. Implement a domain module only when the active project profile requires it. The CCTV items below apply only to the SentraGuard/CCTV profile.
 
 Tasks:
 - CCTV Packages module.
@@ -664,7 +673,9 @@ Exit criteria:
 - Expired promotions are not shown as active.
 - At least one project-specific module has automated tests.
 
-## Phase 6 — CCTV company demo website
+## Phase 6 — Optional CCTV company demo website
+
+Run this phase only when the user explicitly selects the SentraGuard/CCTV example profile.
 
 Tasks:
 - Create fictional CCTV/Security Company preset/configuration.
@@ -728,19 +739,21 @@ Add automated tests for critical cases. Do not rely only on screenshots or manua
 | Sections | Submit malformed section data | Validation error |
 | Sections | Render unknown section type | Graceful fallback; no fatal error |
 | Modules | Disable a module | Admin menu and routes unavailable |
-| Packages | Create/edit/publish a package | Persisted and rendered correctly |
-| Packages | Package has malformed inclusions | Rejected by validation |
-| Packages | Visitor opens draft/archived package | 404/denied |
-| Pricing | Promotional price exceeds base price | Rejected or follows documented pricing rule |
-| Promotions | Promotion is outside active date window | Not shown as active |
-| Pricing | Quote-only package has no numeric price | Displays inquiry CTA without broken price |
-| Catalog | Package references a product | Correct product relationship is displayed |
-| WhatsApp | Generate package inquiry link | Correct destination and URL-encoded message |
-| WhatsApp | No destination is configured | CTA is safely hidden/disabled with admin warning |
-| Services | Publish installation service | Visible on public service page |
-| Portfolio | Publish installation case study | Visible without exposing private site details |
-| SEO | Published package has SEO values | Correct meta tags rendered |
-| Activity | User changes package/settings | Activity record created |
+| Project profile | Seed a blank profile | Core roles/users only; no previous project content or modules |
+| Modules | Disable a module | Admin menu, routes, permissions, and seed content unavailable |
+| Packages | Create/edit/publish a package (CCTV profile only) | Persisted and rendered correctly |
+| Packages | Package has malformed inclusions (CCTV profile only) | Rejected by validation |
+| Packages | Visitor opens draft/archived package (CCTV profile only) | 404/denied |
+| Pricing | Promotional price exceeds base price (CCTV profile only) | Rejected or follows documented pricing rule |
+| Promotions | Promotion is outside active date window (CCTV profile only) | Not shown as active |
+| Pricing | Quote-only package has no numeric price (CCTV profile only) | Displays inquiry CTA without broken price |
+| Catalog | Package references a product (CCTV profile only) | Correct product relationship is displayed |
+| WhatsApp | Generate package inquiry link (CCTV profile only) | Correct destination and URL-encoded message |
+| WhatsApp | No destination is configured (CCTV profile only) | CTA is safely hidden/disabled with admin warning |
+| Services | Publish installation service (when enabled) | Visible on public service page |
+| Portfolio | Publish project case study (when enabled) | Visible without exposing private details |
+| SEO | Published content has SEO values | Correct meta tags rendered |
+| Activity | User changes content/settings | Activity record created |
 | Public UI | Mobile package cards and CTA | Usable without horizontal overflow |
 
 ---
@@ -779,7 +792,9 @@ Verify that:
 
 Report concrete findings with file paths. Fix safe architectural violations, add tests, and update `docs/DECISIONS.md`.
 
-## Prompt 4 — Complete the CCTV company test case
+## Prompt 4 — Optional: complete the CCTV company example
+
+Use this prompt only when the user explicitly requests the SentraGuard/CCTV project profile.
 
 Implement and verify the fictional CCTV/Security Company website defined in Part 2.
 
@@ -799,9 +814,11 @@ Fix high-priority defects. Do not claim production readiness if critical issues 
 
 ## Prompt 6 — Prove reusability with a second project
 
-After the CCTV company demo is complete, use the same CoreCMS starter foundation to create a second isolated project configuration—preferably a News Portal or Education information website.
+## Prompt 6 — Prove reusability with another project
 
-Treat it as a separate installation/project, not another tenant in the CCTV website. Reuse CoreCMS unchanged where possible and enable relevant modules. Build a distinct frontend without changing the CCTV-specific presentation or introducing CCTV assumptions into CoreCMS core.
+Use the same CoreCMS foundation to create a separate project type selected by the user, such as a village website, news portal, education site, or company profile.
+
+Treat it as a separate installation/project, not another tenant. Select a fresh project profile, use only its seeders and enabled modules, and replace the old project's presentation/content. Reuse CoreCMS unchanged where possible. Do not preserve CCTV-specific presentation or assumptions unless the selected project is the CCTV example.
 
 Document what was reused unchanged, which modules were enabled, which custom sections were added, what project-specific code was required, and which improvements should become reusable CoreCMS capabilities.
 
@@ -849,10 +866,10 @@ CoreCMS succeeds only when it is more than a CMS that can display one demo websi
 1. A developer can install the starter and configure a website.
 2. Core functionality works independently from domain modules.
 3. Reusable domain modules can be enabled or disabled.
-4. A project-specific CCTV package/catalog capability can be added without rewriting CoreCMS core.
+4. Project-specific capabilities can be added without rewriting CoreCMS core.
 5. Pages can be composed from registered sections.
 6. Public presentation can differ completely from the admin interface.
-7. The CCTV company website is manageable through the CMS, including packages, services, and inquiry links.
+7. The active project's content and enabled modules are manageable through the CMS.
 8. Drafts and unauthorized operations are protected.
 9. Critical workflows have automated tests.
 10. Documentation is sufficient for another developer or AI agent to continue development.

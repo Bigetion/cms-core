@@ -49,7 +49,7 @@ class BlogController extends Controller
             ->withQueryString()
             ->through(fn (Post $post): array => $this->present($post));
 
-        return Inertia::render('Website/SentraGuard/Blog/Index', [
+        return Inertia::render('Website/Blog/Index', [
             'posts' => $posts,
             'categories' => PostCategory::query()
                 ->whereHas('posts', fn ($query) => $query->published())
@@ -81,7 +81,7 @@ class BlogController extends Controller
             ->where('slug', $slug)
             ->firstOrFail();
 
-        return Inertia::render('Website/SentraGuard/Blog/Show', [
+        return Inertia::render('Website/Blog/Show', [
             'post' => $this->present($post, true),
             'comments' => $post->comments()
                 ->approved()

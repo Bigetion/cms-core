@@ -53,7 +53,7 @@ class PageRenderingTest extends TestCase
         $this->get('/'.$page->slug)
             ->assertOk()
             ->assertInertia(fn (Assert $response) => $response
-                ->component('Website/SentraGuard/ContentPage')
+                ->component('Website/ContentPage')
                 ->where('page.sections.0.data.title', 'Page built from sections')
                 ->where('page.seo_title', 'Section Page SEO')
                 ->where('page.canonical_url', url('/'.$page->slug))
@@ -68,7 +68,7 @@ class PageRenderingTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertInertia(fn (Assert $response) => $response
-                ->component('Website/SentraGuard/ContentPage')
+                ->component('Website/ContentPage')
                 ->where('page.slug', 'custom-homepage')
                 ->where('page.canonical_url', url('/')));
     }
@@ -98,7 +98,7 @@ class PageRenderingTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertInertia(fn (Assert $response) => $response
-                ->component('Website/SentraGuard/ContentPage')
+                ->component('Website/ContentPage')
                 ->where('page.slug', $page->slug));
     }
 
@@ -125,7 +125,7 @@ class PageRenderingTest extends TestCase
             ->get("/admin/pages/{$page->id}/preview")
             ->assertOk()
             ->assertInertia(fn (Assert $response) => $response
-                ->component('Website/SentraGuard/ContentPage')
+                ->component('Website/ContentPage')
                 ->where('preview', true)
                 ->where('page.sections.0.data.title', 'Preview CTA'));
     }

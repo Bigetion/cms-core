@@ -1,7 +1,7 @@
 import { Head } from '@inertiajs/react';
-import Layout from './Layout';
-import RichTextContent from '../../../Components/RichTextContent';
-import { sectionRegistry } from '../../../Components/Sections/sectionRegistry';
+import WebsiteLayout from '../../Layouts/WebsiteLayout';
+import RichTextContent from '../../Components/RichTextContent';
+import { sectionRegistry } from '../../Components/Sections/sectionRegistry';
 
 export default function ContentPage({ page, settings, sectionMedia = {}, preview = false }) {
     const title = page.seo_title || page.title || settings?.website_name;
@@ -11,7 +11,7 @@ export default function ContentPage({ page, settings, sectionMedia = {}, preview
         : `${page.robots_index ? 'index' : 'noindex'},${page.robots_follow ? 'follow' : 'nofollow'}`;
 
     return (
-        <Layout settings={settings}>
+        <WebsiteLayout settings={settings}>
             <Head title={title}>
                 {description && <meta name="description" content={description} />}
                 <meta name="robots" content={robots} />
@@ -48,6 +48,6 @@ export default function ContentPage({ page, settings, sectionMedia = {}, preview
                     })}
                 </article>
             </main>
-        </Layout>
+        </WebsiteLayout>
     );
 }

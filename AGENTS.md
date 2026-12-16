@@ -1,3 +1,16 @@
+## CoreCMS project isolation
+
+CoreCMS is a reusable, single-website-per-installation foundation. Treat each public website as a separate project profile, not as a reason to add its domain features to CMS core.
+
+- Inspect `CMS_PROJECT_PROFILE` and `config/cms.php` before changing seeders, routes, permissions, or project content.
+- `blank` means seed core CMS data only. Project profiles must explicitly register their own project seeder.
+- Never seed or reuse another profile's pages, menus, posts, settings, or demo records.
+- Selecting a profile does not delete content already stored in the database. Keep each website on its own database; never run destructive resets or silently purge existing project data.
+- For a new website, use a fresh database and the `blank` profile first. Only use `migrate:fresh` after confirming the target database is disposable.
+- Optional modules must be enabled deliberately. A disabled module must have no admin navigation, accessible routes, generated permissions, or seeded content.
+- The CCTV brief in `CORECMS_VIBE_CODING_MASTER_PROMPT.md` is an optional legacy example. Apply it only when the user explicitly selects that project; it is not the default CoreCMS direction.
+- Do not introduce multi-tenant behavior. Each website remains its own installation and database.
+
 <laravel-boost-guidelines>
 === foundation rules ===
 

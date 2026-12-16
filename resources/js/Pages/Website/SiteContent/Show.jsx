@@ -1,14 +1,14 @@
 import { Head, Link } from '@inertiajs/react';
-import Layout from '../Layout';
-import { Badge } from '../../../../Components/UI/badge';
-import { Button } from '../../../../Components/UI/button';
+import WebsiteLayout from '../../../Layouts/WebsiteLayout';
+import { Badge } from '../../../Components/UI/badge';
+import { Button } from '../../../Components/UI/button';
 import { ArrowLeft, ArrowUpRight, CalendarDays } from 'lucide-react';
 
 export default function Show({ item, backUrl, typeLabel, settings }) {
     const externalAction = /^https?:\/\//i.test(item.action_url || '');
 
     return (
-        <Layout settings={settings}>
+        <WebsiteLayout settings={settings}>
             <Head title={item.title}>
                 {item.excerpt && <meta name="description" content={item.excerpt} />}
             </Head>
@@ -52,6 +52,6 @@ export default function Show({ item, backUrl, typeLabel, settings }) {
                     )}
                 </article>
             </main>
-        </Layout>
+        </WebsiteLayout>
     );
 }

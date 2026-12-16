@@ -24,9 +24,9 @@ class SiteContentController extends Controller
     public function team(): Response
     {
         return $this->collection('team_member', [
-            'title' => 'Tim dan Tenaga Pengajar',
+            'title' => 'Tim Kami',
             'eyebrow' => 'Orang-orang di balik layanan',
-            'description' => 'Kenali tim, staf, dan tenaga pengajar yang mendukung komunitas kami.',
+            'description' => 'Kenali orang-orang yang mendukung layanan dan organisasi kami.',
             'empty' => 'Profil tim belum tersedia.',
         ]);
     }
@@ -36,7 +36,7 @@ class SiteContentController extends Controller
         return $this->collection('testimonial', [
             'title' => 'Cerita dari Komunitas',
             'eyebrow' => 'Pengalaman mereka',
-            'description' => 'Cerita dan pengalaman dari pelanggan, orang tua, siswa, dan komunitas.',
+            'description' => 'Cerita dan pengalaman dari pelanggan serta komunitas.',
             'empty' => 'Belum ada testimoni yang dipublikasikan.',
         ]);
     }
@@ -85,7 +85,7 @@ class SiteContentController extends Controller
             ->paginate(12)
             ->through(fn (SiteContent $item): array => $this->present($item));
 
-        return Inertia::render('Website/SentraGuard/SiteContent/Index', [
+        return Inertia::render('Website/SiteContent/Index', [
             'collection' => $collection,
             'items' => $items,
             'settings' => Setting::query()->pluck('value', 'key'),
@@ -101,7 +101,7 @@ class SiteContentController extends Controller
             ->with('featuredMedia:id,disk,path,alt_text')
             ->firstOrFail();
 
-        return Inertia::render('Website/SentraGuard/SiteContent/Show', [
+        return Inertia::render('Website/SiteContent/Show', [
             'item' => $this->present($item, true),
             'backUrl' => $backUrl,
             'typeLabel' => $typeLabel,

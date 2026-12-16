@@ -42,10 +42,9 @@ class SettingController extends Controller
                 'max:200',
                 function (string $attribute, mixed $value, \Closure $fail): void {
                     $isPublishedPage = Page::query()->published()->where('slug', $value)->exists();
-                    $isBuiltInHomepage = $value === 'home' && config('cms.modules.cctv');
 
-                    if (! $isPublishedPage && ! $isBuiltInHomepage) {
-                        $fail('Choose a published page or an available built-in homepage.');
+                    if (! $isPublishedPage) {
+                        $fail('Choose a published page.');
                     }
                 },
             ],

@@ -1,10 +1,10 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { useState } from 'react';
-import Layout from '../Layout';
-import { Button } from '../../../../Components/UI/button';
-import { Input } from '../../../../Components/UI/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../../../Components/UI/select';
-import { BookOpen, CalendarDays, Search, ShieldCheck } from 'lucide-react';
+import WebsiteLayout from '../../../Layouts/WebsiteLayout';
+import { Button } from '../../../Components/UI/button';
+import { Input } from '../../../Components/UI/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../../Components/UI/select';
+import { BookOpen, CalendarDays, Search } from 'lucide-react';
 
 function formatDate(value) {
     if (!value) return '';
@@ -22,7 +22,7 @@ function ArticleCard({ post }) {
                     <div className="relative grid aspect-[16/10] place-items-center overflow-hidden bg-gradient-to-br from-sky-950 via-sky-800 to-emerald-700">
                         <div className="absolute -right-10 -top-16 h-48 w-48 rounded-full border border-white/10" />
                         <div className="absolute -bottom-24 -left-8 h-64 w-64 rounded-full border border-white/10" />
-                        <ShieldCheck className="relative h-12 w-12 text-white/85" strokeWidth={1.4} aria-hidden="true" />
+                        <BookOpen className="relative h-12 w-12 text-white/85" strokeWidth={1.4} aria-hidden="true" />
                     </div>
                 )}
             </Link>
@@ -70,17 +70,17 @@ export default function Index({ posts, categories, tags, filters, settings }) {
     }
 
     return (
-        <Layout settings={settings}>
+        <WebsiteLayout settings={settings}>
             <Head title="Artikel dan panduan">
-                <meta name="description" content="Panduan praktis seputar CCTV, keamanan, pemasangan, dan perawatan sistem pengawasan." />
+                <meta name="description" content="Berita, informasi, dan artikel terbaru." />
             </Head>
             <main>
                 <section className="border-b border-sky-100 bg-gradient-to-br from-sky-50 via-white to-emerald-50">
                     <div className="mx-auto max-w-7xl px-4 py-14 md:px-6 md:py-20">
-                        <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-sky-700">Wawasan SentraGuard</p>
-                        <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-slate-950 md:text-6xl">Panduan keamanan yang mudah diterapkan.</h1>
+                        <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-sky-700">Wawasan</p>
+                        <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-slate-950 md:text-6xl">Berita dan artikel terbaru.</h1>
                         <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 md:text-lg">
-                            Baca panduan memilih perangkat, merencanakan pemasangan, dan merawat sistem CCTV untuk rumah maupun bisnis.
+                            Ikuti kabar, panduan, dan informasi terbaru.
                         </p>
                     </div>
                 </section>
@@ -156,6 +156,6 @@ export default function Index({ posts, categories, tags, filters, settings }) {
                     )}
                 </section>
             </main>
-        </Layout>
+        </WebsiteLayout>
     );
 }

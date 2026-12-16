@@ -24,7 +24,7 @@ class ContactWorkflowTest extends TestCase
     {
         $this->get('/kontak')
             ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page->component('Website/SentraGuard/Contact'));
+            ->assertInertia(fn (Assert $page) => $page->component('Website/Contact'));
 
         $this->post('/kontak', $this->submissionData())
             ->assertRedirect('/kontak');
@@ -32,7 +32,7 @@ class ContactWorkflowTest extends TestCase
         $this->assertDatabaseHas('contact_submissions', [
             'name' => 'A Visitor',
             'email' => 'visitor@example.test',
-            'subject' => 'CCTV consultation',
+            'subject' => 'General inquiry',
             'status' => 'new',
         ]);
     }
@@ -112,7 +112,7 @@ class ContactWorkflowTest extends TestCase
             'name' => 'A Visitor',
             'email' => 'visitor@example.test',
             'phone' => '+62 812 1234 5678',
-            'subject' => 'CCTV consultation',
+            'subject' => 'General inquiry',
             'message' => 'I would like to discuss a security camera setup.',
             ...$overrides,
         ];

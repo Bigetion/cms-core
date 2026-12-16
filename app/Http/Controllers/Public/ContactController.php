@@ -14,7 +14,7 @@ class ContactController extends Controller
 {
     public function create(): Response
     {
-        return Inertia::render('Website/SentraGuard/Contact', [
+        return Inertia::render('Website/Contact', [
             'settings' => Setting::query()->pluck('value', 'key'),
         ]);
     }

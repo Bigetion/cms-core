@@ -79,7 +79,7 @@ Phase 2 — pages, media, menus, settings, SEO, revisions, and public rendering.
 ### Known limitations
 - Section builder and project-specific section registry are not implemented yet.
 - Rich-text HTML sanitization remains pending.
-- Menu creation, item deletion, and internal/custom links are available, but menu updates, item reordering, and nested-item creation are not exposed in the admin UI. The SentraGuard public layout still uses template-defined navigation rather than saved menu locations.
+- Menu creation, item deletion, and internal/custom links are available, but menu updates, item reordering, and nested-item creation are not exposed in the admin UI. Project-specific public layouts may use template-defined navigation rather than saved menu locations.
 - Activity log core screen is pending.
 
 ### Recommended next phase
@@ -145,46 +145,10 @@ Phase 4 — reusable domain modules and module activation boundaries.
 - Complete Laravel suite: 16 tests passed.
 - Browser menus page: loaded with modern components and no visible runtime error.
 
-## SentraGuard CCTV demo checkpoint
+## Project isolation and optional modules
 
-**Status:** Complete
-
-### Implemented
-- Fictional SentraGuard public homepage with modern Tailwind and shadcn-style components.
-- Database-backed CCTV categories and published package catalog.
-- Package listing and package detail routes.
-- Active promotional price/date behavior.
-- Package-specific WhatsApp inquiry links with encoded messages.
-- Quote-only package behavior for offers requiring consultation.
-- CMS admin route and interface for creating, editing, listing, and deleting CCTV packages.
-- Fictional CMS pages for About, Services, Contact, and FAQ.
-- Draft/archived package protection in public queries.
-
-### Verification
-- SentraGuard public tests: 4 passed.
-- CCTV package admin tests: 3 passed.
-- Complete Laravel suite: 25 tests passed, 107 assertions.
-- Production frontend build: passed.
-- Homepage, package listing, and package detail: browser-verified.
-
-### Known limitations
-- Product catalog, portfolio, testimonials, FAQ, and article modules remain future work.
-- Rich-text sanitization remains pending.
-
-## Continued browser audit
-
-**Status:** Complete for the current demo workflows
-
-### Verified
-- Admin mobile navigation at 390×844 and desktop page tables at 1365×900; wide tables remain horizontally scrollable.
-- Page required-field validation, draft preview, publish/unpublish visibility, and deletion/archive flow.
-- Redesigned page editor at 1365×900 and 390×844; verified section add/edit/reorder/enable/remove, required-title validation, and no horizontal overflow at 375×812 without saving test data.
-- Website settings persist after reload and can be restored.
-- Media upload and deletion through the library.
-- SentraGuard mobile navigation, package details, encoded WhatsApp links, active promotion pricing, expired-promotion fallback, and archived-package 404 behavior.
-- Menu form now retains its selected menu after adding an item, allowing multiple internal/custom items to be added.
-- Temporary browser-audit data was removed; seeded state is back to 4 pages, 3 packages, 0 media items, and 0 menus.
-
-### Verification
-- Complete Laravel suite: 25 tests passed, 107 assertions.
-- Production frontend build: passed (Vite reports the existing >500 kB JavaScript chunk warning).
+- The initial CCTV package implementation was a demo, not a CoreCMS capability. Its admin CRUD, permission, models, routes, seed records, and database tables are removed from the core baseline.
+- The removal migration drops demo data; rolling it back restores empty tables, not sample records.
+- `DatabaseSeeder` uses an explicit project profile. The generic `blank` profile seeds CoreCMS only; project profiles must register their own seeder.
+- Optional modules default to disabled. Their routes, navigation, permissions, and seed content are enabled only by explicit configuration.
+- Profiles do not delete data already stored in a database. Each website should use its own database.

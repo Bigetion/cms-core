@@ -10,7 +10,6 @@ import {
     LogOut,
     Menu,
     ChevronDown,
-    PackageSearch,
     Newspaper,
     Tags,
     MessageSquareText,
@@ -50,7 +49,6 @@ export default function AdminLayout({ children, title = 'Dashboard' }) {
         { label: 'Navigation Menus', href: '/admin/menus', permission: 'menus.manage', icon: Network },
         { label: 'Website Settings', href: '/admin/settings', permission: 'settings.manage', icon: Settings },
         { label: 'Activity Log', href: '/admin/activity-logs', permission: 'activity.view', icon: History },
-        { label: 'CCTV Packages', href: '/admin/cctv-packages', permission: 'cctv.packages.manage', module: 'cctv', icon: PackageSearch },
         { label: 'Users', href: '/admin/users', permission: 'users.manage', icon: Users },
         { label: 'Roles & Permissions', href: '/admin/roles', permission: 'users.manage', icon: ShieldCheck },
     ];
@@ -60,7 +58,7 @@ export default function AdminLayout({ children, title = 'Dashboard' }) {
     }
 
     function canSee(item) {
-        if (item.module && modules?.[item.module] === false) return false;
+        if (item.module && modules?.[item.module] !== true) return false;
         if (user?.role?.slug === 'super-admin') return true;
         return user?.role?.permissions?.some((permission) => permission.slug === item.permission);
     }
