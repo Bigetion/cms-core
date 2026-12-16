@@ -87,7 +87,7 @@ class ModuleAndSeoTest extends TestCase
         $this->actingAs($admin)->get('/admin/cctv-packages')->assertNotFound();
         $this->actingAs($admin)->get('/admin/site-content')->assertNotFound();
         $sitemapContent = $this->get('/sitemap.xml')->assertOk()->getContent();
-        $this->assertStringNotContainsString('<loc>'.rtrim(url('/'), '/').'/</loc>', $sitemapContent);
+        $this->assertStringContainsString('<loc>'.url('/').'</loc>', $sitemapContent);
         $this->actingAs($admin)
             ->get('/admin')
             ->assertInertia(fn ($page) => $page

@@ -77,7 +77,7 @@ export default function Edit({ post, categories, tags, media, canPublish, canDel
                             {post && <Badge variant={status.variant}>{status.label}</Badge>}
                         </div>
                         <p className="mt-1 truncate text-sm text-slate-500">
-                            {post ? `/blog/${form.data.slug || post.slug}` : 'Write a new article for your website.'}
+                            {post ? `/berita/${form.data.slug || post.slug}` : 'Write a new news post for your website.'}
                         </p>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
@@ -127,7 +127,7 @@ export default function Edit({ post, categories, tags, media, canPublish, canDel
                                 <div className="space-y-2">
                                     <Label htmlFor="post-slug">URL slug</Label>
                                     <div className="flex min-w-0 items-center overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-100">
-                                        <span className="shrink-0 border-r border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-500">/blog/</span>
+                                        <span className="shrink-0 border-r border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-500">/berita/</span>
                                         <Input
                                             id="post-slug"
                                             className="min-w-0 border-0 shadow-none focus-visible:ring-0"
@@ -190,7 +190,7 @@ export default function Edit({ post, categories, tags, media, canPublish, canDel
                                 </div>
                                 <div className="space-y-2">
                                     <Label htmlFor="post-canonical-url">Canonical URL</Label>
-                                    <Input id="post-canonical-url" type="url" value={form.data.canonical_url} onChange={(event) => form.setData('canonical_url', event.target.value)} placeholder="https://example.com/blog/article" />
+                                    <Input id="post-canonical-url" type="url" value={form.data.canonical_url} onChange={(event) => form.setData('canonical_url', event.target.value)} placeholder="https://example.com/berita/article" />
                                     {form.errors.canonical_url && <p className="text-sm text-red-600">{form.errors.canonical_url}</p>}
                                 </div>
                                 <div className="grid gap-3 sm:grid-cols-2">

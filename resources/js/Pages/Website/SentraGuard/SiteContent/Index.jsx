@@ -20,7 +20,7 @@ function ContentVisual({ item, type }) {
     const Icon = type === 'team_member' ? Users : type === 'gallery' ? ImageIcon : Quote;
 
     return (
-        <div className="grid h-full w-full place-items-center bg-gradient-to-br from-sky-100 via-white to-emerald-50 text-sky-700">
+        <div className="grid h-full w-full place-items-center bg-gradient-to-br from-blue-100 via-white to-cyan-50 text-blue-700">
             <Icon aria-hidden="true" className="h-9 w-9 opacity-70" strokeWidth={1.5} />
         </div>
     );
@@ -47,16 +47,16 @@ function ItemCard({ item, type }) {
                     </div>
                 ) : null}
                 {type === 'announcement' && dateValue ? (
-                    <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold text-sky-800">
+                    <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold text-blue-800">
                         <CalendarDays aria-hidden="true" className="h-4 w-4" />
                         {new Date(dateValue).toLocaleDateString('id-ID', { dateStyle: 'medium' })}
                     </p>
                 ) : null}
                 <h2 className="text-lg font-bold leading-snug text-slate-950">{item.title}</h2>
-                {item.subtitle && <p className="mt-1 text-sm font-medium text-sky-800">{item.subtitle}</p>}
+                {item.subtitle && <p className="mt-1 text-sm font-medium text-blue-800">{item.subtitle}</p>}
                 {item.excerpt && <p className="mt-3 line-clamp-4 text-sm leading-6 text-slate-600">{item.excerpt}</p>}
                 {item.detail_url && (
-                    <Button asChild variant="ghost" className="mt-4 justify-start px-0 text-sky-800 hover:bg-transparent hover:text-sky-950">
+                    <Button asChild variant="ghost" className="mt-4 justify-start px-0 text-blue-800 hover:bg-transparent hover:text-blue-950">
                         <Link href={item.detail_url}>Read more <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
                     </Button>
                 )}
@@ -70,9 +70,9 @@ export default function Index({ collection, items, settings }) {
         <Layout settings={settings}>
             <Head title={collection.title} />
             <main>
-                <section className="border-b border-sky-100 bg-gradient-to-br from-sky-50 via-white to-emerald-50">
+                <section className="border-b border-blue-100 bg-gradient-to-br from-blue-50 via-white to-cyan-50">
                     <div className="mx-auto max-w-7xl px-4 py-14 md:px-6 md:py-20">
-                        <Badge variant="success" className="mb-4 border-emerald-200 bg-white">{collection.eyebrow}</Badge>
+                        <Badge variant="secondary" className="mb-4 border-blue-200 bg-white text-blue-800">{collection.eyebrow}</Badge>
                         <h1 className="max-w-3xl text-3xl font-bold tracking-tight text-slate-950 md:text-5xl">{collection.title}</h1>
                         <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 md:text-lg">{collection.description}</p>
                     </div>
@@ -84,7 +84,7 @@ export default function Index({ collection, items, settings }) {
                             <p className="text-lg font-semibold text-slate-900">{collection.empty}</p>
                             <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-slate-600">Periksa kembali nanti untuk informasi terbaru.</p>
                             <Button asChild variant="secondary" className="mt-5">
-                                <Link href="/kontak">Hubungi kami <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+                                <Link href="/kontak-kami">Hubungi kami <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
                             </Button>
                         </div>
                     ) : (

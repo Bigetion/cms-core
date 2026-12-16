@@ -26,7 +26,7 @@ export default function ContentPage({ page, settings, sectionMedia = {}, preview
             <main className="mx-auto max-w-4xl px-4 py-14 md:px-6 md:py-20">
                 <article>
                     {preview && <div className="preview-banner">Draft preview</div>}
-                    <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-sky-700">Informasi</p>
+                    <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-blue-800">Informasi</p>
                     <h1 className="text-4xl font-bold tracking-tight text-slate-950">{page.title}</h1>
                     {page.excerpt && <p className="mt-4 text-lg leading-8 text-slate-600">{page.excerpt}</p>}
                     {page.content && (

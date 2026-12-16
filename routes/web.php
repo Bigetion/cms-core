@@ -21,8 +21,8 @@ use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Frontend\PageController as FrontendPageController;
 use App\Http\Controllers\Public\BlogController;
-use App\Http\Controllers\Public\CctvController;
 use App\Http\Controllers\Public\ContactController;
+use App\Http\Controllers\Public\NarmadaController;
 use App\Http\Controllers\Public\PostCommentController;
 use App\Http\Controllers\Public\SeoController;
 use App\Http\Controllers\Public\SiteContentController as PublicSiteContentController;
@@ -31,27 +31,40 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [FrontendPageController::class, 'home'])->name('public.home');
+Route::get('/tentang', [NarmadaController::class, 'about'])->name('public.about');
+Route::get('/produk', [NarmadaController::class, 'products'])->name('public.products');
 
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('public.sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('public.robots');
 
 Route::middleware('module:cctv')->group(function (): void {
-    Route::get('/paket-cctv', [CctvController::class, 'listing'])->name('public.packages');
-    Route::get('/paket-cctv/{slug}', [CctvController::class, 'detail'])->name('public.package.detail');
+    Route::redirect('/paket-cctv', '/produk', 301)->name('public.packages.legacy');
+    Route::redirect('/paket-cctv/{slug}', '/produk', 301)->name('public.package.detail.legacy');
 });
 
 Route::middleware('module:posts')->group(function (): void {
-    Route::get('/blog', [BlogController::class, 'index'])->name('public.blog.index');
-    Route::post('/blog/{slug}/comments', [PostCommentController::class, 'store'])
+    Route::get('/berita', [BlogController::class, 'index'])->name('public.blog.index');
+    Route::post('/berita/{slug}/comments', [PostCommentController::class, 'store'])
         ->middleware('throttle:5,1')
         ->name('public.blog.comments.store');
-    Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('public.blog.show');
+    Route::get('/berita/{slug}', [BlogController::class, 'show'])->name('public.blog.show');
+
+    Route::get('/blog', fn () => redirect()->route('public.blog.index', [], 301))
+        ->name('public.blog.legacy.index');
+    Route::post('/blog/{slug}/comments', [PostCommentController::class, 'store'])
+        ->middleware('throttle:5,1')
+        ->name('public.blog.legacy.comments.store');
+    Route::get('/blog/{slug}', fn (string $slug) => redirect()->route('public.blog.show', $slug, 301))
+        ->name('public.blog.legacy.show');
 });
 
-Route::get('/kontak', [ContactController::class, 'create'])->name('public.contact.create');
-Route::post('/kontak', [ContactController::class, 'store'])
+Route::get('/kontak-kami', [ContactController::class, 'create'])->name('public.contact.create');
+Route::post('/kontak-kami', [ContactController::class, 'store'])
     ->middleware('throttle:3,1')
     ->name('public.contact.store');
+Route::get('/kontak', fn () => redirect()->route('public.contact.create', [], 301))
+    ->name('public.contact.legacy');
+Route::post('/kontak', [ContactController::class, 'store'])->middleware('throttle:3,1');
 Route::middleware('module:site_content')->group(function (): void {
     Route::get('/layanan', [PublicSiteContentController::class, 'services'])->name('public.services');
     Route::get('/layanan/{slug}', [PublicSiteContentController::class, 'showService'])->name('public.services.show');
@@ -59,7 +72,7 @@ Route::middleware('module:site_content')->group(function (): void {
     Route::get('/testimoni', [PublicSiteContentController::class, 'testimonials'])->name('public.testimonials');
     Route::get('/pengumuman', [PublicSiteContentController::class, 'announcements'])->name('public.announcements');
     Route::get('/pengumuman/{slug}', [PublicSiteContentController::class, 'showAnnouncement'])->name('public.announcements.show');
-    Route::get('/galeri', [PublicSiteContentController::class, 'gallery'])->name('public.gallery');
+    Route::get('/galeri', [NarmadaController::class, 'gallery'])->name('public.gallery');
 });
 
 Route::get('/login', LoginController::class)->name('login');

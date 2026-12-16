@@ -1,0 +1,81 @@
+<?php
+
+return [
+    'name' => 'Narmada',
+    'company_name' => 'PT Narmada',
+    'logo_url' => 'https://narmada.co.id/logo.png',
+    'hero_image_url' => 'https://narmada.co.id/api/image/get/products/2',
+    'products' => [
+        [
+            'slug' => 'galon-19-liter',
+            'name' => 'Narmada Galon',
+            'size' => '19 L',
+            'category' => 'Galon',
+            'pack' => 'Kemasan galon',
+            'description' => 'Pilihan kemasan besar untuk kebutuhan bersama.',
+            'image_url' => 'https://narmada.co.id/api/image/get/products/1',
+        ],
+        [
+            'slug' => 'botol-1500-ml',
+            'name' => 'Narmada Botol',
+            'size' => '1.500 ml',
+            'category' => 'Botol',
+            'pack' => '12 botol per karton',
+            'description' => 'Ukuran botol besar untuk dibawa dan dinikmati bersama.',
+            'image_url' => 'https://narmada.co.id/api/image/get/products/2',
+        ],
+        [
+            'slug' => 'botol-600-ml',
+            'name' => 'Narmada Botol',
+            'size' => '600 ml',
+            'category' => 'Botol',
+            'pack' => '24 botol per karton',
+            'description' => 'Ukuran praktis untuk menemani aktivitas harian.',
+            'image_url' => 'https://narmada.co.id/api/image/get/products/3',
+        ],
+        [
+            'slug' => 'botol-330-ml',
+            'name' => 'Narmada Botol',
+            'size' => '330 ml',
+            'category' => 'Botol',
+            'pack' => '24 botol per karton',
+            'description' => 'Pilihan botol ringkas dalam kemasan karton.',
+            'image_url' => 'https://narmada.co.id/api/image/get/products/4',
+        ],
+        [
+            'slug' => 'narmada-cup-220-ml',
+            'name' => 'Narmada Cup',
+            'size' => '220 ml',
+            'category' => 'Cup',
+            'pack' => '48 cup per karton',
+            'description' => 'Kemasan cup untuk berbagai kebutuhan penyajian.',
+            'image_url' => 'https://narmada.co.id/api/image/get/products/5',
+        ],
+        [
+            'slug' => 'rafa-cup-200-ml',
+            'name' => 'Rafa Cup',
+            'size' => '200 ml',
+            'category' => 'Cup',
+            'pack' => '48 cup per karton',
+            'description' => 'Pilihan cup Rafa dengan ukuran 200 ml.',
+            'image_url' => 'https://narmada.co.id/api/image/get/products/6',
+        ],
+    ],
+    'locations' => [
+        [
+            'id' => 'kantor-pusat',
+            'name' => 'Kantor Pusat PT Narmada',
+            'type' => 'Kantor pusat',
+        ],
+        [
+            'id' => 'pabrik-1',
+            'name' => 'Pabrik 1 (Selat)',
+            'type' => 'Fasilitas produksi',
+        ],
+        [
+            'id' => 'pabrik-2',
+            'name' => 'Pabrik 2 (Lingsar)',
+            'type' => 'Fasilitas produksi',
+        ],
+    ],
+];

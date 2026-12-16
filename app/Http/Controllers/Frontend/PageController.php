@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\Public\CctvController;
+use App\Http\Controllers\Public\NarmadaController;
 use App\Models\Page;
 use App\Models\Setting;
 use App\Support\PagePresenter;
@@ -18,8 +18,8 @@ class PageController extends Controller
         $homepageSlug = Setting::query()->where('key', 'homepage_slug')->value('value') ?: 'home';
         $page = Page::query()->published()->where('slug', $homepageSlug)->first();
 
-        if ($page === null && $homepageSlug === 'home' && config('cms.modules.cctv')) {
-            return app(CctvController::class)();
+        if ($page === null && $homepageSlug === 'home') {
+            return app(NarmadaController::class)->home();
         }
 
         abort_if($page === null, 404);

@@ -10,11 +10,11 @@ class TagSeeder extends Seeder
     public function run(): void
     {
         foreach ([
-            ['name' => 'Rumah', 'slug' => 'rumah'],
-            ['name' => 'Bisnis', 'slug' => 'bisnis'],
-            ['name' => 'Instalasi', 'slug' => 'instalasi'],
-            ['name' => 'Kamera', 'slug' => 'kamera'],
-            ['name' => 'Perawatan', 'slug' => 'perawatan'],
+            ['name' => 'Narmada', 'slug' => 'narmada'],
+            ['name' => 'Galon', 'slug' => 'galon'],
+            ['name' => 'Botol', 'slug' => 'botol'],
+            ['name' => 'Cup', 'slug' => 'cup'],
+            ['name' => 'Kemasan', 'slug' => 'kemasan'],
         ] as $tag) {
             Tag::query()->updateOrCreate(['slug' => $tag['slug']], $tag);
         }

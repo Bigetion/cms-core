@@ -261,7 +261,7 @@ class MenuManagementTest extends TestCase
             'sort_order' => 4,
         ]);
 
-        $this->get('/kontak')
+        $this->get('/kontak-kami')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->has('publicNavigation', 2)

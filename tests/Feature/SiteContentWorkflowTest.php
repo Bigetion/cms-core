@@ -95,7 +95,7 @@ class SiteContentWorkflowTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Website/SentraGuard/SiteContent/Index')
-                ->has('items.data', 3)
+                ->has('items.data', 1)
                 ->where('items.data.0.slug', $published->slug));
 
         $this->get('/layanan/published-service')

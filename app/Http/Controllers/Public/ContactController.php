@@ -32,6 +32,6 @@ class ContactController extends Controller
         ContactSubmission::query()->create($data);
 
         return redirect()->route('public.contact.create')
-            ->with('success', 'Pesan terkirim. Tim kami akan menghubungi Anda secepatnya.');
+            ->with('success', 'Pesan Anda telah tersimpan. Terima kasih sudah menghubungi Narmada.');
     }
 }

@@ -6,7 +6,7 @@ import { Input } from '../../../../Components/UI/input';
 import { Label } from '../../../../Components/UI/label';
 import { Textarea } from '../../../../Components/UI/textarea';
 import RichTextContent from '../../../../Components/RichTextContent';
-import { ArrowLeft, CalendarDays, MessageSquareText, Send, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, CalendarDays, Droplets, MessageSquareText, Send } from 'lucide-react';
 
 function formatDate(value) {
     if (!value) return '';
@@ -23,7 +23,7 @@ export default function Show({ post, comments, settings }) {
 
     function submitComment(event) {
         event.preventDefault();
-        form.post(`/blog/${post.slug}/comments`, {
+        form.post(`/berita/${post.slug}/comments`, {
             preserveScroll: true,
             onSuccess: () => form.reset(),
         });
@@ -44,13 +44,13 @@ export default function Show({ post, comments, settings }) {
             </Head>
             <main className="mx-auto max-w-7xl px-4 py-10 md:px-6 md:py-16">
                 <div className="mx-auto max-w-4xl">
-                    <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-sky-800 hover:text-sky-950">
+                    <Link href="/berita" className="inline-flex items-center gap-2 text-sm font-semibold text-blue-800 hover:text-blue-950">
                         <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Kembali ke artikel
                     </Link>
                     <article className="mt-8">
                         <div className="flex flex-wrap items-center gap-3 text-sm">
                             {post.category && (
-                                <Link href={`/blog?category=${encodeURIComponent(post.category.slug)}`} className="rounded-full bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-800 hover:bg-sky-100">
+                                <Link href={`/berita?category=${encodeURIComponent(post.category.slug)}`} className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-800 hover:bg-blue-100">
                                     {post.category.name}
                                 </Link>
                             )}
@@ -63,10 +63,10 @@ export default function Show({ post, comments, settings }) {
                         {post.featured_image ? (
                             <img src={post.featured_image.url} alt={post.featured_image.alt} className="mt-8 aspect-[16/9] w-full rounded-2xl border border-slate-200 object-cover shadow-sm" />
                         ) : (
-                            <div className="relative mt-8 grid aspect-[16/7] place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-sky-950 via-sky-800 to-emerald-700">
+                            <div className="relative mt-8 grid aspect-[16/7] place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-blue-950 via-blue-800 to-cyan-700">
                                 <div className="absolute -right-14 -top-20 h-72 w-72 rounded-full border border-white/10" />
                                 <div className="absolute -bottom-32 -left-12 h-80 w-80 rounded-full border border-white/10" />
-                                <ShieldCheck className="relative h-14 w-14 text-white/85" strokeWidth={1.4} aria-hidden="true" />
+                                <Droplets className="relative h-14 w-14 text-white/85" strokeWidth={1.4} aria-hidden="true" />
                             </div>
                         )}
                         <div className="mx-auto mt-10 max-w-3xl">
@@ -78,7 +78,7 @@ export default function Show({ post, comments, settings }) {
                                 <div className="mt-9 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-6">
                                     <span className="mr-1 text-sm font-semibold text-slate-700">Topik:</span>
                                     {post.tags.map((tag) => (
-                                        <Link key={tag.slug} href={`/blog?tag=${encodeURIComponent(tag.slug)}`} className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-200">
+                                        <Link key={tag.slug} href={`/berita?tag=${encodeURIComponent(tag.slug)}`} className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-200">
                                             {tag.name}
                                         </Link>
                                     ))}
@@ -87,12 +87,12 @@ export default function Show({ post, comments, settings }) {
                         </div>
                     </article>
                     <div className="mt-12 border-t border-slate-200 pt-6">
-                        <Button asChild variant="secondary"><Link href="/blog"><ArrowLeft className="h-4 w-4" aria-hidden="true" /> Semua artikel</Link></Button>
+                        <Button asChild variant="secondary"><Link href="/berita"><ArrowLeft className="h-4 w-4" aria-hidden="true" /> Semua berita</Link></Button>
                     </div>
                     <section className="mt-12 border-t border-slate-200 pt-8" aria-labelledby="comments-heading">
                         <div className="flex flex-wrap items-end justify-between gap-4">
                             <div>
-                                <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-sky-700">
+                                <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-blue-800">
                                     <MessageSquareText className="h-4 w-4" aria-hidden="true" /> Diskusi
                                 </p>
                                 <h2 id="comments-heading" className="mt-2 text-2xl font-bold tracking-tight text-slate-950">

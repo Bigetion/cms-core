@@ -22,24 +22,24 @@ class ContactWorkflowTest extends TestCase
 
     public function test_public_contact_form_stores_a_valid_submission_in_the_inbox(): void
     {
-        $this->get('/kontak')
+        $this->get('/kontak-kami')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page->component('Website/SentraGuard/Contact'));
 
-        $this->post('/kontak', $this->submissionData())
-            ->assertRedirect('/kontak');
+        $this->post('/kontak-kami', $this->submissionData())
+            ->assertRedirect('/kontak-kami');
 
         $this->assertDatabaseHas('contact_submissions', [
             'name' => 'A Visitor',
             'email' => 'visitor@example.test',
-            'subject' => 'CCTV consultation',
+            'subject' => 'Pertanyaan produk Narmada',
             'status' => 'new',
         ]);
     }
 
     public function test_contact_form_validates_required_fields_without_creating_a_submission(): void
     {
-        $this->post('/kontak', [
+        $this->post('/kontak-kami', [
             'name' => 'A Visitor',
             'email' => 'invalid',
             'subject' => '',
@@ -92,12 +92,12 @@ class ContactWorkflowTest extends TestCase
     public function test_contact_submission_endpoint_is_rate_limited(): void
     {
         for ($index = 1; $index <= 3; $index++) {
-            $this->post('/kontak', $this->submissionData([
+            $this->post('/kontak-kami', $this->submissionData([
                 'email' => "visitor{$index}@example.test",
-            ]))->assertRedirect('/kontak');
+            ]))->assertRedirect('/kontak-kami');
         }
 
-        $this->post('/kontak', $this->submissionData([
+        $this->post('/kontak-kami', $this->submissionData([
             'email' => 'visitor4@example.test',
         ]))->assertTooManyRequests();
     }
@@ -112,8 +112,8 @@ class ContactWorkflowTest extends TestCase
             'name' => 'A Visitor',
             'email' => 'visitor@example.test',
             'phone' => '+62 812 1234 5678',
-            'subject' => 'CCTV consultation',
-            'message' => 'I would like to discuss a security camera setup.',
+            'subject' => 'Pertanyaan produk Narmada',
+            'message' => 'Saya ingin bertanya tentang pilihan kemasan Narmada.',
             ...$overrides,
         ];
     }

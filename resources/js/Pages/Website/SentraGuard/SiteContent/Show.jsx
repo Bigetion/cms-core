@@ -20,13 +20,13 @@ export default function Show({ item, backUrl, typeLabel, settings }) {
                 <article>
                     <Badge variant="success" className="mb-4">{typeLabel}</Badge>
                     {item.event_at && (
-                        <p className="mb-3 flex items-center gap-2 text-sm font-medium text-sky-800">
+                        <p className="mb-3 flex items-center gap-2 text-sm font-medium text-blue-800">
                             <CalendarDays aria-hidden="true" className="h-4 w-4" />
                             {new Date(item.event_at).toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' })}
                         </p>
                     )}
                     <h1 className="max-w-4xl text-3xl font-bold leading-tight tracking-tight text-slate-950 md:text-5xl">{item.title}</h1>
-                    {item.subtitle && <p className="mt-4 text-lg font-semibold text-sky-800">{item.subtitle}</p>}
+                    {item.subtitle && <p className="mt-4 text-lg font-semibold text-blue-800">{item.subtitle}</p>}
                     {item.excerpt && <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">{item.excerpt}</p>}
 
                     {item.featured_image && (
@@ -44,7 +44,7 @@ export default function Show({ item, backUrl, typeLabel, settings }) {
                     )}
 
                     {item.action_url && item.action_label && (
-                        <Button asChild className="mt-8 bg-sky-700 hover:bg-sky-800">
+                        <Button asChild className="mt-8 bg-blue-800 hover:bg-blue-900">
                             {externalAction
                                 ? <a href={item.action_url} target="_blank" rel="noopener noreferrer">{item.action_label} <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></a>
                                 : <Link href={item.action_url}>{item.action_label} <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></Link>}

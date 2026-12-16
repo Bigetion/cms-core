@@ -18,15 +18,17 @@ class SentraGuardSeeder extends Seeder
     public function run(): void
     {
         foreach ([
-            'website_name' => 'SentraGuard CCTV & Security',
-            'website_description' => 'Solusi CCTV dan keamanan untuk rumah, bisnis, dan ruang kerja.',
-            'contact_email' => 'halo@sentralguard.example',
-            'contact_phone' => '+62 21 5550 1234',
-            'address' => 'Jl. Demonstrasi No. 88, Jakarta',
-            'whatsapp_number' => '6281234567890',
+            'website_name' => 'Air Minum Narmada',
+            'website_description' => 'Kenali pilihan produk air minum Narmada dalam kemasan galon, botol, dan cup.',
+            'contact_email' => '',
+            'contact_phone' => '',
+            'address' => '',
+            'whatsapp_number' => '',
             'homepage_slug' => 'home',
-            'brand_primary' => '#0369A1',
-            'brand_accent' => '#16A34A',
+            'brand_primary' => '#0B4A91',
+            'brand_accent' => '#F47A32',
+            'brand_logo_url' => 'https://narmada.co.id/logo.png',
+            'company_name' => 'PT Narmada',
         ] as $key => $value) {
             Setting::query()->updateOrCreate(['key' => $key], ['value' => $value]);
         }
@@ -122,20 +124,20 @@ class SentraGuardSeeder extends Seeder
         );
 
         foreach ([
-            ['title' => 'Tentang SentraGuard', 'slug' => 'tentang', 'excerpt' => 'Tentang layanan keamanan demo SentraGuard.', 'content' => 'SentraGuard adalah contoh identitas demo untuk menguji CoreCMS sebagai fondasi website CCTV dan keamanan. Semua data, paket, dan informasi pada situs ini bersifat fiktif.'],
-            ['title' => 'Layanan Instalasi', 'slug' => 'layanan', 'excerpt' => 'Instalasi, konfigurasi, dan konsultasi CCTV.', 'content' => 'SentraGuard demo mencakup pemasangan kamera, konfigurasi NVR, pengaturan remote viewing, pencabangan jaringan, dan konsultasi penempatan CCTV.'],
-            ['title' => 'Hubungi Kami', 'slug' => 'kontak', 'excerpt' => 'Mulai konsultasi kebutuhan CCTV Anda.', 'content' => 'Gunakan WhatsApp untuk konsultasi paket, kebutuhan kamera, atau penawaran instalasi.'],
-            ['title' => 'Pertanyaan Umum', 'slug' => 'faq', 'excerpt' => 'Jawaban singkat seputar paket dan instalasi CCTV.', 'content' => 'Apakah dapat request kamera tambahan? Paket dapat disesuaikan berdasarkan jumlah titik, kondisi area, jaringan, dan kebutuhan penyimpanan.'],
+            ['title' => 'Tentang Narmada', 'slug' => 'tentang', 'excerpt' => 'Kenali Narmada dan pilihan produk air minumnya.', 'content' => 'Informasi publik Narmada mengenalkan air minum dari sumber pegunungan serta menyebut proses filtrasi dan pengujian laboratorium.', 'status' => 'published', 'robots_index' => true],
+            ['title' => 'Informasi Produk Narmada', 'slug' => 'layanan', 'excerpt' => 'Pilihan produk Narmada dalam berbagai ukuran kemasan.', 'content' => 'Katalog Narmada mencakup kemasan galon 19 liter, botol 1.500 ml, 600 ml, dan 330 ml, serta cup Narmada 220 ml dan Rafa 200 ml.', 'status' => 'draft', 'robots_index' => false],
+            ['title' => 'Kontak Narmada', 'slug' => 'kontak', 'excerpt' => 'Sampaikan pertanyaan mengenai produk Narmada.', 'content' => 'Gunakan formulir kontak untuk mengirim pertanyaan mengenai produk dan kemasan Narmada.', 'status' => 'draft', 'robots_index' => false],
+            ['title' => 'Pertanyaan Umum', 'slug' => 'faq', 'excerpt' => 'Informasi singkat tentang pilihan kemasan Narmada.', 'content' => 'Narmada memiliki pilihan kemasan galon, botol, dan cup. Ukuran serta isi karton dapat dilihat pada halaman Produk.', 'status' => 'published', 'robots_index' => true],
         ] as $page) {
             Page::query()->updateOrCreate(
                 ['slug' => $page['slug']],
                 [
                     ...$page,
                     'template' => 'default',
-                    'status' => 'published',
-                    'published_at' => now(),
+                    'status' => $page['status'],
+                    'published_at' => $page['status'] === 'published' ? now() : null,
                     'sections' => [],
-                    'robots_index' => true,
+                    'robots_index' => $page['robots_index'],
                     'robots_follow' => true,
                 ],
             );
@@ -143,51 +145,52 @@ class SentraGuardSeeder extends Seeder
 
         $headerMenu = Menu::query()->firstOrCreate(
             ['location' => 'header'],
-            ['name' => 'Header Navigation', 'enabled' => true],
+            ['name' => 'Narmada Main Menu', 'enabled' => true],
         );
 
-        foreach ([
-            ['label' => 'Beranda', 'link_type' => 'custom', 'url' => '/'],
-            ['label' => 'Paket CCTV', 'link_type' => 'custom', 'url' => '/paket-cctv'],
-            ['label' => 'Layanan', 'link_type' => 'page', 'page_slug' => 'layanan'],
-            ['label' => 'Artikel', 'link_type' => 'custom', 'url' => '/blog'],
-            ['label' => 'Tentang', 'link_type' => 'page', 'page_slug' => 'tentang'],
-            ['label' => 'Kontak', 'link_type' => 'page', 'page_slug' => 'kontak'],
-        ] as $sortOrder => $item) {
-            MenuItem::query()->firstOrCreate(
-                ['menu_id' => $headerMenu->id, 'label' => $item['label']],
-                [
-                    'link_type' => $item['link_type'],
-                    'page_id' => isset($item['page_slug'])
-                        ? Page::query()->where('slug', $item['page_slug'])->value('id')
-                        : null,
-                    'url' => $item['url'] ?? null,
-                    'open_in_new_tab' => false,
-                    'enabled' => true,
-                    'sort_order' => $sortOrder + 1,
-                ],
-            );
-        }
+        MenuItem::query()->where('menu_id', $headerMenu->id)->delete();
 
-        $aboutMenuItem = $headerMenu->items()->where('label', 'Tentang')->firstOrFail();
-
+        $aboutMenuItem = null;
         foreach ([
-            ['label' => 'Tim dan Guru', 'url' => '/tim'],
-            ['label' => 'Testimoni', 'url' => '/testimoni'],
-            ['label' => 'Pengumuman', 'url' => '/pengumuman'],
+            ['label' => 'Beranda', 'url' => '/'],
+            ['label' => 'Tentang', 'url' => '/tentang'],
+            ['label' => 'Produk', 'url' => '/produk'],
+            ['label' => 'Berita', 'url' => '/berita'],
             ['label' => 'Galeri', 'url' => '/galeri'],
+            ['label' => 'Kontak Kami', 'url' => '/kontak-kami'],
         ] as $sortOrder => $item) {
-            MenuItem::query()->firstOrCreate(
-                ['menu_id' => $headerMenu->id, 'label' => $item['label']],
+            $menuItem = MenuItem::query()->create(
                 [
-                    'parent_id' => $aboutMenuItem->id,
+                    'menu_id' => $headerMenu->id,
                     'link_type' => 'custom',
+                    'label' => $item['label'],
                     'url' => $item['url'],
                     'open_in_new_tab' => false,
                     'enabled' => true,
                     'sort_order' => $sortOrder + 1,
                 ],
             );
+
+            if ($item['label'] === 'Tentang') {
+                $aboutMenuItem = $menuItem;
+            }
+        }
+
+        foreach ([
+            ['label' => 'Kantor Pusat PT Narmada', 'url' => '/tentang#kantor-pusat'],
+            ['label' => 'Pabrik 1 (Selat)', 'url' => '/tentang#pabrik-1'],
+            ['label' => 'Pabrik 2 (Lingsar)', 'url' => '/tentang#pabrik-2'],
+        ] as $sortOrder => $item) {
+            MenuItem::query()->create([
+                'menu_id' => $headerMenu->id,
+                'parent_id' => $aboutMenuItem?->id,
+                'link_type' => 'custom',
+                'label' => $item['label'],
+                'url' => $item['url'],
+                'open_in_new_tab' => false,
+                'enabled' => true,
+                'sort_order' => $sortOrder + 1,
+            ]);
         }
     }
 }

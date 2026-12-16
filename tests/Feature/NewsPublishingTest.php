@@ -37,15 +37,15 @@ class NewsPublishingTest extends TestCase
             'published_at' => now()->addDay(),
         ]);
 
-        $this->get('/blog')
+        $this->get('/berita')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Website/SentraGuard/Blog/Index')
                 ->has('posts.data', 1)
                 ->where('posts.data.0.slug', 'published-article'));
 
-        $this->get('/blog/draft-article')->assertNotFound();
-        $this->get('/blog/scheduled-article')->assertNotFound();
+        $this->get('/berita/draft-article')->assertNotFound();
+        $this->get('/berita/scheduled-article')->assertNotFound();
     }
 
     public function test_author_can_create_drafts_but_cannot_publish_or_edit_another_authors_post(): void
@@ -103,12 +103,12 @@ class NewsPublishingTest extends TestCase
     {
         $this->seed(NewsSeeder::class);
 
-        $post = Post::query()->where('slug', 'hal-yang-perlu-diperiksa-sebelum-memasang-cctv-di-rumah')->firstOrFail();
+        $post = Post::query()->where('slug', 'mengenal-ragam-kemasan-narmada')->firstOrFail();
 
         $this->assertSame('published', $post->status);
-        $this->assertSame('Panduan', $post->category->name);
+        $this->assertSame('Kemasan', $post->category->name);
         $this->assertEqualsCanonicalizing(
-            ['Rumah', 'Instalasi', 'Kamera'],
+            ['Narmada', 'Galon', 'Botol', 'Cup'],
             $post->tags()->pluck('name')->all(),
         );
     }

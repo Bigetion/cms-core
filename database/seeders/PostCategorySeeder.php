@@ -10,9 +10,9 @@ class PostCategorySeeder extends Seeder
     public function run(): void
     {
         foreach ([
-            ['name' => 'Panduan', 'slug' => 'panduan', 'description' => 'Panduan praktis memilih dan menggunakan sistem keamanan.'],
-            ['name' => 'Keamanan', 'slug' => 'keamanan', 'description' => 'Wawasan untuk menjaga rumah dan area usaha.'],
-            ['name' => 'Teknologi CCTV', 'slug' => 'teknologi-cctv', 'description' => 'Penjelasan fitur, perangkat, dan teknologi kamera.'],
+            ['name' => 'Produk', 'slug' => 'produk', 'description' => 'Informasi seputar pilihan produk Narmada.'],
+            ['name' => 'Kemasan', 'slug' => 'kemasan', 'description' => 'Ragam ukuran dan bentuk kemasan Narmada.'],
+            ['name' => 'Informasi', 'slug' => 'informasi', 'description' => 'Berita dan informasi umum Narmada.'],
         ] as $category) {
             PostCategory::query()->updateOrCreate(
                 ['slug' => $category['slug']],

@@ -17,30 +17,36 @@ class PostSeeder extends Seeder
     {
         $authorId = User::query()->where('email', 'admin@corecms.test')->value('id');
 
+        Post::query()->whereIn('slug', [
+            'hal-yang-perlu-diperiksa-sebelum-memasang-cctv-di-rumah',
+            'memilih-resolusi-kamera-sesuai-kebutuhan-area',
+            'checklist-perawatan-cctv-agar-tetap-siap-digunakan',
+        ])->update(['status' => 'archived']);
+
         foreach ([
             [
-                'title' => '5 hal yang perlu diperiksa sebelum memasang CCTV di rumah',
-                'slug' => 'hal-yang-perlu-diperiksa-sebelum-memasang-cctv-di-rumah',
-                'category' => 'panduan',
-                'tags' => ['rumah', 'instalasi', 'kamera'],
-                'excerpt' => 'Mulai dari titik pemasangan hingga akses pengguna, perencanaan sederhana membantu sistem CCTV bekerja lebih efektif.',
-                'content' => "Pemasangan CCTV yang baik dimulai dari memahami area yang perlu dipantau. Tandai pintu masuk, garasi, dan area luar yang paling sering digunakan.\n\nPeriksa kondisi pencahayaan dan jangkauan jaringan di setiap titik. Posisi kamera yang tepat sering kali lebih berguna daripada menambah kamera tanpa perencanaan.\n\nTerakhir, tentukan siapa yang dapat mengakses rekaman dan bagaimana perangkat akan dirawat. Simpan kredensial dengan aman dan tinjau pengaturan akses secara berkala.",
+                'title' => 'Mengenal ragam kemasan Narmada',
+                'slug' => 'mengenal-ragam-kemasan-narmada',
+                'category' => 'kemasan',
+                'tags' => ['narmada', 'galon', 'botol', 'cup'],
+                'excerpt' => 'Katalog Narmada mencakup galon, botol dalam beberapa ukuran, dan kemasan cup.',
+                'content' => "Pilihan kemasan Narmada mencakup galon 19 liter, botol 1.500 ml, 600 ml, dan 330 ml, serta cup Narmada 220 ml dan Rafa 200 ml.\n\nSetiap bentuk kemasan memiliki ukuran dan isi karton yang berbeda. Rincian ukuran dapat dilihat pada halaman Produk.\n\nInformasi ini merangkum katalog publik Narmada. Ketersediaan produk dapat dikonfirmasi melalui kanal resmi Narmada.",
             ],
             [
-                'title' => 'Memilih resolusi kamera sesuai kebutuhan area',
-                'slug' => 'memilih-resolusi-kamera-sesuai-kebutuhan-area',
-                'category' => 'teknologi-cctv',
-                'tags' => ['kamera', 'bisnis'],
-                'excerpt' => 'Resolusi bukan satu-satunya faktor. Jarak, pencahayaan, sudut pandang, dan ruang penyimpanan juga perlu diperhitungkan.',
-                'content' => "Resolusi yang lebih tinggi dapat membantu menangkap detail, tetapi hasil akhirnya tetap dipengaruhi oleh lensa, pencahayaan, dan posisi kamera.\n\nUntuk area yang luas, perhatikan sudut pandang dan jarak objek. Untuk area masuk, tentukan kebutuhan detail seperti mengenali wajah atau membaca plat kendaraan.\n\nSesuaikan juga kapasitas penyimpanan dan koneksi jaringan agar rekaman dapat digunakan sesuai kebutuhan.",
+                'title' => 'Pilihan ukuran botol Narmada',
+                'slug' => 'pilihan-ukuran-botol-narmada',
+                'category' => 'produk',
+                'tags' => ['narmada', 'botol', 'kemasan'],
+                'excerpt' => 'Botol Narmada tersedia dalam ukuran 1.500 ml, 600 ml, dan 330 ml pada katalog publik.',
+                'content' => "Katalog publik Narmada menampilkan pilihan botol 1.500 ml, 600 ml, dan 330 ml.\n\nInformasi isi karton yang tercantum adalah 12 botol untuk ukuran 1.500 ml, serta 24 botol untuk ukuran 600 ml dan 330 ml.\n\nRincian produk pada situs dapat berubah. Silakan konfirmasi ketersediaan melalui kanal resmi Narmada.",
             ],
             [
-                'title' => 'Checklist perawatan CCTV agar tetap siap digunakan',
-                'slug' => 'checklist-perawatan-cctv-agar-tetap-siap-digunakan',
-                'category' => 'keamanan',
-                'tags' => ['perawatan', 'rumah', 'bisnis'],
-                'excerpt' => 'Pemeriksaan berkala pada lensa, penyimpanan, dan akses membantu menemukan gangguan sebelum rekaman dibutuhkan.',
-                'content' => "Bersihkan permukaan lensa dengan bahan yang sesuai dan pastikan tidak ada benda yang menghalangi sudut pandang kamera.\n\nPeriksa sampel rekaman, waktu pada perangkat, status penyimpanan, dan notifikasi gangguan. Pastikan tanggal retensi sesuai kebijakan dan kebutuhan Anda.\n\nUji akun pengguna secara berkala. Hapus akses yang tidak lagi diperlukan dan gunakan kata sandi yang kuat serta berbeda.",
+                'title' => 'Mengenal pilihan kemasan cup Narmada',
+                'slug' => 'mengenal-pilihan-kemasan-cup-narmada',
+                'category' => 'produk',
+                'tags' => ['narmada', 'cup', 'kemasan'],
+                'excerpt' => 'Pilihan kemasan cup pada katalog Narmada mencakup Narmada Cup 220 ml dan Rafa Cup 200 ml.',
+                'content' => "Katalog publik menampilkan Narmada Cup ukuran 220 ml dan Rafa Cup ukuran 200 ml.\n\nIsi per karton yang dicantumkan adalah 48 cup untuk masing-masing pilihan tersebut.\n\nGunakan halaman Produk untuk melihat daftar kemasan, dan konfirmasikan ketersediaan kepada Narmada.",
             ],
         ] as $index => $article) {
             $category = PostCategory::query()->where('slug', $article['category'])->firstOrFail();

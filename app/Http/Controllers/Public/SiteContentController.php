@@ -14,29 +14,29 @@ class SiteContentController extends Controller
     public function services(): Response
     {
         return $this->collection('service', [
-            'title' => 'Layanan dan Program',
-            'eyebrow' => 'Yang kami tawarkan',
-            'description' => 'Temukan layanan, program, dan solusi yang dapat disesuaikan dengan kebutuhan Anda.',
-            'empty' => 'Belum ada layanan yang dipublikasikan.',
+            'title' => 'Informasi Narmada',
+            'eyebrow' => 'Informasi produk',
+            'description' => 'Lihat informasi dan pembaruan Narmada yang dipublikasikan melalui situs ini.',
+            'empty' => 'Belum ada informasi yang dipublikasikan.',
         ]);
     }
 
     public function team(): Response
     {
         return $this->collection('team_member', [
-            'title' => 'Tim dan Tenaga Pengajar',
-            'eyebrow' => 'Orang-orang di balik layanan',
-            'description' => 'Kenali tim, staf, dan tenaga pengajar yang mendukung komunitas kami.',
-            'empty' => 'Profil tim belum tersedia.',
+            'title' => 'Tim Narmada',
+            'eyebrow' => 'Informasi perusahaan',
+            'description' => 'Informasi tim akan ditampilkan di sini jika dipublikasikan.',
+            'empty' => 'Belum ada profil yang dipublikasikan.',
         ]);
     }
 
     public function testimonials(): Response
     {
         return $this->collection('testimonial', [
-            'title' => 'Cerita dari Komunitas',
-            'eyebrow' => 'Pengalaman mereka',
-            'description' => 'Cerita dan pengalaman dari pelanggan, orang tua, siswa, dan komunitas.',
+            'title' => 'Cerita Narmada',
+            'eyebrow' => 'Cerita dan pengalaman',
+            'description' => 'Cerita yang dipublikasikan melalui kanal Narmada.',
             'empty' => 'Belum ada testimoni yang dipublikasikan.',
         ]);
     }
@@ -44,9 +44,9 @@ class SiteContentController extends Controller
     public function announcements(): Response
     {
         return $this->collection('announcement', [
-            'title' => 'Pengumuman dan Kabar Terbaru',
+            'title' => 'Pengumuman Narmada',
             'eyebrow' => 'Informasi terkini',
-            'description' => 'Ikuti informasi penting, agenda, dan kabar terbaru dari organisasi kami.',
+            'description' => 'Ikuti pengumuman yang dipublikasikan melalui situs Narmada.',
             'empty' => 'Belum ada pengumuman yang dipublikasikan.',
         ]);
     }
@@ -54,16 +54,16 @@ class SiteContentController extends Controller
     public function gallery(): Response
     {
         return $this->collection('gallery', [
-            'title' => 'Galeri',
-            'eyebrow' => 'Momen dan dokumentasi',
-            'description' => 'Jelajahi dokumentasi kegiatan, layanan, fasilitas, dan momen penting.',
-            'empty' => 'Galeri belum memiliki dokumentasi.',
+            'title' => 'Galeri Produk Narmada',
+            'eyebrow' => 'Pilihan kemasan',
+            'description' => 'Lihat pilihan kemasan produk Narmada.',
+            'empty' => 'Belum ada dokumentasi yang dipublikasikan.',
         ]);
     }
 
     public function showService(string $slug): Response
     {
-        return $this->show('service', $slug, '/layanan', 'Layanan dan Program');
+        return $this->show('service', $slug, '/layanan', 'Informasi Narmada');
     }
 
     public function showAnnouncement(string $slug): Response

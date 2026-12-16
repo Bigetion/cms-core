@@ -30,7 +30,7 @@ class CommentModerationTest extends TestCase
 
     public function test_public_comments_wait_for_approval_and_only_approved_comments_are_visible(): void
     {
-        $this->post('/blog/article-with-discussion/comments', [
+        $this->post('/berita/article-with-discussion/comments', [
             'author_name' => 'Pending Reader',
             'author_email' => 'pending@example.test',
             'content' => 'Please review this comment.',
@@ -49,7 +49,7 @@ class CommentModerationTest extends TestCase
             'content' => 'This comment is public.',
         ]);
 
-        $this->get('/blog/article-with-discussion')
+        $this->get('/berita/article-with-discussion')
             ->assertOk()
             ->assertDontSee('private@example.test')
             ->assertInertia(fn (Assert $page) => $page
@@ -63,11 +63,11 @@ class CommentModerationTest extends TestCase
     {
         $this->post->update(['comments_enabled' => false]);
 
-        $this->post('/blog/article-with-discussion/comments', $this->commentData())
+        $this->post('/berita/article-with-discussion/comments', $this->commentData())
             ->assertNotFound();
 
         $draft = Post::factory()->create(['slug' => 'draft-article']);
-        $this->post("/blog/{$draft->slug}/comments", $this->commentData())
+        $this->post("/berita/{$draft->slug}/comments", $this->commentData())
             ->assertNotFound();
     }
 
@@ -103,12 +103,12 @@ class CommentModerationTest extends TestCase
     public function test_public_comment_submission_is_rate_limited(): void
     {
         for ($index = 1; $index <= 5; $index++) {
-            $this->post('/blog/article-with-discussion/comments', $this->commentData([
+            $this->post('/berita/article-with-discussion/comments', $this->commentData([
                 'author_email' => "reader{$index}@example.test",
             ]))->assertRedirect();
         }
 
-        $this->post('/blog/article-with-discussion/comments', $this->commentData([
+        $this->post('/berita/article-with-discussion/comments', $this->commentData([
             'author_email' => 'reader6@example.test',
         ]))->assertTooManyRequests();
     }

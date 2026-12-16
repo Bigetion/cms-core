@@ -19,7 +19,7 @@ class SeoController extends Controller
             : null;
         $urls = [];
         $homepageIsIndexable = $homepage?->robots_index
-            ?? ($homepageSlug === 'home' && config('cms.modules.cctv'));
+            ?? ($homepageSlug === 'home');
 
         if ($indexingEnabled && $homepageIsIndexable) {
             $urls[] = [

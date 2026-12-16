@@ -1,152 +1,180 @@
-import { Link } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
+import { ArrowRight, Droplets, FlaskConical, PackageCheck, Recycle } from 'lucide-react';
 import Layout from './Layout';
-import { Badge } from '../../../Components/UI/badge';
-import { Button } from '../../../Components/UI/button';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../../../Components/UI/card';
-import { ShieldCheck, Camera, HardDrive, Smartphone, Wrench, ArrowRight, Check } from 'lucide-react';
+import ProductImage from '../../../Components/Website/ProductImage';
 
-function formatPrice(value) {
-    if (! value) return null;
-    return new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        maximumFractionDigits: 0,
-    }).format(Number(value));
+function formatDate(value) {
+    if (!value) {
+        return '';
+    }
+
+    return new Intl.DateTimeFormat('id-ID', { dateStyle: 'long' }).format(new Date(value));
 }
 
-function WhatsAppUrl(settings, packageName = null) {
-    if (! settings?.whatsapp_number) return null;
-    const message = packageName
-        ? `Halo, saya ingin konsultasi mengenai paket ${packageName}. Bisa bantu rekomendasi yang sesuai kebutuhan saya?`
-        : 'Halo, saya ingin konsultasi kebutuhan CCTV untuk lokasi saya.';
-    return `https://wa.me/${settings.whatsapp_number.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
-}
+export default function Home({ narmada, products, recentNews, settings }) {
+    const heroProduct = products[1] || products[0];
 
-export default function Home({ packages, settings }) {
     return (
         <Layout settings={settings}>
+            <Head title={settings?.website_name || narmada.name}>
+                <meta name="description" content={settings?.website_description || 'Kenali pilihan produk air minum Narmada.'} />
+            </Head>
             <main>
-                <section className="overflow-hidden border-b border-sky-100 bg-gradient-to-br from-sky-50 via-white to-emerald-50">
-                    <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-[1.05fr_.95fr] lg:items-center">
-                        <div>
-                            <Badge variant="success" className="mb-5 border-emerald-200 bg-white">Solusi CCTV untuk berbagai kebutuhan</Badge>
-                            <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-slate-950 md:text-6xl">
-                                Pengawasan lebih jelas, <span className="text-sky-700">keamanan lebih tertata.</span>
+                <section className="relative isolate overflow-hidden bg-[#eff7ff]">
+                    <div aria-hidden="true" className="absolute -right-36 -top-32 -z-10 h-[34rem] w-[34rem] rounded-full bg-blue-200/60 blur-3xl" />
+                    <div aria-hidden="true" className="absolute -bottom-48 left-1/4 -z-10 h-[28rem] w-[28rem] rounded-full bg-orange-100/70 blur-3xl" />
+                    <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:px-6 md:py-20 lg:grid-cols-[1fr_.85fr] lg:items-center lg:py-24">
+                        <div className="relative z-10">
+                            <p className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-blue-800">
+                                <Droplets aria-hidden="true" className="h-4 w-4" /> Air minum Narmada
+                            </p>
+                            <h1 className="mt-6 max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-slate-950 md:text-6xl">
+                                Kesegaran untuk <span className="text-blue-800">setiap momen.</span>
                             </h1>
-                            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-                                Jelajahi paket CCTV untuk rumah dan bisnis, lengkap dengan perangkat dan pilihan instalasi yang dapat disesuaikan.
+                            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
+                                Temukan pilihan kemasan Narmada — dari galon hingga botol dan cup untuk berbagai kebutuhan.
                             </p>
                             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                                <Button asChild className="bg-sky-700 hover:bg-sky-800">
-                                    <Link href="/paket-cctv">Lihat Paket CCTV <ArrowRight className="h-4 w-4" /></Link>
-                                </Button>
-                                {WhatsAppUrl(settings) && (
-                                    <a href={WhatsAppUrl(settings)} target="_blank" rel="noreferrer">
-                                        <Button variant="secondary" className="w-full border-emerald-200 text-emerald-700 hover:bg-emerald-50 sm:w-auto">Konsultasi Gratis</Button>
-                                    </a>
-                                )}
+                                <Link href="/produk" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-blue-800 px-6 text-sm font-bold text-white transition-colors hover:bg-blue-900">
+                                    Jelajahi produk <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                                </Link>
+                                <Link href="/tentang" className="inline-flex min-h-12 items-center justify-center rounded-full border border-blue-200 bg-white px-6 text-sm font-bold text-blue-900 transition-colors hover:bg-blue-50">
+                                    Tentang Narmada
+                                </Link>
                             </div>
+                            <p className="mt-6 text-xs leading-5 text-slate-500">Informasi produk pada situs ini mengikuti katalog publik Narmada.</p>
                         </div>
 
-                        <div className="relative">
-                            <div className="absolute -inset-8 rounded-full bg-sky-200/40 blur-3xl"></div>
-                            <Card className="relative overflow-hidden border-sky-200 bg-slate-950 text-white shadow-2xl shadow-sky-950/10">
-                                <CardContent className="p-6 md:p-8">
-                                    <div className="mb-6 flex items-center justify-between">
-                                        <span className="text-xs font-bold uppercase tracking-[0.18em] text-sky-300">Area Overview</span>
-                                        <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300">Demo interface</span>
+                        <div className="relative mx-auto w-full max-w-lg">
+                            <div aria-hidden="true" className="absolute inset-5 rounded-[42%] bg-blue-700/10 blur-2xl" />
+                            <div className="relative overflow-hidden rounded-[2rem] border border-white bg-white/70 p-3 shadow-[0_35px_90px_-40px_rgba(16,74,153,0.5)]">
+                                <ProductImage product={heroProduct} className="aspect-[4/4.2] rounded-[1.5rem]" />
+                                <div className="absolute bottom-7 left-7 right-7 flex items-center justify-between rounded-2xl border border-white/80 bg-white/90 p-4 shadow-lg backdrop-blur">
+                                    <div>
+                                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-700">{heroProduct.category}</p>
+                                        <p className="mt-1 text-xl font-bold text-slate-950">{heroProduct.size}</p>
                                     </div>
-                                    <div className="grid grid-cols-2 gap-3">
-                                        {[1, 2, 3, 4].map((camera) => (
-                                            <div key={camera} className="relative aspect-video overflow-hidden rounded-lg border border-white/10 bg-slate-900">
-                                                <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(14,165,233,.10),transparent)]"></div>
-                                                <Camera className="absolute bottom-3 right-3 h-5 w-5 text-slate-500" />
-                                                <span className="absolute left-3 top-3 rounded bg-slate-950/70 px-2 py-1 text-[10px] font-semibold text-slate-300">CAM-{camera}</span>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </CardContent>
-                            </Card>
+                                    <span className="grid h-11 w-11 place-items-center rounded-full bg-orange-400 text-blue-950">
+                                        <Droplets aria-hidden="true" className="h-5 w-5" />
+                                    </span>
+                                </div>
+                            </div>
+                            <div className="absolute -left-4 top-12 hidden rounded-2xl border border-blue-100 bg-white px-4 py-3 shadow-lg sm:block">
+                                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-blue-700">Pilihan kemasan</p>
+                                <p className="mt-1 text-sm font-bold text-slate-900">Galon · Botol · Cup</p>
+                            </div>
                         </div>
                     </div>
                 </section>
 
-                <section className="border-b border-slate-200 bg-white">
-                    <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-4 md:grid-cols-4 md:px-6">
+                <section aria-label="Informasi Narmada" className="border-y border-blue-100 bg-white">
+                    <div className="mx-auto grid max-w-7xl gap-1 px-4 py-5 sm:grid-cols-3 md:px-6">
                         {[
-                            [ShieldCheck, 'Keamanan Tertata', 'Konfigurasi sesuai kebutuhan'],
-                            [Camera, 'Pilihan Kamera', 'Indoor dan outdoor'],
-                            [HardDrive, 'Penyimpanan', 'Sesuaikan kapasitas'],
-                            [Smartphone, 'Akses Mobile', 'Setup remote viewing'],
+                            [PackageCheck, 'Ragam ukuran', 'Pilihan kemasan galon, botol, dan cup'],
+                            [FlaskConical, 'Proses terinformasi', 'Situs Narmada menyebut filtrasi dan pengujian'],
+                            [Recycle, 'Kemasan', 'Informasi publik menyoroti kemasan yang dapat didaur ulang'],
                         ].map(([Icon, title, description]) => (
-                            <div key={title} className="border-slate-200 px-3 py-6 md:border-r md:px-5 md:last:border-r-0">
-                                <Icon className="mb-3 h-5 w-5 text-sky-700" />
-                                <p className="text-sm font-bold text-slate-900">{title}</p>
-                                <p className="mt-1 text-xs text-slate-500">{description}</p>
+                            <div key={title} className="flex items-start gap-3 rounded-2xl px-3 py-4 sm:px-5">
+                                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-800">
+                                    <Icon aria-hidden="true" className="h-5 w-5" />
+                                </span>
+                                <div>
+                                    <p className="text-sm font-bold text-slate-950">{title}</p>
+                                    <p className="mt-1 text-xs leading-5 text-slate-500">{description}</p>
+                                </div>
                             </div>
                         ))}
                     </div>
                 </section>
 
                 <section className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-20">
-                    <div className="mb-8 flex items-end justify-between gap-4">
-                        <div>
-                            <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-sky-700">Paket unggulan</p>
-                            <h2 className="text-3xl font-bold tracking-tight text-slate-950">Pilihan CCTV yang mudah diperbandingkan</h2>
+                    <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                        <div className="max-w-2xl">
+                            <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-800">Katalog Narmada</p>
+                            <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 md:text-4xl">Temukan ukuran yang sesuai.</h2>
+                            <p className="mt-3 leading-7 text-slate-600">Kenali berbagai pilihan kemasan dalam satu tempat.</p>
                         </div>
-                        <Link href="/paket-cctv" className="hidden text-sm font-semibold text-sky-700 hover:text-sky-900 sm:block">Lihat semua paket</Link>
+                        <Link href="/produk" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-blue-800 transition-colors hover:text-orange-600">
+                            Lihat semua produk <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                        </Link>
                     </div>
-
-                    <div className="grid gap-5 md:grid-cols-3">
-                        {packages.map((packageItem) => (
-                            <Card key={packageItem.id} className="overflow-hidden border-slate-200 transition-shadow hover:shadow-xl hover:shadow-slate-200/60">
-                                <CardHeader className="pb-4">
-                                    <div className="mb-4 flex items-center justify-between">
-                                        <Badge variant="secondary">{packageItem.category}</Badge>
-                                        {packageItem.featured && <Badge variant="success">Unggulan</Badge>}
-                                    </div>
-                                    <CardTitle className="text-xl">{packageItem.name}</CardTitle>
-                                    <CardDescription className="min-h-12 leading-6">{packageItem.tagline}</CardDescription>
-                                </CardHeader>
-                                <CardContent>
-                                    <div className="grid gap-2 border-y border-slate-100 py-4 text-sm">
-                                        {packageItem.camera_count && <p className="flex items-center gap-2 text-slate-600"><Camera className="h-4 w-4 text-sky-700" /> {packageItem.camera_count} kamera</p>}
-                                        {packageItem.recorder_type && <p className="flex items-center gap-2 text-slate-600"><HardDrive className="h-4 w-4 text-sky-700" /> {packageItem.recorder_type}</p>}
-                                        {packageItem.remote_view_included && <p className="flex items-center gap-2 text-slate-600"><Smartphone className="h-4 w-4 text-sky-700" /> Remote viewing</p>}
-                                    </div>
-                                    <div className="mt-5">
-                                        {packageItem.promotional_price ? (
-                                            <div>
-                                                <p className="text-xs text-slate-400 line-through">{formatPrice(packageItem.base_price)}</p>
-                                                <p className="mt-1 text-xl font-bold text-slate-950">{formatPrice(packageItem.promotional_price)}</p>
-                                            </div>
-                                        ) : packageItem.base_price ? (
-                                            <p className="text-xl font-bold text-slate-950">{formatPrice(packageItem.base_price)}</p>
-                                        ) : (
-                                            <p className="text-sm font-semibold text-slate-700">Hubungi untuk penawaran</p>
-                                        )}
-                                    </div>
-                                    <Button asChild variant="secondary" className="mt-5 w-full">
-                                        <Link href={`/paket-cctv/${packageItem.slug}`}>Lihat detail <ArrowRight className="h-4 w-4" /></Link>
-                                    </Button>
-                                </CardContent>
-                            </Card>
+                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                        {products.map((product) => (
+                            <article key={product.slug} className="group overflow-hidden rounded-3xl border border-slate-200 bg-white transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-950/5">
+                                <ProductImage product={product} className="aspect-[4/3]" />
+                                <div className="p-5">
+                                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-700">{product.category}</p>
+                                    <h3 className="mt-2 text-lg font-bold text-slate-950">{product.name}</h3>
+                                    <p className="mt-1 text-2xl font-extrabold tracking-tight text-blue-900">{product.size}</p>
+                                    <p className="mt-3 text-sm leading-6 text-slate-600">{product.pack}</p>
+                                </div>
+                            </article>
                         ))}
                     </div>
                 </section>
 
-                <section className="bg-sky-950 text-white">
-                    <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-14 md:flex-row md:items-center md:justify-between md:px-6">
+                <section className="bg-blue-950 text-white">
+                    <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:px-6 md:py-20 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
                         <div>
-                            <p className="text-xs font-bold uppercase tracking-[0.14em] text-sky-300">Konsultasi kebutuhan</p>
-                            <h2 className="mt-2 text-3xl font-bold">Belum yakin paket mana yang tepat?</h2>
-                            <p className="mt-2 text-sm text-sky-100/70">Diskusikan jumlah titik kamera, tipe ruang, dan kebutuhan penyimpanan.</p>
+                            <p className="text-xs font-bold uppercase tracking-[0.18em] text-orange-300">Tentang Narmada</p>
+                            <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">Berawal dari alam, hadir dalam beragam kemasan.</h2>
                         </div>
-                        {WhatsAppUrl(settings) && (
-                            <a href={WhatsAppUrl(settings)} target="_blank" rel="noreferrer">
-                                <Button className="bg-emerald-500 text-emerald-950 hover:bg-emerald-400">Chat WhatsApp</Button>
-                            </a>
-                        )}
+                        <div>
+                            <p className="max-w-2xl text-base leading-8 text-blue-100/80">
+                                Situs Narmada memperkenalkan air minum dari sumber pegunungan dan menyampaikan informasi mengenai proses pengolahan serta pilihan kemasannya.
+                            </p>
+                            <Link href="/tentang" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-bold text-blue-950 transition-colors hover:bg-blue-50">
+                                Kenali Narmada <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                            </Link>
+                        </div>
+                    </div>
+                </section>
+
+                {recentNews.length > 0 && (
+                    <section className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-20">
+                        <div className="mb-8 flex items-end justify-between gap-4">
+                            <div>
+                                <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-800">Kabar Narmada</p>
+                                <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-950">Cerita dan informasi terbaru.</h2>
+                            </div>
+                            <Link href="/berita" className="hidden items-center gap-2 text-sm font-bold text-blue-800 hover:text-orange-600 sm:inline-flex">
+                                Semua berita <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                            </Link>
+                        </div>
+                        <div className="grid gap-5 md:grid-cols-3">
+                            {recentNews.map((news) => (
+                                <article key={news.slug} className="overflow-hidden rounded-3xl border border-slate-200 bg-white">
+                                    {news.featured_image ? (
+                                        <img src={news.featured_image.url} alt={news.featured_image.alt} className="aspect-[16/10] w-full object-cover" loading="lazy" />
+                                    ) : (
+                                        <div className="grid aspect-[16/10] place-items-center bg-gradient-to-br from-blue-100 to-sky-50 text-blue-800">
+                                            <Droplets aria-hidden="true" className="h-10 w-10" strokeWidth={1.4} />
+                                        </div>
+                                    )}
+                                    <div className="p-5">
+                                        <p className="text-xs font-medium text-slate-500">{formatDate(news.published_at)}</p>
+                                        <h3 className="mt-3 text-lg font-bold leading-snug text-slate-950">{news.title}</h3>
+                                        <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">{news.excerpt}</p>
+                                        <Link href={`/berita/${news.slug}`} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-blue-800 hover:text-orange-600">
+                                            Baca selengkapnya <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                                        </Link>
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+                    </section>
+                )}
+
+                <section className="px-4 pb-16 md:px-6 md:pb-20">
+                    <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#f7f9fc] px-6 py-10 md:flex md:items-center md:justify-between md:px-10 md:py-12">
+                        <div>
+                            <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-800">Hubungi kami</p>
+                            <h2 className="mt-3 max-w-2xl text-2xl font-bold tracking-tight text-slate-950 md:text-3xl">Ada pertanyaan tentang produk Narmada?</h2>
+                            <p className="mt-3 text-sm leading-6 text-slate-600">Kirim pesan melalui formulir kontak.</p>
+                        </div>
+                        <Link href="/kontak-kami" className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-orange-400 px-6 text-sm font-bold text-blue-950 transition-colors hover:bg-orange-300 md:mt-0">
+                            Hubungi Narmada <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                        </Link>
                     </div>
                 </section>
             </main>
