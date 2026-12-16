@@ -1,0 +1,19 @@
+# CoreCMS Implementation Plan
+
+## Baseline
+- Build Laravel 13 application with React 19, Inertia.js 3, and SQLite.
+- Preserve both specification documents as source requirements.
+- Do not introduce Tailwind or a component library into the foundation.
+
+## Delivery phases
+1. Phase 0: repository audit, toolchain, Inertia baseline, and SQLite verification.
+2. Phase 1: authentication, admin layout, users, roles, permissions, and dashboard.
+3. Phase 2: pages, media, menus, settings, SEO, revisions, and public rendering.
+4. Phase 3: section registry, editor, validation, reordering, preview, and renderer.
+5. Phase 4: reusable modules, configuration, disabled-route enforcement, and public routes.
+6. Phase 5: CCTV package/catalog module and WhatsApp consultation behavior.
+7. Phase 6: fictional CCTV website preset and end-to-end seeded experience.
+8. Phase 7: security, test matrix, build, documentation, backup, and deployment.
+
+## Completion rule
+No phase is complete until relevant tests pass and the required database-to-Inertia-to-React workflow is verified.

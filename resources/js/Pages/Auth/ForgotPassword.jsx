@@ -1,0 +1,67 @@
+import { Link, useForm } from '@inertiajs/react';
+import { ArrowLeft, Mail } from 'lucide-react';
+import { Button } from '../../Components/UI/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../Components/UI/card';
+import { Input } from '../../Components/UI/input';
+import { Label } from '../../Components/UI/label';
+
+export default function ForgotPassword({ app, flash }) {
+    const form = useForm({ email: '' });
+
+    function submit(event) {
+        event.preventDefault();
+        form.post('/forgot-password');
+    }
+
+    return (
+        <main className="grid min-h-screen place-items-center bg-slate-50 px-4 py-12">
+            <div className="w-full max-w-md">
+                <div className="mb-6 flex items-center justify-center gap-3">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-700 text-sm font-bold text-white shadow-lg shadow-blue-200">C</span>
+                    <span className="text-lg font-bold tracking-tight text-slate-950">{app?.name || 'CoreCMS'}</span>
+                </div>
+                <Card className="shadow-xl shadow-slate-200/60">
+                    <CardHeader className="pb-5 text-center">
+                        <span className="mx-auto mb-4 grid h-11 w-11 place-items-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600">
+                            <Mail className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <CardTitle className="text-xl">Reset your password</CardTitle>
+                        <CardDescription>Enter your account email and we will send a reset link if it matches an account.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        {flash?.success && (
+                            <p className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800" role="status">
+                                {flash.success}
+                            </p>
+                        )}
+                        <form className="space-y-5" onSubmit={submit}>
+                            <div className="space-y-2">
+                                <Label htmlFor="email">Email</Label>
+                                <Input
+                                    id="email"
+                                    type="email"
+                                    autoComplete="email"
+                                    required
+                                    aria-invalid={Boolean(form.errors.email)}
+                                    aria-describedby={form.errors.email ? 'forgot-email-error' : undefined}
+                                    value={form.data.email}
+                                    onChange={(event) => form.setData('email', event.target.value)}
+                                    placeholder="you@example.com"
+                                />
+                                {form.errors.email && <p id="forgot-email-error" className="text-sm text-red-600">{form.errors.email}</p>}
+                            </div>
+                            <Button type="submit" className="w-full" disabled={form.processing}>
+                                <Mail className="h-4 w-4" aria-hidden="true" />
+                                {form.processing ? 'Sending link...' : 'Send reset link'}
+                            </Button>
+                        </form>
+                        <Link href="/login" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-950">
+                            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                            Back to sign in
+                        </Link>
+                    </CardContent>
+                </Card>
+            </div>
+        </main>
+    );
+}
