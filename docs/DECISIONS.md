@@ -33,7 +33,8 @@
 - Tailwind and the component libraries are application dependencies because the user explicitly selected a modern component-library approach.
 
 ## SentraGuard demo
-- SentraGuard is a fictional test project and must never be presented as a real customer or real security claim.
+- SentraGuard is a legacy, fictional project profile and must never be presented as a real customer or real security claim.
+- SentraGuard/CCTV content is not a CoreCMS default and must only be seeded when that project profile is explicitly selected.
 - Package records are stored in SQLite and rendered by the public Laravel/Inertia application.
 - WhatsApp numbers and message templates are settings/configuration data, not hardcoded React values.
 - Active promotions are calculated server-side from configured start/end timestamps.

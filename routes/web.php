@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\Admin\ActivityLogController;
-use App\Http\Controllers\Admin\CctvPackageController;
 use App\Http\Controllers\Admin\CommentController;
 use App\Http\Controllers\Admin\ContactSubmissionController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -37,10 +36,8 @@ Route::get('/produk', [NarmadaController::class, 'products'])->name('public.prod
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('public.sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('public.robots');
 
-Route::middleware('module:cctv')->group(function (): void {
-    Route::redirect('/paket-cctv', '/produk', 301)->name('public.packages.legacy');
-    Route::redirect('/paket-cctv/{slug}', '/produk', 301)->name('public.package.detail.legacy');
-});
+Route::redirect('/paket-cctv', '/produk', 301)->name('public.packages.legacy');
+Route::redirect('/paket-cctv/{slug}', '/produk', 301)->name('public.package.detail.legacy');
 
 Route::middleware('module:posts')->group(function (): void {
     Route::get('/berita', [BlogController::class, 'index'])->name('public.blog.index');
@@ -147,9 +144,6 @@ Route::middleware(['auth', RecordAdminActivity::class])->prefix('admin')->name('
     Route::match(['get', 'post'], 'settings', SettingController::class)
         ->middleware('can:settings.manage')
         ->name('settings');
-    Route::resource('cctv-packages', CctvPackageController::class)
-        ->except(['create', 'edit', 'show'])
-        ->middleware(['can:cctv.packages.manage', 'module:cctv']);
     Route::resource('posts', PostController::class)
         ->except(['show'])
         ->middleware(['can:posts.view', 'module:posts']);

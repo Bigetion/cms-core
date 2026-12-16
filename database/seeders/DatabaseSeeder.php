@@ -14,9 +14,19 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $projectProfile = config('cms.project_profile');
+        $projectSeeders = config('cms.project_seeders', []);
+
+        if (! is_string($projectProfile) || ! array_key_exists($projectProfile, $projectSeeders)) {
+            throw new \RuntimeException("CMS project profile [{$projectProfile}] is not registered.");
+        }
+
         $this->call(CoreCmsSeeder::class);
-        $this->call(SentraGuardSeeder::class);
-        $this->call(NewsSeeder::class);
-        $this->call(SiteContentSeeder::class);
+
+        $projectSeeder = $projectSeeders[$projectProfile];
+
+        if (is_string($projectSeeder)) {
+            $this->call($projectSeeder);
+        }
     }
 }

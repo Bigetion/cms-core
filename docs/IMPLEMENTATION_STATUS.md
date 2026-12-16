@@ -188,3 +188,11 @@ Phase 4 — reusable domain modules and module activation boundaries.
 ### Verification
 - Complete Laravel suite: 25 tests passed, 107 assertions.
 - Production frontend build: passed (Vite reports the existing >500 kB JavaScript chunk warning).
+
+## Narmada demo scope update
+
+- CCTV packages were demo content, not a CoreCMS feature. The admin CRUD, permission, models, routes, seed records, and database tables have been removed.
+- Existing `/paket-cctv` URLs still redirect to `/produk`.
+- The removal migration drops demo package data. Rolling it back restores empty tables, not the sample records.
+- `DatabaseSeeder` now uses an explicit project profile; the generic `blank` profile seeds CoreCMS only, while Narmada content is seeded only by its registered profile.
+- Optional module permissions are created only while the module is enabled and removed when it is disabled.

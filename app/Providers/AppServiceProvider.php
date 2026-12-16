@@ -84,7 +84,7 @@ class AppServiceProvider extends ServiceProvider
             return null;
         });
 
-        foreach ([
+        $permissions = [
             'dashboard.view',
             'users.manage',
             'pages.view',
@@ -96,18 +96,28 @@ class AppServiceProvider extends ServiceProvider
             'menus.manage',
             'settings.manage',
             'activity.view',
-            'cctv.packages.manage',
-            'posts.view',
-            'posts.create',
-            'posts.update',
-            'posts.delete',
-            'posts.publish',
-            'posts.categories.manage',
-            'posts.tags.manage',
-            'comments.manage',
             'contacts.manage',
-            'site-content.manage',
-        ] as $permission) {
+        ];
+
+        if (config('cms.modules.posts')) {
+            $permissions = [
+                ...$permissions,
+                'posts.view',
+                'posts.create',
+                'posts.update',
+                'posts.delete',
+                'posts.publish',
+                'posts.categories.manage',
+                'posts.tags.manage',
+                'comments.manage',
+            ];
+        }
+
+        if (config('cms.modules.site_content')) {
+            $permissions[] = 'site-content.manage';
+        }
+
+        foreach ($permissions as $permission) {
             Gate::define($permission, fn (User $user): bool => $user->canPermission($permission));
         }
     }
