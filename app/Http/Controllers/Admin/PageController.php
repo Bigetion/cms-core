@@ -166,7 +166,7 @@ class PageController extends Controller
 
     public function preview(Request $request, Page $page, PagePresenter $presenter): Response
     {
-        return Inertia::render('Website/SentraGuard/ContentPage', $presenter->present(
+        return Inertia::render('Website/ContentPage', $presenter->present(
             $page,
             $request->url(),
             true,

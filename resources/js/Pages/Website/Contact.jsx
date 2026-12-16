@@ -1,9 +1,9 @@
 import { Head, useForm, usePage } from '@inertiajs/react';
-import Layout from './Layout';
-import { Button } from '../../../Components/UI/button';
-import { Input } from '../../../Components/UI/input';
-import { Label } from '../../../Components/UI/label';
-import { Textarea } from '../../../Components/UI/textarea';
+import WebsiteLayout from '../../Layouts/WebsiteLayout';
+import { Button } from '../../Components/UI/button';
+import { Input } from '../../Components/UI/input';
+import { Label } from '../../Components/UI/label';
+import { Textarea } from '../../Components/UI/textarea';
 import { Mail, MapPin, Phone, Send } from 'lucide-react';
 
 export default function Contact({ settings }) {
@@ -17,17 +17,17 @@ export default function Contact({ settings }) {
     }
 
     return (
-        <Layout settings={settings}>
-            <Head title="Hubungi SentraGuard">
-                <meta name="description" content="Hubungi tim SentraGuard untuk konsultasi paket CCTV, instalasi, dan kebutuhan keamanan." />
+        <WebsiteLayout settings={settings}>
+            <Head title="Kontak">
+                <meta name="description" content="Hubungi kami melalui formulir kontak atau informasi yang tersedia." />
             </Head>
             <main>
                 <section className="border-b border-sky-100 bg-gradient-to-br from-sky-50 via-white to-emerald-50">
                     <div className="mx-auto max-w-7xl px-4 py-14 md:px-6 md:py-18">
-                        <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-sky-700">Kami siap membantu</p>
-                        <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-slate-950 md:text-5xl">Ceritakan kebutuhan keamanan Anda.</h1>
+                        <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-sky-700">Kontak</p>
+                        <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-slate-950 md:text-5xl">Hubungi kami.</h1>
                         <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 md:text-lg">
-                            Kirim pertanyaan tentang perangkat, pemasangan, atau konsultasi. Tim kami akan menindaklanjuti pesan Anda.
+                            Kirim pesan atau pertanyaan. Tim kami akan menindaklanjutinya.
                         </p>
                     </div>
                 </section>
@@ -104,21 +104,21 @@ export default function Contact({ settings }) {
                         </div>
                         <div className="rounded-2xl bg-sky-950 p-6 text-white">
                             <p className="text-xs font-bold uppercase tracking-[0.14em] text-sky-300">Perlu jawaban cepat?</p>
-                            <p className="mt-2 text-sm leading-6 text-sky-100/80">Gunakan WhatsApp untuk konsultasi singkat tentang kebutuhan CCTV Anda.</p>
+                            <p className="mt-2 text-sm leading-6 text-sky-100/80">Hubungi kami melalui WhatsApp untuk mendapatkan jawaban cepat.</p>
                             {settings?.whatsapp_number && (
                                 <a
-                                    href={`https://wa.me/${settings.whatsapp_number.replace(/\D/g, '')}?text=${encodeURIComponent('Halo, saya ingin konsultasi kebutuhan CCTV.')}`}
+                                    href={`https://wa.me/${settings.whatsapp_number.replace(/\D/g, '')}?text=${encodeURIComponent('Halo, saya ingin bertanya.')}`}
                                     target="_blank"
                                     rel="noreferrer"
                                     className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-emerald-500 px-4 text-sm font-semibold text-emerald-950 transition-colors hover:bg-emerald-400"
                                 >
-                                    Konsultasi WhatsApp
+                                    Hubungi melalui WhatsApp
                                 </a>
                             )}
                         </div>
                     </aside>
                 </section>
             </main>
-        </Layout>
+        </WebsiteLayout>
     );
 }

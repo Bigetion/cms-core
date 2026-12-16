@@ -53,7 +53,7 @@ class CommentModerationTest extends TestCase
             ->assertOk()
             ->assertDontSee('private@example.test')
             ->assertInertia(fn (Assert $page) => $page
-                ->component('Website/SentraGuard/Blog/Show')
+                ->component('Website/Blog/Show')
                 ->has('comments', 1)
                 ->where('comments.0.id', $approved->id)
                 ->where('comments.0.content', 'This comment is public.'));

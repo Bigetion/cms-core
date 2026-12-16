@@ -19,15 +19,14 @@ function selectedHomepage(settings, homepages) {
     const configuredSlug = settings?.homepage_slug;
     const hasConfiguredPage = homepages.some((page) => page.slug === configuredSlug);
 
-    if (configuredSlug && (hasConfiguredPage || configuredSlug === 'home')) {
+    if (configuredSlug && hasConfiguredPage) {
         return configuredSlug;
     }
 
-    return homepages[0]?.slug || 'home';
+    return homepages[0]?.slug || '';
 }
 
 export default function Index({ settings, homepages = [] }) {
-    const homePage = homepages.find((page) => page.slug === 'home');
     const form = useForm({
         website_name: settings?.website_name || '',
         website_description: settings?.website_description || '',
@@ -89,13 +88,13 @@ export default function Index({ settings, homepages = [] }) {
                                 <Select value={form.data.homepage_slug || 'none'} onValueChange={(value) => form.setData('homepage_slug', value === 'none' ? '' : value)}>
                                     <SelectTrigger id="homepage_slug"><SelectValue /></SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="home">{homePage?.title || 'Built-in homepage'}</SelectItem>
-                                        {homepages.filter((page) => page.slug !== 'home').map((page) => (
+                                        {homepages.length === 0 && <SelectItem value="none" disabled>No published pages available</SelectItem>}
+                                        {homepages.map((page) => (
                                             <SelectItem key={page.slug} value={page.slug}>{page.title}</SelectItem>
                                         ))}
                                     </SelectContent>
                                 </Select>
-                                <p className="text-xs text-slate-500">Choose a published page, or keep the built-in homepage.</p>
+                                <p className="text-xs text-slate-500">Choose a published page to use as the homepage.</p>
                                 {form.errors.homepage_slug && <p className="text-sm text-red-600">{form.errors.homepage_slug}</p>}
                             </div>
                             <div className="md:col-span-2">
