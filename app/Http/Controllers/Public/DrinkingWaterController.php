@@ -47,6 +47,22 @@ class DrinkingWaterController extends Controller
         ]);
     }
 
+    public function quality(): Response
+    {
+        return Inertia::render('Website/DrinkingWater/Quality', [
+            'drinkingWater' => config('drinking_water'),
+            'settings' => Setting::query()->pluck('value', 'key'),
+        ]);
+    }
+
+    public function distribution(): Response
+    {
+        return Inertia::render('Website/DrinkingWater/Distribution', [
+            'drinkingWater' => config('drinking_water'),
+            'settings' => Setting::query()->pluck('value', 'key'),
+        ]);
+    }
+
     /**
      * @return array<int, array<string, mixed>>
      */

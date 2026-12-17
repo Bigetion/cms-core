@@ -40,6 +40,24 @@ return [
             'description' => 'Contoh kemasan cup untuk acara dan pertemuan.',
             'image_url' => null,
         ],
+        [
+            'slug' => 'botol-330-ml',
+            'name' => 'Air Minum Tirta Lembah',
+            'size' => '330 ml',
+            'category' => 'Botol',
+            'pack' => '24 botol per karton',
+            'description' => 'Contoh kemasan ringkas untuk kegiatan harian.',
+            'image_url' => null,
+        ],
+        [
+            'slug' => 'cup-180-ml',
+            'name' => 'Air Minum Tirta Lembah',
+            'size' => '180 ml',
+            'category' => 'Cup',
+            'pack' => '48 cup per karton',
+            'description' => 'Contoh kemasan cup untuk acara dan penyajian cepat.',
+            'image_url' => null,
+        ],
     ],
     'locations' => [
         [
@@ -52,5 +70,38 @@ return [
             'name' => 'Fasilitas pengolahan',
             'type' => 'Placeholder fasilitas',
         ],
+        [
+            'id' => 'pusat-distribusi',
+            'name' => 'Pusat distribusi',
+            'type' => 'Placeholder distribusi',
+        ],
+    ],
+    'stats' => [
+        ['value' => '6', 'label' => 'Pilihan kemasan'],
+        ['value' => '4', 'label' => 'Tahap pemeriksaan'],
+        ['value' => '3', 'label' => 'Zona distribusi'],
+        ['value' => '1', 'label' => 'Standar sample'],
+    ],
+    'process' => [
+        ['title' => 'Sumber teridentifikasi', 'description' => 'Lokasi sumber dicatat dan ditinjau sebelum proses produksi.'],
+        ['title' => 'Filtrasi bertahap', 'description' => 'Contoh proses pengolahan menjelaskan tahapan filtrasi dan pemurnian.'],
+        ['title' => 'Pemeriksaan kualitas', 'description' => 'Contoh pemeriksaan mencakup parameter fisik, kimia, dan mikrobiologi.'],
+        ['title' => 'Pengemasan dan pencatatan', 'description' => 'Kemasan ditandai dan dicatat untuk membantu jejak distribusi.'],
+    ],
+    'quality' => [
+        ['title' => 'Konsistensi rasa', 'description' => 'Contoh standar untuk menjaga rasa dan karakter produk tetap konsisten.'],
+        ['title' => 'Kebersihan proses', 'description' => 'Contoh prosedur kebersihan fasilitas dan peralatan.'],
+        ['title' => 'Dokumentasi pemeriksaan', 'description' => 'Contoh pencatatan hasil pemeriksaan dan tindak lanjut.'],
+        ['title' => 'Kemasan aman', 'description' => 'Contoh pemeriksaan integritas kemasan sebelum distribusi.'],
+    ],
+    'distribution' => [
+        ['title' => 'Distribusi rumah tangga', 'description' => 'Contoh kanal untuk kebutuhan rumah, kantor kecil, dan komunitas.'],
+        ['title' => 'Distribusi acara', 'description' => 'Contoh penyiapan kemasan untuk acara, seminar, dan pertemuan.'],
+        ['title' => 'Distribusi mitra', 'description' => 'Contoh koordinasi dengan toko, distributor, dan mitra pengiriman.'],
+    ],
+    'testimonials' => [
+        ['name' => 'Rina', 'role' => 'Pengguna rumah tangga', 'quote' => 'Contoh pengalaman pengguna tentang kemasan yang mudah dipilih.'],
+        ['name' => 'Bima', 'role' => 'Pengelola kantor', 'quote' => 'Contoh pengalaman tentang pemesanan rutin dan koordinasi pengiriman.'],
+        ['name' => 'Sari', 'role' => 'Panitia acara', 'quote' => 'Contoh pengalaman tentang pilihan cup untuk penyajian acara.'],
     ],
 ];

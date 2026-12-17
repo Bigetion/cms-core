@@ -78,7 +78,10 @@ class DrinkingWaterWebsiteTest extends TestCase
                 ->component('Website/DrinkingWater/Home')
                 ->where('drinkingWater.name', 'Tirta Lembah')
                 ->has('products', 4)
-                ->where('products.0.name', 'Air Minum Tirta Lembah'));
+                ->where('products.0.name', 'Air Minum Tirta Lembah')
+                ->has('drinkingWater.stats', 4)
+                ->has('drinkingWater.process', 4)
+                ->has('drinkingWater.testimonials', 3));
     }
 
     public function test_product_catalog_lists_each_public_packaging_option(): void
@@ -89,9 +92,9 @@ class DrinkingWaterWebsiteTest extends TestCase
             ->assertOk()
             ->assertInertia(fn ($page) => $page
                 ->component('Website/DrinkingWater/Products')
-                ->has('products', 4)
+                ->has('products', 6)
                 ->where('products.1.size', '1.500 ml')
-                ->where('products.3.category', 'Cup'));
+                ->where('products.5.category', 'Cup'));
     }
 
     public function test_about_and_gallery_pages_render_fictional_content(): void
@@ -102,13 +105,31 @@ class DrinkingWaterWebsiteTest extends TestCase
             ->assertOk()
             ->assertInertia(fn ($page) => $page
                 ->component('Website/DrinkingWater/About')
-                ->has('drinkingWater.locations', 2));
+                ->has('drinkingWater.locations', 3));
 
         $this->get('/galeri')
             ->assertOk()
             ->assertInertia(fn ($page) => $page
                 ->component('Website/DrinkingWater/Gallery')
-                ->has('products', 4));
+                ->has('products', 6));
+    }
+
+    public function test_quality_and_distribution_pages_render_fictional_content(): void
+    {
+        $this->seedDrinkingWaterProfile();
+
+        $this->get('/kualitas')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->component('Website/DrinkingWater/Quality')
+                ->has('drinkingWater.process', 4)
+                ->has('drinkingWater.quality', 4));
+
+        $this->get('/distribusi')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->component('Website/DrinkingWater/Distribution')
+                ->has('drinkingWater.distribution', 3));
     }
 
     public function test_contact_page_uses_the_project_route_and_layout(): void
@@ -151,7 +172,8 @@ class DrinkingWaterWebsiteTest extends TestCase
 
         $this->assertSame('Customized FAQ content', $faq->fresh()->content);
         $this->assertModelExists($customMenuItem);
-        $this->assertDatabaseCount('menu_items', 10);
+        $this->assertDatabaseCount('pages', 4);
+        $this->assertDatabaseCount('menu_items', 11);
     }
 
     public function test_disabled_site_content_module_hides_project_gallery_route(): void

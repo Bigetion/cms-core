@@ -34,6 +34,8 @@ if (config('cms.project_profile') === 'drinking_water') {
     Route::get('/', [DrinkingWaterController::class, 'home'])->name('public.home');
     Route::get('/tentang', [DrinkingWaterController::class, 'about'])->name('public.about');
     Route::get('/produk', [DrinkingWaterController::class, 'products'])->name('public.products');
+    Route::get('/kualitas', [DrinkingWaterController::class, 'quality'])->name('public.quality');
+    Route::get('/distribusi', [DrinkingWaterController::class, 'distribution'])->name('public.distribution');
 } else {
     Route::get('/', [FrontendPageController::class, 'home'])->name('public.home');
 }

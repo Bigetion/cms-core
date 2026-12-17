@@ -14,6 +14,8 @@ const fallbackNavigation = [
         ],
     },
     { id: 'products', label: 'Produk', href: '/produk' },
+    { id: 'quality', label: 'Kualitas', href: '/kualitas' },
+    { id: 'distribution', label: 'Distribusi', href: '/distribusi' },
     { id: 'news', label: 'Berita', href: '/blog', module: 'posts' },
     { id: 'gallery', label: 'Galeri', href: '/galeri', module: 'site_content' },
     { id: 'contact', label: 'Kontak Kami', href: '/kontak-kami' },

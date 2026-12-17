@@ -1,5 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
-import { ArrowRight, Droplets, FlaskConical, PackageCheck, Recycle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Droplets, FlaskConical, PackageCheck, Quote, Recycle, ShieldCheck } from 'lucide-react';
 import Layout from './Layout';
 import ProductImage from '../../../Components/Website/ProductImage';
 
@@ -67,6 +67,17 @@ export default function Home({ drinkingWater, products, recentNews, settings }) 
                     </div>
                 </section>
 
+                <section className="border-b border-blue-100 bg-white">
+                    <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-7 md:grid-cols-4 md:px-6">
+                        {drinkingWater.stats.map((stat) => (
+                            <div key={stat.label} className="border-l border-blue-100 px-4">
+                                <p className="text-2xl font-extrabold text-blue-900">{stat.value}</p>
+                                <p className="mt-1 text-sm text-slate-600">{stat.label}</p>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
                 <section aria-label="Informasi Tirta Lembah" className="border-y border-blue-100 bg-white">
                     <div className="mx-auto grid max-w-7xl gap-1 px-4 py-5 sm:grid-cols-3 md:px-6">
                         {[
@@ -126,6 +137,57 @@ export default function Home({ drinkingWater, products, recentNews, settings }) 
                             <Link href="/tentang" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-bold text-blue-950 transition-colors hover:bg-blue-50">
                                 Kenali Tirta Lembah <ArrowRight aria-hidden="true" className="h-4 w-4" />
                             </Link>
+                        </div>
+                    </div>
+                </section>
+
+                <section className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-20">
+                    <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+                        <div>
+                            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-blue-800">
+                                <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Proses
+                            </p>
+                            <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 md:text-4xl">Kualitas dijelaskan melalui tahapan.</h2>
+                            <p className="mt-4 leading-7 text-slate-600">Contoh alur proses untuk membantu pelanggan memahami cara informasi kualitas disampaikan.</p>
+                            <Link href="/kualitas" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-blue-800 hover:text-orange-600">
+                                Pelajari standar <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                            </Link>
+                        </div>
+                        <div className="grid gap-4 sm:grid-cols-2">
+                            {drinkingWater.process.map((step, index) => (
+                                <article key={step.title} className="rounded-2xl border border-blue-100 bg-white p-5">
+                                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-50 text-blue-800">
+                                        <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+                                    </span>
+                                    <p className="mt-4 text-xs font-bold text-blue-700">TAHAP 0{index + 1}</p>
+                                    <h3 className="mt-2 text-lg font-bold">{step.title}</h3>
+                                    <p className="mt-2 text-sm leading-6 text-slate-600">{step.description}</p>
+                                </article>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                <section className="bg-[#f7f9fc]">
+                    <div className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-20">
+                        <div className="flex flex-wrap items-end justify-between gap-5">
+                            <div>
+                                <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-800">Pengalaman pengguna</p>
+                                <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 md:text-4xl">Cerita contoh dari pelanggan.</h2>
+                            </div>
+                            <Link href="/distribusi" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-blue-800 hover:text-orange-600">
+                                Kanal distribusi <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                            </Link>
+                        </div>
+                        <div className="mt-8 grid gap-4 md:grid-cols-3">
+                            {drinkingWater.testimonials.map((testimonial) => (
+                                <article key={testimonial.name} className="rounded-2xl border border-slate-200 bg-white p-6">
+                                    <Quote className="h-6 w-6 text-blue-800" aria-hidden="true" />
+                                    <p className="mt-5 text-sm leading-7 text-slate-600">{testimonial.quote}</p>
+                                    <p className="mt-5 font-bold text-slate-950">{testimonial.name}</p>
+                                    <p className="mt-1 text-xs text-slate-500">{testimonial.role}</p>
+                                </article>
+                            ))}
                         </div>
                     </div>
                 </section>
