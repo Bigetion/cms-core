@@ -20,6 +20,7 @@ use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Frontend\PageController as FrontendPageController;
 use App\Http\Controllers\Public\BlogController;
+use App\Http\Controllers\Public\CompanyProfileController;
 use App\Http\Controllers\Public\ContactController;
 use App\Http\Controllers\Public\PostCommentController;
 use App\Http\Controllers\Public\SeoController;
@@ -29,7 +30,11 @@ use App\Http\Middleware\RecordAdminActivity;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [FrontendPageController::class, 'home'])->name('public.home');
+if (config('cms.project_profile') === 'company_profile') {
+    Route::get('/', [CompanyProfileController::class, 'home'])->name('public.home');
+} else {
+    Route::get('/', [FrontendPageController::class, 'home'])->name('public.home');
+}
 
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('public.sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('public.robots');
