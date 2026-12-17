@@ -9,7 +9,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class NarmadaWebsiteTest extends TestCase
+class DrinkingWaterWebsiteTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -68,7 +68,7 @@ class NarmadaWebsiteTest extends TestCase
         ]);
     }
 
-    public function test_homepage_renders_narmada_brand_and_featured_products(): void
+    public function test_homepage_renders_fictional_brand_and_featured_products(): void
     {
         $this->seedDrinkingWaterProfile();
 
@@ -76,9 +76,9 @@ class NarmadaWebsiteTest extends TestCase
             ->assertOk()
             ->assertInertia(fn ($page) => $page
                 ->component('Website/DrinkingWater/Home')
-                ->where('narmada.name', 'Narmada')
+                ->where('drinkingWater.name', 'Tirta Lembah')
                 ->has('products', 4)
-                ->where('products.0.name', 'Narmada Galon'));
+                ->where('products.0.name', 'Air Minum Tirta Lembah'));
     }
 
     public function test_product_catalog_lists_each_public_packaging_option(): void
@@ -89,12 +89,12 @@ class NarmadaWebsiteTest extends TestCase
             ->assertOk()
             ->assertInertia(fn ($page) => $page
                 ->component('Website/DrinkingWater/Products')
-                ->has('products', 6)
+                ->has('products', 4)
                 ->where('products.1.size', '1.500 ml')
-                ->where('products.5.name', 'Rafa Cup'));
+                ->where('products.3.category', 'Cup'));
     }
 
-    public function test_about_and_gallery_pages_render_narmada_content(): void
+    public function test_about_and_gallery_pages_render_fictional_content(): void
     {
         $this->seedDrinkingWaterProfile();
 
@@ -102,13 +102,13 @@ class NarmadaWebsiteTest extends TestCase
             ->assertOk()
             ->assertInertia(fn ($page) => $page
                 ->component('Website/DrinkingWater/About')
-                ->has('narmada.locations', 3));
+                ->has('drinkingWater.locations', 2));
 
         $this->get('/galeri')
             ->assertOk()
             ->assertInertia(fn ($page) => $page
                 ->component('Website/DrinkingWater/Gallery')
-                ->has('products', 6));
+                ->has('products', 4));
     }
 
     public function test_contact_page_uses_the_project_route_and_layout(): void
@@ -151,7 +151,7 @@ class NarmadaWebsiteTest extends TestCase
 
         $this->assertSame('Customized FAQ content', $faq->fresh()->content);
         $this->assertModelExists($customMenuItem);
-        $this->assertDatabaseCount('menu_items', 11);
+        $this->assertDatabaseCount('menu_items', 10);
     }
 
     public function test_disabled_site_content_module_hides_project_gallery_route(): void

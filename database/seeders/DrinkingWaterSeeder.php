@@ -8,7 +8,7 @@ use App\Models\Page;
 use App\Models\Setting;
 use Illuminate\Database\Seeder;
 
-class NarmadaSeeder extends Seeder
+class DrinkingWaterSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -16,23 +16,22 @@ class NarmadaSeeder extends Seeder
     public function run(): void
     {
         foreach ([
-            'website_name' => 'Air Minum Narmada',
-            'website_description' => 'Kenali pilihan produk air minum Narmada dalam kemasan galon, botol, dan cup.',
-            'contact_email' => '',
-            'contact_phone' => '',
-            'address' => '',
+            'website_name' => 'Tirta Lembah',
+            'website_description' => 'Contoh profil fiktif untuk bisnis air minum dalam kemasan.',
+            'contact_email' => 'halo@tirtalembah.example',
+            'contact_phone' => '+62 21 5550 1842',
+            'address' => 'Kota Surya, Indonesia',
             'whatsapp_number' => '',
             'homepage_slug' => 'home',
-            'brand_primary' => '#0B4A91',
-            'brand_accent' => '#F47A32',
-            'brand_logo_url' => 'https://narmada.co.id/logo.png',
-            'company_name' => 'PT Narmada',
+            'brand_primary' => '#075985',
+            'brand_accent' => '#EA580C',
+            'company_name' => 'Tirta Lembah - Merek Contoh',
         ] as $key => $value) {
             Setting::query()->firstOrCreate(['key' => $key], ['value' => $value]);
         }
 
         foreach ([
-            ['title' => 'Pertanyaan Umum', 'slug' => 'faq', 'excerpt' => 'Informasi singkat tentang pilihan kemasan Narmada.', 'content' => 'Narmada memiliki pilihan kemasan galon, botol, dan cup. Ukuran serta isi karton dapat dilihat pada halaman Produk.', 'status' => 'published', 'robots_index' => true],
+            ['title' => 'Pertanyaan Umum', 'slug' => 'faq', 'excerpt' => 'Contoh jawaban untuk pertanyaan umum tentang produk dan pemesanan.', 'content' => 'Halaman ini merupakan contoh konten untuk merek fiktif Tirta Lembah. Sesuaikan informasi ukuran, isi karton, harga, ketersediaan, dan proses pemesanan sebelum dipublikasikan.', 'status' => 'published', 'robots_index' => true],
         ] as $page) {
             Page::query()->firstOrCreate(
                 ['slug' => $page['slug']],
@@ -50,7 +49,7 @@ class NarmadaSeeder extends Seeder
 
         $headerMenu = Menu::query()->firstOrCreate(
             ['location' => 'header'],
-            ['name' => 'Narmada Main Menu', 'enabled' => true],
+            ['name' => 'Navigasi Tirta Lembah', 'enabled' => true],
         );
 
         $aboutMenuItem = MenuItem::query()->firstOrCreate(
@@ -70,7 +69,7 @@ class NarmadaSeeder extends Seeder
             ['label' => 'Berita', 'url' => '/blog', 'sort_order' => 4],
             ['label' => 'Galeri', 'url' => '/galeri', 'sort_order' => 5],
             ['label' => 'FAQ', 'url' => '/faq', 'sort_order' => 6],
-            ['label' => 'Kontak Kami', 'url' => '/kontak-kami', 'sort_order' => 7],
+            ['label' => 'Kontak', 'url' => '/kontak-kami', 'sort_order' => 7],
         ] as $item) {
             MenuItem::query()->firstOrCreate(
                 ['menu_id' => $headerMenu->id, 'label' => $item['label']],
@@ -85,9 +84,8 @@ class NarmadaSeeder extends Seeder
         }
 
         foreach ([
-            ['label' => 'Kantor Pusat PT Narmada', 'url' => '/tentang#kantor-pusat'],
-            ['label' => 'Pabrik 1 (Selat)', 'url' => '/tentang#pabrik-1'],
-            ['label' => 'Pabrik 2 (Lingsar)', 'url' => '/tentang#pabrik-2'],
+            ['label' => 'Sumber Air', 'url' => '/tentang#sumber-air'],
+            ['label' => 'Proses Pengolahan', 'url' => '/tentang#proses-pengolahan'],
         ] as $sortOrder => $item) {
             MenuItem::query()->firstOrCreate(
                 ['menu_id' => $headerMenu->id, 'label' => $item['label']],

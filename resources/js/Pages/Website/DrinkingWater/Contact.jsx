@@ -18,16 +18,16 @@ export default function Contact({ settings }) {
 
     return (
         <Layout settings={settings}>
-            <Head title="Kontak Narmada">
-                <meta name="description" content="Hubungi Narmada melalui formulir kontak untuk bertanya tentang produk dan kemasan." />
+            <Head title="Kontak Tirta Lembah">
+                <meta name="description" content="Hubungi Tirta Lembah melalui formulir kontak untuk bertanya tentang produk dan kemasan." />
             </Head>
             <main>
                 <section className="border-b border-blue-100 bg-[#eff7ff]">
                     <div className="mx-auto max-w-7xl px-4 py-14 md:px-6 md:py-20">
-                        <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-800">Kontak Narmada</p>
+                        <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-800">Kontak Tirta Lembah</p>
                         <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-tight tracking-tight text-slate-950 md:text-6xl">Kami siap mendengar pertanyaan Anda.</h1>
                         <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600">
-                            Kirim pertanyaan tentang produk, ukuran, atau kemasan Narmada melalui formulir berikut.
+                            Kirim pertanyaan tentang produk, ukuran, atau kemasan Tirta Lembah melalui formulir berikut.
                         </p>
                     </div>
                 </section>
@@ -81,7 +81,7 @@ export default function Contact({ settings }) {
                     <aside className="space-y-4">
                         <div className="rounded-3xl bg-blue-950 p-6 text-white">
                             <p className="text-xs font-bold uppercase tracking-[0.16em] text-orange-300">Informasi</p>
-                            <h2 className="mt-2 text-xl font-bold">Tanya seputar produk Narmada.</h2>
+                            <h2 className="mt-2 text-xl font-bold">Tanya seputar produk Tirta Lembah.</h2>
                             <p className="mt-3 text-sm leading-6 text-blue-100/80">Sampaikan pertanyaan mengenai pilihan kemasan, ukuran, atau informasi produk.</p>
                             <Link href="/produk" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-bold text-blue-950 transition-colors hover:bg-blue-50">
                                 Lihat katalog <ArrowRight aria-hidden="true" className="h-4 w-4" />

@@ -9,9 +9,8 @@ const fallbackNavigation = [
         label: 'Tentang',
         href: '/tentang',
         children: [
-            { id: 'head-office', label: 'Kantor Pusat PT Narmada', href: '/tentang#kantor-pusat' },
-            { id: 'factory-one', label: 'Pabrik 1 (Selat)', href: '/tentang#pabrik-1' },
-            { id: 'factory-two', label: 'Pabrik 2 (Lingsar)', href: '/tentang#pabrik-2' },
+            { id: 'source', label: 'Lokasi sumber air', href: '/tentang#sumber-air' },
+            { id: 'process', label: 'Fasilitas pengolahan', href: '/tentang#proses-pengolahan' },
         ],
     },
     { id: 'products', label: 'Produk', href: '/produk' },
@@ -78,11 +77,11 @@ function NavigationItems({ items, mobile = false, onNavigate }) {
     });
 }
 
-export default function NarmadaLayout({ children, settings }) {
+export default function DrinkingWaterLayout({ children, settings }) {
     const { publicNavigation, modules } = usePage().props;
     const [menuOpen, setMenuOpen] = useState(false);
-    const websiteName = settings?.website_name || 'Narmada';
-    const logoUrl = settings?.brand_logo_url || 'https://narmada.co.id/logo.png';
+    const websiteName = settings?.website_name || 'Tirta Lembah';
+    const logoUrl = settings?.brand_logo_url;
     const navigation = publicNavigation?.length
         ? publicNavigation
         : fallbackNavigation.filter((item) => !item.module || modules?.[item.module] !== false);
@@ -93,8 +92,12 @@ export default function NarmadaLayout({ children, settings }) {
         <div className="min-h-screen bg-white text-slate-950">
             <header className="sticky top-0 z-40 border-b border-blue-100/80 bg-white/95 backdrop-blur">
                 <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-4 md:px-6">
-                    <Link href="/" className="flex min-w-0 items-center gap-3" aria-label="Narmada, beranda">
-                        <img src={logoUrl} alt="Narmada" className="h-10 w-auto max-w-[8rem] object-contain" />
+                    <Link href="/" className="flex min-w-0 items-center gap-3" aria-label={`${websiteName}, beranda`}>
+                        {logoUrl ? (
+                            <img src={logoUrl} alt={websiteName} className="h-10 w-auto max-w-[8rem] object-contain" />
+                        ) : (
+                            <span className="grid h-10 w-10 place-items-center rounded-full bg-blue-800 text-sm font-bold text-white">TL</span>
+                        )}
                         <span className="hidden h-8 w-px bg-slate-200 sm:block" />
                         <span className="hidden text-[10px] font-bold uppercase leading-4 tracking-[0.15em] text-blue-800 sm:block">Air minum<br />dalam kemasan</span>
                     </Link>
@@ -137,13 +140,17 @@ export default function NarmadaLayout({ children, settings }) {
                 <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-[1fr_auto] md:px-6 md:py-14">
                     <div>
                         <Link href="/" className="inline-flex items-center gap-3">
-                            <img src={logoUrl} alt="Narmada" className="h-9 w-auto max-w-[7rem] rounded bg-white px-2 py-1 object-contain" />
+                            {logoUrl ? (
+                                <img src={logoUrl} alt={websiteName} className="h-9 w-auto max-w-[7rem] rounded bg-white px-2 py-1 object-contain" />
+                            ) : (
+                                <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-sm font-bold text-blue-900">TL</span>
+                            )}
                             <span className="text-sm font-bold text-white">{websiteName}</span>
                         </Link>
                         <p className="mt-4 max-w-md text-sm leading-6 text-blue-100/75">
-                            Jelajahi informasi produk, kemasan, berita, dan lokasi Narmada.
+                            Jelajahi informasi produk, kemasan, berita, dan lokasi Tirta Lembah.
                         </p>
-                        <p className="mt-5 text-xs text-blue-100/60">{settings?.company_name || 'PT Narmada'}</p>
+                        <p className="mt-5 text-xs text-blue-100/60">{settings?.company_name || 'Tirta Lembah - Merek Contoh'}</p>
                     </div>
                     <nav aria-label="Navigasi footer" className="grid grid-cols-2 gap-x-10 gap-y-3 text-sm">
                         {footerNavigation.map((item) => (
@@ -153,8 +160,8 @@ export default function NarmadaLayout({ children, settings }) {
                 </div>
                 <div className="border-t border-white/10">
                     <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-xs text-blue-100/60 sm:flex-row sm:items-center sm:justify-between md:px-6">
-                        <span>© {new Date().getFullYear()} Narmada</span>
-                        <span>Informasi produk mengikuti keterangan publik Narmada.</span>
+                        <span>© {new Date().getFullYear()} Tirta Lembah</span>
+                        <span>Sample fiktif untuk demonstrasi CoreCMS.</span>
                     </div>
                 </div>
             </footer>

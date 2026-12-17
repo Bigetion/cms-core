@@ -6,14 +6,14 @@ import { ArrowRight } from 'lucide-react';
 export default function Products({ products, settings }) {
     return (
         <Layout settings={settings}>
-            <Head title="Produk Narmada">
-                <meta name="description" content="Lihat pilihan produk air minum Narmada dalam kemasan galon, botol, dan cup." />
+            <Head title="Produk Tirta Lembah">
+                <meta name="description" content="Lihat contoh pilihan produk air minum Tirta Lembah dalam kemasan galon, botol, dan cup." />
             </Head>
             <main>
                 <section className="bg-[#eff7ff]">
                     <div className="mx-auto max-w-7xl px-4 py-14 md:px-6 md:py-20">
                         <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-800">Katalog produk</p>
-                        <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-slate-950 md:text-6xl">Pilihan kemasan Narmada.</h1>
+                        <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-slate-950 md:text-6xl">Pilihan kemasan Tirta Lembah.</h1>
                         <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600">Jelajahi pilihan galon, botol, dan cup beserta ukuran dan isi per kartonnya.</p>
                     </div>
                 </section>
@@ -37,7 +37,7 @@ export default function Products({ products, settings }) {
                             </article>
                         ))}
                     </div>
-                    <p className="mt-8 text-xs leading-5 text-slate-500">Ukuran dan isi kemasan ditampilkan berdasarkan informasi produk publik. Konfirmasikan ketersediaan kepada Narmada.</p>
+                    <p className="mt-8 text-xs leading-5 text-slate-500">Semua nama, ukuran, dan isi kemasan pada sample ini bersifat fiktif dan perlu disesuaikan dengan bisnis Anda.</p>
                 </section>
             </main>
         </Layout>

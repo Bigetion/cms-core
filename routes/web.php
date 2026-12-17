@@ -21,7 +21,7 @@ use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Frontend\PageController as FrontendPageController;
 use App\Http\Controllers\Public\BlogController;
 use App\Http\Controllers\Public\ContactController;
-use App\Http\Controllers\Public\NarmadaController;
+use App\Http\Controllers\Public\DrinkingWaterController;
 use App\Http\Controllers\Public\PostCommentController;
 use App\Http\Controllers\Public\SeoController;
 use App\Http\Controllers\Public\SiteContentController as PublicSiteContentController;
@@ -31,9 +31,9 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 if (config('cms.project_profile') === 'drinking_water') {
-    Route::get('/', [NarmadaController::class, 'home'])->name('public.home');
-    Route::get('/tentang', [NarmadaController::class, 'about'])->name('public.about');
-    Route::get('/produk', [NarmadaController::class, 'products'])->name('public.products');
+    Route::get('/', [DrinkingWaterController::class, 'home'])->name('public.home');
+    Route::get('/tentang', [DrinkingWaterController::class, 'about'])->name('public.about');
+    Route::get('/produk', [DrinkingWaterController::class, 'products'])->name('public.products');
 } else {
     Route::get('/', [FrontendPageController::class, 'home'])->name('public.home');
 }
@@ -70,7 +70,7 @@ Route::middleware('module:site_content')->group(function (): void {
     Route::get('/pengumuman', [PublicSiteContentController::class, 'announcements'])->name('public.announcements');
     Route::get('/pengumuman/{slug}', [PublicSiteContentController::class, 'showAnnouncement'])->name('public.announcements.show');
     if (config('cms.project_profile') === 'drinking_water') {
-        Route::get('/galeri', [NarmadaController::class, 'gallery'])->name('public.gallery');
+        Route::get('/galeri', [DrinkingWaterController::class, 'gallery'])->name('public.gallery');
     } else {
         Route::get('/galeri', [PublicSiteContentController::class, 'gallery'])->name('public.gallery');
     }

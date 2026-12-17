@@ -11,13 +11,13 @@ function formatDate(value) {
     return new Intl.DateTimeFormat('id-ID', { dateStyle: 'long' }).format(new Date(value));
 }
 
-export default function Home({ narmada, products, recentNews, settings }) {
+export default function Home({ drinkingWater, products, recentNews, settings }) {
     const heroProduct = products[1] || products[0];
 
     return (
         <Layout settings={settings}>
-            <Head title={settings?.website_name || narmada.name}>
-                <meta name="description" content={settings?.website_description || 'Kenali pilihan produk air minum Narmada.'} />
+            <Head title={settings?.website_name || drinkingWater.name}>
+                <meta name="description" content={settings?.website_description || 'Kenali pilihan produk air minum Tirta Lembah.'} />
             </Head>
             <main>
                 <section className="relative isolate overflow-hidden bg-[#eff7ff]">
@@ -26,23 +26,23 @@ export default function Home({ narmada, products, recentNews, settings }) {
                     <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:px-6 md:py-20 lg:grid-cols-[1fr_.85fr] lg:items-center lg:py-24">
                         <div className="relative z-10">
                             <p className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-blue-800">
-                                <Droplets aria-hidden="true" className="h-4 w-4" /> Air minum Narmada
+                                <Droplets aria-hidden="true" className="h-4 w-4" /> Air minum Tirta Lembah
                             </p>
                             <h1 className="mt-6 max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-slate-950 md:text-6xl">
                                 Kesegaran untuk <span className="text-blue-800">setiap momen.</span>
                             </h1>
                             <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
-                                Temukan pilihan kemasan Narmada — dari galon hingga botol dan cup untuk berbagai kebutuhan.
+                                Temukan pilihan kemasan Tirta Lembah - dari galon hingga botol dan cup untuk berbagai kebutuhan.
                             </p>
                             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                                 <Link href="/produk" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-blue-800 px-6 text-sm font-bold text-white transition-colors hover:bg-blue-900">
                                     Jelajahi produk <ArrowRight aria-hidden="true" className="h-4 w-4" />
                                 </Link>
                                 <Link href="/tentang" className="inline-flex min-h-12 items-center justify-center rounded-full border border-blue-200 bg-white px-6 text-sm font-bold text-blue-900 transition-colors hover:bg-blue-50">
-                                    Tentang Narmada
+                                    Tentang Tirta Lembah
                                 </Link>
                             </div>
-                            <p className="mt-6 text-xs leading-5 text-slate-500">Informasi produk pada situs ini mengikuti katalog publik Narmada.</p>
+                            <p className="mt-6 text-xs leading-5 text-slate-500">Merek, produk, dan informasi pada situs ini bersifat fiktif untuk contoh CoreCMS.</p>
                         </div>
 
                         <div className="relative mx-auto w-full max-w-lg">
@@ -67,11 +67,11 @@ export default function Home({ narmada, products, recentNews, settings }) {
                     </div>
                 </section>
 
-                <section aria-label="Informasi Narmada" className="border-y border-blue-100 bg-white">
+                <section aria-label="Informasi Tirta Lembah" className="border-y border-blue-100 bg-white">
                     <div className="mx-auto grid max-w-7xl gap-1 px-4 py-5 sm:grid-cols-3 md:px-6">
                         {[
                             [PackageCheck, 'Ragam ukuran', 'Pilihan kemasan galon, botol, dan cup'],
-                            [FlaskConical, 'Proses terinformasi', 'Situs Narmada menyebut filtrasi dan pengujian'],
+                            [FlaskConical, 'Proses terinformasi', 'Contoh profil menjelaskan tahapan filtrasi dan pengujian'],
                             [Recycle, 'Kemasan', 'Informasi publik menyoroti kemasan yang dapat didaur ulang'],
                         ].map(([Icon, title, description]) => (
                             <div key={title} className="flex items-start gap-3 rounded-2xl px-3 py-4 sm:px-5">
@@ -90,7 +90,7 @@ export default function Home({ narmada, products, recentNews, settings }) {
                 <section className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-20">
                     <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                         <div className="max-w-2xl">
-                            <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-800">Katalog Narmada</p>
+                            <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-800">Katalog Tirta Lembah</p>
                             <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 md:text-4xl">Temukan ukuran yang sesuai.</h2>
                             <p className="mt-3 leading-7 text-slate-600">Kenali berbagai pilihan kemasan dalam satu tempat.</p>
                         </div>
@@ -116,15 +116,15 @@ export default function Home({ narmada, products, recentNews, settings }) {
                 <section className="bg-blue-950 text-white">
                     <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:px-6 md:py-20 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
                         <div>
-                            <p className="text-xs font-bold uppercase tracking-[0.18em] text-orange-300">Tentang Narmada</p>
-                            <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">Berawal dari alam, hadir dalam beragam kemasan.</h2>
+                            <p className="text-xs font-bold uppercase tracking-[0.18em] text-orange-300">Tentang Tirta Lembah</p>
+                            <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">Merek contoh untuk kebutuhan air minum sehari-hari.</h2>
                         </div>
                         <div>
                             <p className="max-w-2xl text-base leading-8 text-blue-100/80">
-                                Situs Narmada memperkenalkan air minum dari sumber pegunungan dan menyampaikan informasi mengenai proses pengolahan serta pilihan kemasannya.
+                                Tirta Lembah adalah merek fiktif yang memperlihatkan cara menyajikan profil produk, proses, dan pilihan kemasan dalam CoreCMS.
                             </p>
                             <Link href="/tentang" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-bold text-blue-950 transition-colors hover:bg-blue-50">
-                                Kenali Narmada <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                                Kenali Tirta Lembah <ArrowRight aria-hidden="true" className="h-4 w-4" />
                             </Link>
                         </div>
                     </div>
@@ -134,7 +134,7 @@ export default function Home({ narmada, products, recentNews, settings }) {
                     <section className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-20">
                         <div className="mb-8 flex items-end justify-between gap-4">
                             <div>
-                                <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-800">Kabar Narmada</p>
+                                <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-800">Kabar Tirta Lembah</p>
                                 <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-950">Cerita dan informasi terbaru.</h2>
                             </div>
                             <Link href="/blog" className="hidden items-center gap-2 text-sm font-bold text-blue-800 hover:text-orange-600 sm:inline-flex">
@@ -169,11 +169,11 @@ export default function Home({ narmada, products, recentNews, settings }) {
                     <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#f7f9fc] px-6 py-10 md:flex md:items-center md:justify-between md:px-10 md:py-12">
                         <div>
                             <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-800">Hubungi kami</p>
-                            <h2 className="mt-3 max-w-2xl text-2xl font-bold tracking-tight text-slate-950 md:text-3xl">Ada pertanyaan tentang produk Narmada?</h2>
+                            <h2 className="mt-3 max-w-2xl text-2xl font-bold tracking-tight text-slate-950 md:text-3xl">Ada pertanyaan tentang produk Tirta Lembah?</h2>
                             <p className="mt-3 text-sm leading-6 text-slate-600">Kirim pesan melalui formulir kontak.</p>
                         </div>
                         <Link href="/kontak-kami" className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-orange-400 px-6 text-sm font-bold text-blue-950 transition-colors hover:bg-orange-300 md:mt-0">
-                            Hubungi Narmada <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                            Hubungi kami <ArrowRight aria-hidden="true" className="h-4 w-4" />
                         </Link>
                     </div>
                 </section>

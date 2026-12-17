@@ -9,13 +9,13 @@ use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
-class NarmadaController extends Controller
+class DrinkingWaterController extends Controller
 {
     public function home(): Response
     {
         return Inertia::render('Website/DrinkingWater/Home', [
-            'narmada' => config('narmada'),
-            'products' => array_slice(config('narmada.products'), 0, 4),
+            'drinkingWater' => config('drinking_water'),
+            'products' => array_slice(config('drinking_water.products'), 0, 4),
             'recentNews' => config('cms.modules.posts') ? $this->recentNews() : [],
             'settings' => Setting::query()->pluck('value', 'key'),
         ]);
@@ -24,8 +24,8 @@ class NarmadaController extends Controller
     public function products(): Response
     {
         return Inertia::render('Website/DrinkingWater/Products', [
-            'narmada' => config('narmada'),
-            'products' => config('narmada.products'),
+            'drinkingWater' => config('drinking_water'),
+            'products' => config('drinking_water.products'),
             'settings' => Setting::query()->pluck('value', 'key'),
         ]);
     }
@@ -33,7 +33,7 @@ class NarmadaController extends Controller
     public function about(): Response
     {
         return Inertia::render('Website/DrinkingWater/About', [
-            'narmada' => config('narmada'),
+            'drinkingWater' => config('drinking_water'),
             'settings' => Setting::query()->pluck('value', 'key'),
         ]);
     }
@@ -41,8 +41,8 @@ class NarmadaController extends Controller
     public function gallery(): Response
     {
         return Inertia::render('Website/DrinkingWater/Gallery', [
-            'narmada' => config('narmada'),
-            'products' => config('narmada.products'),
+            'drinkingWater' => config('drinking_water'),
+            'products' => config('drinking_water.products'),
             'settings' => Setting::query()->pluck('value', 'key'),
         ]);
     }

@@ -1,6 +1,6 @@
 <?php
 
-use Database\Seeders\NarmadaSeeder;
+use Database\Seeders\DrinkingWaterSeeder;
 
 return [
     'admin' => [
@@ -11,7 +11,7 @@ return [
     'project_profile' => env('CMS_PROJECT_PROFILE', 'blank'),
     'project_seeders' => [
         'blank' => null,
-        'drinking_water' => NarmadaSeeder::class,
+        'drinking_water' => DrinkingWaterSeeder::class,
     ],
     'modules' => [
         'posts' => env('CMS_MODULE_POSTS', false),

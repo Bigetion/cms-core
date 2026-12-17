@@ -6,7 +6,7 @@ export default function ProductImage({ product, className = '' }) {
 
     return (
         <div className={`relative overflow-hidden bg-gradient-to-br from-sky-50 via-white to-blue-100 ${className}`}>
-            {!imageFailed ? (
+            {product.image_url && !imageFailed ? (
                 <img
                     src={product.image_url}
                     alt={product.name}
