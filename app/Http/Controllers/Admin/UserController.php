@@ -39,7 +39,7 @@ class UserController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],
@@ -48,6 +48,8 @@ class UserController extends Controller
             'role_id' => ['required', 'integer', 'exists:roles,id'],
             'active' => ['required', 'boolean'],
         ]);
+
+        $this->ensureRoleIsAssignable($request, (int) $data['role_id']);
 
         User::query()->create($data);
 
@@ -82,6 +84,8 @@ class UserController extends Controller
             'role_id' => ['required', 'integer', 'exists:roles,id'],
             'active' => ['required', 'boolean'],
         ]);
+
+        $this->ensureRoleIsAssignable($request, (int) $data['role_id']);
 
         if ($user->is($request->user())) {
             $errors = [];
@@ -120,5 +124,16 @@ class UserController extends Controller
         $user->delete();
 
         return redirect()->route('admin.users.index')->with('success', 'User deleted.');
+    }
+
+    private function ensureRoleIsAssignable(Request $request, int $roleId): void
+    {
+        $role = Role::query()->findOrFail($roleId);
+
+        if ($role->slug === 'super-admin' && $request->user()?->role?->slug !== 'super-admin') {
+            throw ValidationException::withMessages([
+                'role_id' => 'Only a Super Admin can assign the Super Admin role.',
+            ]);
+        }
     }
 }

@@ -147,7 +147,7 @@ Phase 4 — reusable domain modules and module activation boundaries.
 
 ## Project isolation and optional modules
 
-- The initial CCTV package implementation was a demo, not a CoreCMS capability. Its admin CRUD, permission, models, routes, seed records, and database tables are removed from the core baseline.
+- The initial project-specific package demo was not a CoreCMS capability. Its CRUD, permissions, models, routes, seed records, and database tables are removed from the core baseline.
 - The removal migration drops demo data; rolling it back restores empty tables, not sample records.
 - `DatabaseSeeder` uses an explicit project profile. The generic `blank` profile seeds CoreCMS only; project profiles must register their own seeder.
 - Optional modules default to disabled. Their routes, navigation, permissions, and seed content are enabled only by explicit configuration.

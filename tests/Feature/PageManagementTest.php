@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Page;
 use App\Models\PageRevision;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -96,6 +97,90 @@ class PageManagementTest extends TestCase
             ->assertSessionHasErrors('content');
 
         $this->assertDatabaseMissing('pages', ['title' => 'Oversized page']);
+    }
+
+    public function test_author_cannot_create_a_published_page_without_publish_permission(): void
+    {
+        $authorRole = Role::query()->where('slug', 'author')->firstOrFail();
+        $author = User::factory()->create([
+            'role_id' => $authorRole->id,
+            'active' => true,
+        ]);
+
+        $this->actingAs($author)
+            ->post('/admin/pages', [
+                'title' => 'Unapproved page',
+                'slug' => 'unapproved-page',
+                'template' => 'default',
+                'status' => 'published',
+                'robots_index' => true,
+                'robots_follow' => true,
+            ])
+            ->assertSessionHasErrors('status');
+
+        $this->assertDatabaseMissing('pages', ['slug' => 'unapproved-page']);
+    }
+
+    public function test_author_cannot_update_an_already_published_page(): void
+    {
+        $authorRole = Role::query()->where('slug', 'author')->firstOrFail();
+        $author = User::factory()->create([
+            'role_id' => $authorRole->id,
+            'active' => true,
+        ]);
+        $page = Page::factory()->create([
+            'title' => 'Published page',
+            'slug' => 'published-page',
+            'status' => 'published',
+        ]);
+
+        $this->actingAs($author)
+            ->put('/admin/pages/'.$page->id, [
+                'title' => 'Changed by author',
+                'slug' => 'published-page',
+                'template' => 'default',
+                'status' => 'draft',
+                'robots_index' => true,
+                'robots_follow' => true,
+            ])
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('pages', [
+            'id' => $page->id,
+            'title' => 'Published page',
+            'status' => 'published',
+        ]);
+    }
+
+    public function test_author_cannot_restore_a_published_revision_to_a_draft_page(): void
+    {
+        $authorRole = Role::query()->where('slug', 'author')->firstOrFail();
+        $author = User::factory()->create([
+            'role_id' => $authorRole->id,
+            'active' => true,
+        ]);
+        $page = Page::factory()->create([
+            'title' => 'Draft page',
+            'slug' => 'draft-page',
+            'status' => 'draft',
+        ]);
+        $snapshot = $page->fresh()->toArray();
+        $snapshot['status'] = 'published';
+        $revision = PageRevision::query()->create([
+            'page_id' => $page->id,
+            'created_by' => $author->id,
+            'snapshot' => $snapshot,
+            'label' => 'Published snapshot',
+        ]);
+
+        $this->actingAs($author)
+            ->post('/admin/pages/'.$page->id.'/revisions/'.$revision->id.'/restore')
+            ->assertSessionHasErrors('revision');
+
+        $this->assertDatabaseHas('pages', [
+            'id' => $page->id,
+            'status' => 'draft',
+        ]);
     }
 
     public function test_duplicate_slug_is_safely_disambiguated(): void

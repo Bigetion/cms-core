@@ -7,9 +7,11 @@ use App\Models\Media;
 use App\Models\Page;
 use App\Models\PageRevision;
 use App\Models\Setting;
+use App\Models\User;
 use App\Support\PagePresenter;
 use App\Support\Sections\SectionRegistry;
 use Illuminate\Database\Query\Builder as QueryBuilder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -50,7 +52,7 @@ class PageController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         abort_unless($request->user()->canPermission('pages.create'), 403);
 
@@ -81,7 +83,7 @@ class PageController extends Controller
      */
     public function edit(Page $page): Response
     {
-        abort_unless(request()->user()->canPermission('pages.update'), 403);
+        $this->authorizeEdit(request()->user(), $page);
 
         return Inertia::render('Admin/Pages/Edit', [
             'page' => $page->load(['featuredMedia', 'revisions.creator']),
@@ -93,9 +95,9 @@ class PageController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Page $page)
+    public function update(Request $request, Page $page): RedirectResponse
     {
-        abort_unless($request->user()->canPermission('pages.update'), 403);
+        $this->authorizeEdit($request->user(), $page);
 
         $data = $this->validatePage($request);
         $requestedSlug = Str::slug($data['slug'] ?: $data['title']);
@@ -147,15 +149,22 @@ class PageController extends Controller
         return redirect()->route('admin.pages.index')->with('success', 'Page archived.');
     }
 
-    public function restoreRevision(Request $request, Page $page, PageRevision $revision)
+    public function restoreRevision(Request $request, Page $page, PageRevision $revision): RedirectResponse
     {
-        abort_unless($request->user()->canPermission('pages.update'), 403);
+        $this->authorizeEdit($request->user(), $page);
 
         if ($revision->page_id !== $page->id) {
             abort(404);
         }
 
         $snapshot = $revision->snapshot;
+
+        if (! $request->user()->canPermission('pages.publish') && ($snapshot['status'] ?? null) !== 'draft') {
+            throw ValidationException::withMessages([
+                'revision' => 'You need publish permission to restore a non-draft revision.',
+            ]);
+        }
+
         unset($snapshot['id'], $snapshot['created_at'], $snapshot['updated_at'], $snapshot['deleted_at']);
         $snapshot['updated_by'] = $request->user()->id;
         $page->update($snapshot);
@@ -213,7 +222,12 @@ class PageController extends Controller
                 }),
             ],
             'template' => ['required', 'string', 'max:100'],
-            'status' => ['required', Rule::in(['draft', 'published', 'archived'])],
+            'status' => [
+                'required',
+                Rule::in($request->user()->canPermission('pages.publish')
+                    ? ['draft', 'published', 'archived']
+                    : ['draft']),
+            ],
             'published_at' => ['nullable', 'date'],
             'seo_title' => ['nullable', 'string', 'max:200'],
             'seo_description' => ['nullable', 'string', 'max:300'],
@@ -258,6 +272,12 @@ class PageController extends Controller
         }
 
         return $data;
+    }
+
+    private function authorizeEdit(User $user, Page $page): void
+    {
+        abort_unless($user->canPermission('pages.update'), 403);
+        abort_unless($user->canPermission('pages.publish') || $page->status === 'draft', 403);
     }
 
     private function uniqueSlug(string $slug, ?int $ignoreId = null): string
