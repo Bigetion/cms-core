@@ -27,11 +27,12 @@ class MenuController extends Controller
                     'items' => fn ($query) => $query->whereNull('parent_id')->orderBy('sort_order'),
                     'items.page',
                     'items.children.page',
+                    'items.children.children.page',
                 ])
                 ->orderBy('name')
                 ->get(),
             'menuItems' => MenuItem::query()
-                ->with('children')
+                ->with(['children', 'children.children'])
                 ->whereNull('parent_id')
                 ->orderBy('sort_order')
                 ->get(['id', 'menu_id', 'parent_id', 'label', 'sort_order']),

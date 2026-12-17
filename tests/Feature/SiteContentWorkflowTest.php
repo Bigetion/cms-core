@@ -2,10 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Models\Media;
 use App\Models\Role;
 use App\Models\SiteContent;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -164,6 +166,36 @@ class SiteContentWorkflowTest extends TestCase
             ->assertSessionHasErrors('featured_media_id');
 
         $this->assertDatabaseCount('site_contents', $contentCount);
+    }
+
+    public function test_media_referenced_by_site_content_cannot_be_deleted(): void
+    {
+        Storage::fake('public');
+        $admin = User::query()->where('email', 'admin@corecms.test')->firstOrFail();
+        $path = 'media/service-image.png';
+        Storage::disk('public')->put($path, 'image');
+        $media = Media::query()->create([
+            'original_name' => 'service-image.png',
+            'stored_name' => 'service-image.png',
+            'disk' => 'public',
+            'path' => $path,
+            'mime_type' => 'image/png',
+            'size' => 5,
+        ]);
+        $content = SiteContent::factory()->create([
+            'featured_media_id' => $media->id,
+        ]);
+
+        $this->actingAs($admin)
+            ->delete(route('admin.media.destroy', $media))
+            ->assertSessionHasErrors('media');
+
+        $this->assertNotSoftDeleted($media);
+        $this->assertDatabaseHas('site_contents', [
+            'id' => $content->id,
+            'featured_media_id' => $media->id,
+        ]);
+        $this->assertTrue(Storage::disk('public')->exists($path));
     }
 
     public function test_author_cannot_manage_site_content(): void

@@ -4,10 +4,13 @@ namespace Tests\Feature;
 
 use App\Models\Page;
 use App\Models\PageRevision;
+use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Inertia\Testing\AssertableInertia as Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class PageManagementTest extends TestCase
@@ -99,6 +102,68 @@ class PageManagementTest extends TestCase
         $this->assertDatabaseMissing('pages', ['title' => 'Oversized page']);
     }
 
+    public function test_page_slug_uses_a_fallback_for_titles_without_ascii_transliteration(): void
+    {
+        $this->actingAs($this->admin())
+            ->post('/admin/pages', [
+                'title' => '東京',
+                'slug' => '',
+                'template' => 'default',
+                'status' => 'draft',
+                'robots_index' => true,
+                'robots_follow' => true,
+            ])
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('pages', [
+            'title' => '東京',
+            'slug' => 'page',
+        ]);
+    }
+
+    #[DataProvider('unsafeSectionButtonUrls')]
+    public function test_page_creation_rejects_unsafe_section_button_urls(array $section): void
+    {
+        $this->actingAs($this->admin())
+            ->post('/admin/pages', [
+                'title' => 'Unsafe section link',
+                'slug' => 'unsafe-section-link',
+                'sections' => [$section],
+                'template' => 'default',
+                'status' => 'draft',
+                'robots_index' => true,
+                'robots_follow' => true,
+            ])
+            ->assertRedirect()
+            ->assertSessionHasErrors('sections');
+
+        $this->assertDatabaseMissing('pages', ['slug' => 'unsafe-section-link']);
+    }
+
+    public static function unsafeSectionButtonUrls(): array
+    {
+        return [
+            'hero button' => [[
+                'type' => 'hero',
+                'data' => [
+                    'title' => 'Hero',
+                    'description' => '',
+                    'buttonText' => 'Open',
+                    'buttonUrl' => 'javascript:alert(1)',
+                ],
+            ]],
+            'CTA button' => [[
+                'type' => 'cta',
+                'data' => [
+                    'title' => 'CTA',
+                    'description' => '',
+                    'buttonText' => 'Open',
+                    'buttonUrl' => 'javascript:alert(1)',
+                ],
+            ]],
+        ];
+    }
+
     public function test_author_cannot_create_a_published_page_without_publish_permission(): void
     {
         $authorRole = Role::query()->where('slug', 'author')->firstOrFail();
@@ -163,6 +228,7 @@ class PageManagementTest extends TestCase
             'title' => 'Draft page',
             'slug' => 'draft-page',
             'status' => 'draft',
+            'created_by' => $author->id,
         ]);
         $snapshot = $page->fresh()->toArray();
         $snapshot['status'] = 'published';
@@ -181,6 +247,121 @@ class PageManagementTest extends TestCase
             'id' => $page->id,
             'status' => 'draft',
         ]);
+    }
+
+    public function test_author_page_index_only_lists_owned_pages(): void
+    {
+        $authorRole = Role::query()->where('slug', 'author')->firstOrFail();
+        $author = User::factory()->create([
+            'role_id' => $authorRole->id,
+            'active' => true,
+        ]);
+        $otherAuthor = User::factory()->create([
+            'role_id' => $authorRole->id,
+            'active' => true,
+        ]);
+        $ownedPage = Page::factory()->create([
+            'title' => 'Owned draft',
+            'slug' => 'owned-draft',
+            'status' => 'draft',
+            'created_by' => $author->id,
+        ]);
+        Page::factory()->create([
+            'title' => 'Another author draft',
+            'slug' => 'another-author-draft',
+            'status' => 'draft',
+            'created_by' => $otherAuthor->id,
+        ]);
+
+        $this->actingAs($author)
+            ->get('/admin/pages')
+            ->assertOk()
+            ->assertInertia(fn (Assert $response) => $response
+                ->component('Admin/Pages/Index')
+                ->has('pages.data', 1)
+                ->where('pages.data.0.id', $ownedPage->id));
+    }
+
+    public function test_author_cannot_open_another_authors_page_editor_preview_or_update(): void
+    {
+        $authorRole = Role::query()->where('slug', 'author')->firstOrFail();
+        $author = User::factory()->create([
+            'role_id' => $authorRole->id,
+            'active' => true,
+        ]);
+        $pageOwner = User::factory()->create([
+            'role_id' => $authorRole->id,
+            'active' => true,
+        ]);
+        $page = Page::factory()->create([
+            'title' => 'Private draft',
+            'slug' => 'private-draft',
+            'status' => 'draft',
+            'created_by' => $pageOwner->id,
+        ]);
+
+        $this->actingAs($author)
+            ->get('/admin/pages/'.$page->id.'/edit')
+            ->assertForbidden();
+
+        $this->actingAs($author)
+            ->get('/admin/pages/'.$page->id.'/preview')
+            ->assertForbidden();
+
+        $this->actingAs($author)
+            ->put('/admin/pages/'.$page->id, [
+                'title' => 'Unauthorized change',
+                'slug' => 'private-draft',
+                'template' => 'default',
+                'status' => 'draft',
+                'robots_index' => true,
+                'robots_follow' => true,
+            ])
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('pages', [
+            'id' => $page->id,
+            'title' => 'Private draft',
+            'created_by' => $pageOwner->id,
+        ]);
+    }
+
+    public function test_author_with_delete_permission_cannot_delete_another_authors_page(): void
+    {
+        $authorRole = Role::query()->where('slug', 'author')->firstOrFail();
+        $authorRole->permissions()->attach(
+            Permission::query()->where('slug', 'pages.delete')->firstOrFail()->id,
+        );
+        $author = User::factory()->create([
+            'role_id' => $authorRole->id,
+            'active' => true,
+        ]);
+        $ownedPage = Page::query()->create([
+            'title' => 'Owned draft',
+            'slug' => 'owned-draft-delete-test',
+            'template' => 'default',
+            'status' => 'draft',
+            'created_by' => $author->id,
+        ]);
+        $otherPage = Page::query()->create([
+            'title' => 'Other author draft',
+            'slug' => 'other-author-draft-delete-test',
+            'template' => 'default',
+            'status' => 'draft',
+            'created_by' => User::factory()->create(['role_id' => $authorRole->id])->id,
+        ]);
+
+        $this->actingAs($author)
+            ->delete(route('admin.pages.destroy', $otherPage))
+            ->assertForbidden();
+
+        $this->assertNotSoftDeleted($otherPage);
+
+        $this->actingAs($author)
+            ->delete(route('admin.pages.destroy', $ownedPage))
+            ->assertRedirect(route('admin.pages.index'));
+
+        $this->assertSoftDeleted($ownedPage);
     }
 
     public function test_duplicate_slug_is_safely_disambiguated(): void

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Permission;
 use App\Models\Post;
 use App\Models\Role;
 use App\Models\User;
@@ -59,6 +60,41 @@ class AdminPostBulkActionsTest extends TestCase
             ->assertForbidden();
 
         $this->assertNotSoftDeleted($post);
+    }
+
+    public function test_author_with_delete_permission_can_archive_only_owned_posts(): void
+    {
+        $authorRole = Role::query()->where('slug', 'author')->firstOrFail();
+        $authorRole->permissions()->attach(
+            Permission::query()->where('slug', 'posts.delete')->firstOrFail()->id,
+        );
+        $author = User::factory()->create([
+            'role_id' => $authorRole->id,
+            'active' => true,
+        ]);
+        $ownedPost = Post::factory()->create(['created_by' => $author->id]);
+        $otherPost = Post::factory()->create();
+
+        $this->actingAs($author)
+            ->delete(route('admin.posts.destroy', $otherPost))
+            ->assertForbidden();
+
+        $this->actingAs($author)
+            ->post(route('admin.posts.bulk-archive'), [
+                'post_ids' => [$ownedPost->id, $otherPost->id],
+            ])
+            ->assertForbidden();
+
+        $this->assertNotSoftDeleted($ownedPost);
+        $this->assertNotSoftDeleted($otherPost);
+
+        $this->actingAs($author)
+            ->post(route('admin.posts.bulk-archive'), [
+                'post_ids' => [$ownedPost->id],
+            ])
+            ->assertRedirect(route('admin.posts.index'));
+
+        $this->assertSoftDeleted($ownedPost);
     }
 
     public function test_bulk_archive_rejects_duplicate_post_ids(): void

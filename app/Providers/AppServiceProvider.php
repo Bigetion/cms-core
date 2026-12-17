@@ -3,8 +3,10 @@
 namespace App\Providers;
 
 use App\Models\User;
+use App\Rules\SafeUrl;
 use App\Support\Sections\SectionRegistry;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -38,6 +40,7 @@ class AppServiceProvider extends ServiceProvider
                 && (is_string($data['description'] ?? null) || ! isset($data['description']))
                 && (is_string($data['buttonText'] ?? null) || ! isset($data['buttonText']))
                 && (is_string($data['buttonUrl'] ?? null) || ! isset($data['buttonUrl']))
+                && $this->isSafeSectionUrl($data['buttonUrl'] ?? null)
                 && (is_int($data['imageId'] ?? null) || ! isset($data['imageId']) || $data['imageId'] === null),
         ]);
         $sections->register('rich-text', [
@@ -73,7 +76,8 @@ class AppServiceProvider extends ServiceProvider
             'validate' => fn (array $data) => is_string($data['title'] ?? null)
                 && is_string($data['description'] ?? null)
                 && is_string($data['buttonText'] ?? null)
-                && is_string($data['buttonUrl'] ?? null),
+                && is_string($data['buttonUrl'] ?? null)
+                && $this->isSafeSectionUrl($data['buttonUrl']),
         ]);
 
         Gate::before(function (User $user, string $ability): ?bool {
@@ -120,5 +124,13 @@ class AppServiceProvider extends ServiceProvider
         foreach ($permissions as $permission) {
             Gate::define($permission, fn (User $user): bool => $user->canPermission($permission));
         }
+    }
+
+    private function isSafeSectionUrl(mixed $url): bool
+    {
+        return Validator::make(
+            ['url' => $url],
+            ['url' => ['nullable', 'string', 'max:2048', new SafeUrl]],
+        )->passes();
     }
 }

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Media;
 use App\Models\Page;
 use App\Models\Post;
+use App\Models\SiteContent;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -110,6 +111,9 @@ class MediaController extends Controller
         $referencedByPost = Post::withTrashed()
             ->where('featured_media_id', $medium->id)
             ->exists();
+        $referencedBySiteContent = SiteContent::withTrashed()
+            ->where('featured_media_id', $medium->id)
+            ->exists();
         $referencedBySection = Page::withTrashed()
             ->whereNotNull('sections')
             ->select('sections')
@@ -117,7 +121,7 @@ class MediaController extends Controller
             ->contains(fn (Page $page): bool => collect($page->sections ?? [])
                 ->contains(fn (array $section): bool => (int) ($section['data']['imageId'] ?? 0) === $medium->id));
 
-        if ($referencedByPage || $referencedByPost || $referencedBySection) {
+        if ($referencedByPage || $referencedByPost || $referencedBySiteContent || $referencedBySection) {
             return back()->withErrors([
                 'media' => 'This media item is referenced by website content. Remove the reference before deleting it.',
             ]);

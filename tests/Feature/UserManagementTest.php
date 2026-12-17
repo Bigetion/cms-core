@@ -214,6 +214,42 @@ class UserManagementTest extends TestCase
         ]);
     }
 
+    public function test_user_manager_cannot_update_a_super_admin_account(): void
+    {
+        $userManager = $this->userManager();
+        $admin = User::query()->where('email', 'admin@corecms.test')->firstOrFail();
+        $administratorRole = Role::query()->where('slug', 'administrator')->firstOrFail();
+
+        $this->actingAs($userManager)
+            ->put(route('admin.users.update', $admin), [
+                'name' => 'Changed Super Admin',
+                'email' => $admin->email,
+                'password' => '',
+                'role_id' => $administratorRole->id,
+                'active' => false,
+            ])
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('users', [
+            'id' => $admin->id,
+            'name' => $admin->name,
+            'role_id' => $admin->role_id,
+            'active' => true,
+        ]);
+    }
+
+    public function test_user_manager_cannot_delete_a_super_admin_account(): void
+    {
+        $userManager = $this->userManager();
+        $admin = User::query()->where('email', 'admin@corecms.test')->firstOrFail();
+
+        $this->actingAs($userManager)
+            ->delete(route('admin.users.destroy', $admin))
+            ->assertForbidden();
+
+        $this->assertModelExists($admin);
+    }
+
     private function userManager(): User
     {
         $role = Role::query()->create([

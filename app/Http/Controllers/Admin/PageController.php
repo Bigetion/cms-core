@@ -25,13 +25,19 @@ class PageController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(): Response
+    public function index(Request $request): Response
     {
+        $pages = Page::query()
+            ->with(['featuredMedia', 'updater'])
+            ->when(
+                ! $request->user()->canPermission('pages.publish'),
+                fn ($query) => $query->where('created_by', $request->user()->id),
+            )
+            ->latest()
+            ->paginate(20);
+
         return Inertia::render('Admin/Pages/Index', [
-            'pages' => Page::query()
-                ->with(['featuredMedia', 'updater'])
-                ->latest()
-                ->paginate(20),
+            'pages' => $pages,
         ]);
     }
 
@@ -134,9 +140,9 @@ class PageController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Page $page)
+    public function destroy(Request $request, Page $page): RedirectResponse
     {
-        abort_unless(request()->user()->canPermission('pages.delete'), 403);
+        $this->authorizeDelete($request->user(), $page);
 
         if ($this->isSelectedHomepage($page)) {
             throw ValidationException::withMessages([
@@ -175,6 +181,8 @@ class PageController extends Controller
 
     public function preview(Request $request, Page $page, PagePresenter $presenter): Response
     {
+        $this->authorizeView($request->user(), $page);
+
         return Inertia::render('Website/ContentPage', $presenter->present(
             $page,
             $request->url(),
@@ -277,12 +285,30 @@ class PageController extends Controller
     private function authorizeEdit(User $user, Page $page): void
     {
         abort_unless($user->canPermission('pages.update'), 403);
-        abort_unless($user->canPermission('pages.publish') || $page->status === 'draft', 403);
+
+        $canManageAllPages = $user->canPermission('pages.publish');
+
+        abort_unless($canManageAllPages || $page->created_by === $user->id, 403);
+        abort_unless($canManageAllPages || $page->status === 'draft', 403);
+    }
+
+    private function authorizeView(User $user, Page $page): void
+    {
+        abort_unless(
+            $user->canPermission('pages.publish') || $page->created_by === $user->id,
+            403,
+        );
+    }
+
+    private function authorizeDelete(User $user, Page $page): void
+    {
+        abort_unless($user->canPermission('pages.delete'), 403);
+        abort_unless($user->canPermission('pages.publish') || $page->created_by === $user->id, 403);
     }
 
     private function uniqueSlug(string $slug, ?int $ignoreId = null): string
     {
-        $base = Str::slug($slug);
+        $base = Str::slug($slug) ?: 'page';
         $candidate = $base;
         $counter = 2;
 
