@@ -21,6 +21,7 @@ use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Frontend\PageController as FrontendPageController;
 use App\Http\Controllers\Public\BlogController;
 use App\Http\Controllers\Public\ContactController;
+use App\Http\Controllers\Public\NewsPortalController;
 use App\Http\Controllers\Public\PostCommentController;
 use App\Http\Controllers\Public\SeoController;
 use App\Http\Controllers\Public\SiteContentController as PublicSiteContentController;
@@ -29,7 +30,15 @@ use App\Http\Middleware\RecordAdminActivity;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [FrontendPageController::class, 'home'])->name('public.home');
+if (config('cms.project_profile') === 'news_portal') {
+    Route::get('/', [NewsPortalController::class, 'home'])->name('public.home');
+    Route::middleware('module:posts')->group(function (): void {
+        Route::get('/berita', [NewsPortalController::class, 'index'])->name('public.news.index');
+        Route::get('/berita/{slug}', [NewsPortalController::class, 'show'])->name('public.news.show');
+    });
+} else {
+    Route::get('/', [FrontendPageController::class, 'home'])->name('public.home');
+}
 
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('public.sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('public.robots');
