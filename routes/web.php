@@ -32,9 +32,11 @@ use Illuminate\Support\Facades\Route;
 
 if (config('cms.project_profile') === 'news_portal') {
     Route::get('/', [NewsPortalController::class, 'home'])->name('public.home');
+    Route::get('/tentang-redaksi', [NewsPortalController::class, 'about'])->name('public.news.about');
     Route::middleware('module:posts')->group(function (): void {
         Route::get('/berita', [NewsPortalController::class, 'index'])->name('public.news.index');
         Route::get('/berita/{slug}', [NewsPortalController::class, 'show'])->name('public.news.show');
+        Route::get('/rubrik/{slug}', [NewsPortalController::class, 'category'])->name('public.news.category');
     });
 } else {
     Route::get('/', [FrontendPageController::class, 'home'])->name('public.home');
@@ -43,13 +45,15 @@ if (config('cms.project_profile') === 'news_portal') {
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('public.sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('public.robots');
 
-Route::middleware('module:posts')->group(function (): void {
-    Route::get('/blog', [BlogController::class, 'index'])->name('public.blog.index');
-    Route::post('/blog/{slug}/comments', [PostCommentController::class, 'store'])
-        ->middleware('throttle:5,1')
-        ->name('public.blog.comments.store');
-    Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('public.blog.show');
-});
+if (config('cms.project_profile') !== 'news_portal') {
+    Route::middleware('module:posts')->group(function (): void {
+        Route::get('/blog', [BlogController::class, 'index'])->name('public.blog.index');
+        Route::post('/blog/{slug}/comments', [PostCommentController::class, 'store'])
+            ->middleware('throttle:5,1')
+            ->name('public.blog.comments.store');
+        Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('public.blog.show');
+    });
+}
 
 Route::get('/kontak', [ContactController::class, 'create'])->name('public.contact.create');
 Route::post('/kontak', [ContactController::class, 'store'])

@@ -101,6 +101,12 @@ class HandleInertiaRequests extends Middleware
             $scheme !== null => null,
             is_string($path) && ($path === '/blog' || str_starts_with($path, '/blog/')) => 'posts',
             is_string($path) && config('cms.project_profile') === 'news_portal' && (
+                $path === '/berita'
+                || str_starts_with($path, '/berita/')
+                || $path === '/rubrik'
+                || str_starts_with($path, '/rubrik/')
+            ) => 'posts',
+            is_string($path) && config('cms.project_profile') === 'news_portal' && (
                 $path === '/berita' || str_starts_with($path, '/berita/')
             ) => 'posts',
             is_string($path) && (
