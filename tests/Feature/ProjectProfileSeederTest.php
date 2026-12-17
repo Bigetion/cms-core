@@ -47,7 +47,7 @@ class ProjectProfileSeederTest extends TestCase
 
     public function test_unregistered_project_profile_is_rejected(): void
     {
-        config(['cms.project_profile' => 'desa']);
+        config(['cms.project_profile' => 'unregistered_test_profile']);
 
         $this->expectException(\RuntimeException::class);
 
