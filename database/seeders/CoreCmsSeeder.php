@@ -94,8 +94,8 @@ class CoreCmsSeeder extends Seeder
             ])->pluck('id')
         );
 
-        $email = env('CMS_ADMIN_EMAIL');
-        $password = env('CMS_ADMIN_PASSWORD');
+        $email = config('cms.admin.email');
+        $password = config('cms.admin.password');
 
         if (! $email || ! $password) {
             if (app()->environment('production')) {
@@ -109,7 +109,7 @@ class CoreCmsSeeder extends Seeder
         User::query()->updateOrCreate(
             ['email' => $email],
             [
-                'name' => env('CMS_ADMIN_NAME', 'CoreCMS Administrator'),
+                'name' => config('cms.admin.name', 'CoreCMS Administrator'),
                 'password' => Hash::make($password),
                 'role_id' => Role::where('slug', 'super-admin')->value('id'),
                 'active' => true,
