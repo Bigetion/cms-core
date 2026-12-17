@@ -65,7 +65,7 @@ class BlogProfileWebsiteTest extends TestCase
         ]);
     }
 
-    public function test_profile_seeds_personal_blog_home_and_published_articles(): void
+    public function test_profile_seeds_complete_personal_blog(): void
     {
         $this->seed();
 
@@ -75,20 +75,62 @@ class BlogProfileWebsiteTest extends TestCase
                 ->component('Website/BlogProfile/Home')
                 ->where('settings.website_name', 'Jurnal Senja')
                 ->has('featuredStory')
-                ->has('latestStories', 3)
-                ->has('categories', 3));
+                ->has('latestStories', 6)
+                ->has('popularStories', 4)
+                ->has('categories', 4)
+                ->has('tags', 8)
+                ->has('stats', 4));
 
         $this->get('/blog')
             ->assertOk()
             ->assertInertia(fn ($page) => $page
-                ->component('Website/Blog/Index')
-                ->has('posts.data', 5));
+                ->component('Website/BlogProfile/Index')
+                ->has('stories.data', 9)
+                ->has('categories', 4)
+                ->has('tags', 8));
 
         $this->get('/blog/sepiring-kopi-dan-pagi-hujan')
             ->assertOk()
             ->assertInertia(fn ($page) => $page
-                ->component('Website/Blog/Show')
-                ->where('post.title', 'Sepiring kopi dan pagi yang diguyur hujan'));
+                ->component('Website/BlogProfile/Show')
+                ->where('story.title', 'Sepiring kopi dan pagi yang diguyur hujan')
+                ->has('relatedStories', 1));
+
+        $this->get('/tentang')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->component('Website/BlogProfile/About')
+                ->where('page.title', 'Tentang Jurnal Senja'));
+
+        $this->get('/kontak')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->component('Website/BlogProfile/Contact'));
+    }
+
+    public function test_blog_archive_supports_search_tag_and_sort_filters(): void
+    {
+        $this->seed();
+
+        $this->get('/blog?search=kopi')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->component('Website/BlogProfile/Index')
+                ->has('stories.data', 1)
+                ->where('stories.data.0.slug', 'sepiring-kopi-dan-pagi-hujan'));
+
+        $this->get('/blog?tag=refleksi')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->component('Website/BlogProfile/Index')
+                ->has('stories.data', 5));
+
+        $this->get('/blog?sort=oldest')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->component('Website/BlogProfile/Index')
+                ->where('filters.sort', 'oldest')
+                ->has('stories.data', 9));
     }
 
     public function test_blog_profile_seeder_is_repeatable(): void
@@ -96,10 +138,12 @@ class BlogProfileWebsiteTest extends TestCase
         $this->seed();
         $this->seed();
 
-        $this->assertDatabaseCount('posts', 5);
-        $this->assertDatabaseCount('post_categories', 3);
+        $this->assertDatabaseCount('posts', 12);
+        $this->assertDatabaseCount('post_categories', 4);
+        $this->assertDatabaseCount('tags', 8);
+        $this->assertDatabaseCount('pages', 3);
         $this->assertDatabaseCount('menus', 1);
-        $this->assertDatabaseCount('menu_items', 3);
+        $this->assertDatabaseCount('menu_items', 8);
     }
 
     public function test_disabled_posts_module_has_no_blog_content_or_public_route(): void
@@ -110,12 +154,21 @@ class BlogProfileWebsiteTest extends TestCase
 
         $this->assertDatabaseCount('posts', 0);
         $this->assertDatabaseCount('post_categories', 0);
+        $this->assertDatabaseCount('tags', 0);
+        $this->assertDatabaseCount('pages', 3);
         $this->get('/blog')->assertNotFound();
+        $this->get('/tentang')->assertOk();
+        $this->get('/kontak')->assertOk();
 
         $this->get('/')
             ->assertOk()
             ->assertInertia(fn ($page) => $page
                 ->where('publicNavigation.0.label', 'Beranda')
-                ->has('publicNavigation', 2));
+                ->has('publicNavigation', 3)
+                ->where('featuredStory', null)
+                ->has('latestStories', 0)
+                ->has('popularStories', 0)
+                ->has('categories', 0)
+                ->has('tags', 0));
     }
 }

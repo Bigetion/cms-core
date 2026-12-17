@@ -14,7 +14,11 @@ class ContactController extends Controller
 {
     public function create(): Response
     {
-        return Inertia::render('Website/Contact', [
+        $component = config('cms.project_profile') === 'blog'
+            ? 'Website/BlogProfile/Contact'
+            : 'Website/Contact';
+
+        return Inertia::render($component, [
             'settings' => Setting::query()->pluck('value', 'key'),
         ]);
     }

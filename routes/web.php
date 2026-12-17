@@ -32,6 +32,11 @@ use Illuminate\Support\Facades\Route;
 
 if (config('cms.project_profile') === 'blog') {
     Route::get('/', [BlogProfileController::class, 'home'])->name('public.home');
+    Route::get('/tentang', [BlogProfileController::class, 'about'])->name('public.blog-profile.about');
+    Route::middleware('module:posts')->group(function (): void {
+        Route::get('/blog', [BlogProfileController::class, 'index'])->name('public.blog-profile.index');
+        Route::get('/blog/{slug}', [BlogProfileController::class, 'show'])->name('public.blog-profile.show');
+    });
 } else {
     Route::get('/', [FrontendPageController::class, 'home'])->name('public.home');
 }
@@ -39,13 +44,15 @@ if (config('cms.project_profile') === 'blog') {
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('public.sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('public.robots');
 
-Route::middleware('module:posts')->group(function (): void {
-    Route::get('/blog', [BlogController::class, 'index'])->name('public.blog.index');
-    Route::post('/blog/{slug}/comments', [PostCommentController::class, 'store'])
-        ->middleware('throttle:5,1')
-        ->name('public.blog.comments.store');
-    Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('public.blog.show');
-});
+if (config('cms.project_profile') !== 'blog') {
+    Route::middleware('module:posts')->group(function (): void {
+        Route::get('/blog', [BlogController::class, 'index'])->name('public.blog.index');
+        Route::post('/blog/{slug}/comments', [PostCommentController::class, 'store'])
+            ->middleware('throttle:5,1')
+            ->name('public.blog.comments.store');
+        Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('public.blog.show');
+    });
+}
 
 Route::get('/kontak', [ContactController::class, 'create'])->name('public.contact.create');
 Route::post('/kontak', [ContactController::class, 'store'])
