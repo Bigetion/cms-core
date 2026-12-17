@@ -131,6 +131,15 @@ class MenuManagementTest extends TestCase
         ]);
 
         $this->actingAs($admin)
+            ->get('/admin/menus')
+            ->assertOk()
+            ->assertInertia(fn (Assert $response) => $response
+                ->where('menus.0.items.0.id', $root->id)
+                ->where('menus.0.items.0.children.0.id', $secondRoot->id)
+                ->where('menus.0.items.0.children.0.children.0.id', $thirdLevel->id)
+                ->where('menuItems.0.children.0.children.0.id', $thirdLevel->id));
+
+        $this->actingAs($admin)
             ->post("/admin/menus/{$menu->id}/items", [
                 'label' => 'Too deep',
                 'link_type' => 'custom',
@@ -243,12 +252,20 @@ class MenuManagementTest extends TestCase
             'url' => '/resources',
             'sort_order' => 2,
         ]);
-        MenuItem::factory()->create([
+        $articles = MenuItem::factory()->create([
             'menu_id' => $menu->id,
             'parent_id' => $parent->id,
             'label' => 'Articles',
             'link_type' => 'custom',
             'url' => '/blog',
+            'sort_order' => 1,
+        ]);
+        MenuItem::factory()->create([
+            'menu_id' => $menu->id,
+            'parent_id' => $articles->id,
+            'label' => 'Guides',
+            'link_type' => 'custom',
+            'url' => '/blog/guides',
             'sort_order' => 1,
         ]);
         MenuItem::factory()->create([
@@ -273,7 +290,8 @@ class MenuManagementTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page
                 ->has('publicNavigation', 2)
                 ->where('publicNavigation.0.href', '/about')
-                ->where('publicNavigation.1.children.0.href', '/blog'));
+                ->where('publicNavigation.1.children.0.href', '/blog')
+                ->where('publicNavigation.1.children.0.children.0.href', '/blog/guides'));
     }
 
     public function test_author_cannot_manage_navigation_menus(): void

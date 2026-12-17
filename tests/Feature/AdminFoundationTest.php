@@ -132,4 +132,16 @@ class AdminFoundationTest extends TestCase
             'password' => 'password',
         ])->assertSessionHasErrors('email');
     }
+
+    public function test_deactivated_user_with_an_existing_session_is_logged_out_of_admin(): void
+    {
+        $admin = User::query()->where('email', 'admin@corecms.test')->firstOrFail();
+        $admin->update(['active' => false]);
+
+        $this->actingAs($admin)
+            ->get('/admin')
+            ->assertRedirect('/login');
+
+        $this->get('/admin')->assertRedirect('/login');
+    }
 }

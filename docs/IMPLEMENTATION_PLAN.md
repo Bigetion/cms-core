@@ -12,7 +12,7 @@
 4. Phase 3: section registry, editor, validation, reordering, preview, and renderer.
 5. Phase 4: reusable modules, configuration, disabled-route enforcement, and public routes.
 6. Phase 5: optional project-specific module, only when requested by the active project.
-7. Phase 6: end-to-end website for the selected project profile; CCTV is an optional legacy example.
+7. Phase 6: end-to-end website example for a user-selected project profile, maintained outside the CoreCMS baseline.
 8. Phase 7: security, test matrix, build, documentation, backup, and deployment.
 
 ## Completion rule

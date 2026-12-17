@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
 use Database\Seeders\CoreCmsSeeder;
@@ -144,6 +145,124 @@ class UserManagementTest extends TestCase
             'id' => $target->id,
             'name' => $target->name,
             'email' => $target->email,
+        ]);
+    }
+
+    public function test_user_manager_cannot_assign_super_admin_role_when_creating_account(): void
+    {
+        $userManager = $this->userManager();
+        $superAdminRole = Role::query()->where('slug', 'super-admin')->firstOrFail();
+
+        $this->actingAs($userManager)
+            ->post(route('admin.users.store'), [
+                'name' => 'Unexpected Super Admin',
+                'email' => 'unexpected-super-admin@example.test',
+                'password' => 'secure-password',
+                'role_id' => $superAdminRole->id,
+                'active' => true,
+            ])
+            ->assertSessionHasErrors('role_id');
+
+        $this->assertDatabaseMissing('users', ['email' => 'unexpected-super-admin@example.test']);
+    }
+
+    public function test_super_admin_can_assign_super_admin_role_when_creating_account(): void
+    {
+        $admin = User::query()->where('email', 'admin@corecms.test')->firstOrFail();
+        $superAdminRole = Role::query()->where('slug', 'super-admin')->firstOrFail();
+
+        $this->actingAs($admin)
+            ->post(route('admin.users.store'), [
+                'name' => 'Additional Super Admin',
+                'email' => 'additional-super-admin@example.test',
+                'password' => 'secure-password',
+                'role_id' => $superAdminRole->id,
+                'active' => true,
+            ])
+            ->assertRedirect(route('admin.users.index'));
+
+        $this->assertDatabaseHas('users', [
+            'email' => 'additional-super-admin@example.test',
+            'role_id' => $superAdminRole->id,
+            'active' => true,
+        ]);
+    }
+
+    public function test_user_manager_cannot_assign_super_admin_role_when_updating_account(): void
+    {
+        $userManager = $this->userManager();
+        $authorRole = Role::query()->where('slug', 'author')->firstOrFail();
+        $superAdminRole = Role::query()->where('slug', 'super-admin')->firstOrFail();
+        $target = User::factory()->create([
+            'role_id' => $authorRole->id,
+            'active' => true,
+        ]);
+
+        $this->actingAs($userManager)
+            ->put(route('admin.users.update', $target), [
+                'name' => $target->name,
+                'email' => $target->email,
+                'password' => '',
+                'role_id' => $superAdminRole->id,
+                'active' => true,
+            ])
+            ->assertSessionHasErrors('role_id');
+
+        $this->assertDatabaseHas('users', [
+            'id' => $target->id,
+            'role_id' => $authorRole->id,
+        ]);
+    }
+
+    public function test_user_manager_cannot_update_a_super_admin_account(): void
+    {
+        $userManager = $this->userManager();
+        $admin = User::query()->where('email', 'admin@corecms.test')->firstOrFail();
+        $administratorRole = Role::query()->where('slug', 'administrator')->firstOrFail();
+
+        $this->actingAs($userManager)
+            ->put(route('admin.users.update', $admin), [
+                'name' => 'Changed Super Admin',
+                'email' => $admin->email,
+                'password' => '',
+                'role_id' => $administratorRole->id,
+                'active' => false,
+            ])
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('users', [
+            'id' => $admin->id,
+            'name' => $admin->name,
+            'role_id' => $admin->role_id,
+            'active' => true,
+        ]);
+    }
+
+    public function test_user_manager_cannot_delete_a_super_admin_account(): void
+    {
+        $userManager = $this->userManager();
+        $admin = User::query()->where('email', 'admin@corecms.test')->firstOrFail();
+
+        $this->actingAs($userManager)
+            ->delete(route('admin.users.destroy', $admin))
+            ->assertForbidden();
+
+        $this->assertModelExists($admin);
+    }
+
+    private function userManager(): User
+    {
+        $role = Role::query()->create([
+            'name' => 'User Manager',
+            'slug' => 'user-manager',
+        ]);
+        $role->permissions()->sync(
+            Permission::query()->where('slug', 'users.manage')->pluck('id'),
+        );
+
+        return User::factory()->create([
+            'role_id' => $role->id,
+            'active' => true,
         ]);
     }
 }

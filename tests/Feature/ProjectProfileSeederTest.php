@@ -29,6 +29,22 @@ class ProjectProfileSeederTest extends TestCase
         $this->assertDatabaseMissing('permissions', ['slug' => 'site-content.manage']);
     }
 
+    public function test_core_seeder_uses_admin_credentials_from_configuration(): void
+    {
+        config([
+            'cms.admin.name' => 'Configured Administrator',
+            'cms.admin.email' => 'configured-admin@example.test',
+            'cms.admin.password' => 'configured-password',
+        ]);
+
+        $this->seed(CoreCmsSeeder::class);
+
+        $this->assertDatabaseHas('users', [
+            'name' => 'Configured Administrator',
+            'email' => 'configured-admin@example.test',
+        ]);
+    }
+
     public function test_unregistered_project_profile_is_rejected(): void
     {
         config(['cms.project_profile' => 'desa']);

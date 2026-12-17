@@ -134,7 +134,7 @@ class PostController extends Controller
 
     public function destroy(Request $request, Post $post): RedirectResponse
     {
-        abort_unless($request->user()->canPermission('posts.delete'), 403);
+        $this->authorizeDelete($request->user(), $post);
 
         $post->delete();
 
@@ -155,6 +155,10 @@ class PostController extends Controller
             ],
         ]);
         $posts = Post::query()->whereKey($validated['post_ids'])->get();
+
+        foreach ($posts as $post) {
+            $this->authorizeDelete($request->user(), $post);
+        }
 
         DB::transaction(function () use ($posts): void {
             foreach ($posts as $post) {
@@ -232,6 +236,12 @@ class PostController extends Controller
         abort_unless($user->canPermission('posts.update'), 403);
         abort_unless($user->canPermission('posts.publish') || $post->created_by === $user->id, 403);
         abort_unless($user->canPermission('posts.publish') || $post->status === 'draft', 403);
+    }
+
+    private function authorizeDelete(User $user, Post $post): void
+    {
+        abort_unless($user->canPermission('posts.delete'), 403);
+        abort_unless($user->canPermission('posts.publish') || $post->created_by === $user->id, 403);
     }
 
     private function uniqueSlug(string $value, ?int $ignoreId = null): string

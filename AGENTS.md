@@ -8,7 +8,7 @@ CoreCMS is a reusable, single-website-per-installation foundation. Treat each pu
 - Selecting a profile does not delete content already stored in the database. Keep each website on its own database; never run destructive resets or silently purge existing project data.
 - For a new website, use a fresh database and the `blank` profile first. Only use `migrate:fresh` after confirming the target database is disposable.
 - Optional modules must be enabled deliberately. A disabled module must have no admin navigation, accessible routes, generated permissions, or seeded content.
-- The CCTV brief in `CORECMS_VIBE_CODING_MASTER_PROMPT.md` is an optional legacy example. Apply it only when the user explicitly selects that project; it is not the default CoreCMS direction.
+- Keep project-specific examples, design systems, routes, seed content, and domain modules on their own example/project branches. The `master` branch should contain reusable CoreCMS capabilities only.
 - Do not introduce multi-tenant behavior. Each website remains its own installation and database.
 
 <laravel-boost-guidelines>

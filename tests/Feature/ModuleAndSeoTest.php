@@ -2,11 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Models\Menu;
+use App\Models\MenuItem;
 use App\Models\Page;
 use App\Models\Post;
 use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class ModuleAndSeoTest extends TestCase
@@ -71,16 +74,56 @@ class ModuleAndSeoTest extends TestCase
         $this->assertStringNotContainsString(url('/'.$homepage->slug), $content);
     }
 
-    public function test_disabled_modules_hide_their_public_and_admin_routes(): void
+    public function test_disabled_modules_hide_public_routes_admin_routes_and_navigation_links(): void
     {
         config([
             'cms.modules.posts' => false,
             'cms.modules.site_content' => false,
         ]);
         $admin = User::query()->where('email', 'admin@corecms.test')->firstOrFail();
+        $header = Menu::factory()->create(['location' => 'header']);
+        $resources = MenuItem::factory()->create([
+            'menu_id' => $header->id,
+            'label' => 'Resources',
+            'url' => '/resources',
+            'sort_order' => 1,
+        ]);
+        MenuItem::factory()->create([
+            'menu_id' => $header->id,
+            'parent_id' => $resources->id,
+            'label' => 'Service detail',
+            'url' => '/layanan/example-service',
+            'sort_order' => 1,
+        ]);
+        MenuItem::factory()->create([
+            'menu_id' => $header->id,
+            'parent_id' => $resources->id,
+            'label' => 'Announcement detail',
+            'url' => '/pengumuman/example-announcement',
+            'sort_order' => 2,
+        ]);
+        MenuItem::factory()->create([
+            'menu_id' => $header->id,
+            'label' => 'Services',
+            'url' => '/layanan',
+            'sort_order' => 2,
+        ]);
+        MenuItem::factory()->create([
+            'menu_id' => $header->id,
+            'label' => 'Contact',
+            'url' => '/kontak',
+            'sort_order' => 3,
+        ]);
 
         $this->get('/blog')->assertNotFound();
         $this->get('/layanan')->assertNotFound();
+        $this->get('/kontak')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('publicNavigation', 2)
+                ->where('publicNavigation.0.href', '/resources')
+                ->has('publicNavigation.0.children', 0)
+                ->where('publicNavigation.1.href', '/kontak'));
         $this->actingAs($admin)->get('/admin/posts')->assertNotFound();
         $this->actingAs($admin)->get('/admin/site-content')->assertNotFound();
         $sitemapContent = $this->get('/sitemap.xml')->assertOk()->getContent();

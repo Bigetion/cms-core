@@ -25,6 +25,7 @@ use App\Http\Controllers\Public\NarmadaController;
 use App\Http\Controllers\Public\PostCommentController;
 use App\Http\Controllers\Public\SeoController;
 use App\Http\Controllers\Public\SiteContentController as PublicSiteContentController;
+use App\Http\Middleware\EnsureActiveUser;
 use App\Http\Middleware\RecordAdminActivity;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -98,7 +99,11 @@ Route::middleware('guest')->group(function () {
         ->name('password.update');
 });
 
-Route::middleware(['auth', RecordAdminActivity::class])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware([
+    'auth',
+    EnsureActiveUser::class,
+    RecordAdminActivity::class,
+])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', DashboardController::class)->middleware('can:dashboard.view')->name('dashboard');
     Route::get('profile', [ProfileController::class, 'edit'])->name('profile');
     Route::patch('profile', [ProfileController::class, 'update'])->name('profile.update');

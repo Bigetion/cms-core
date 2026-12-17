@@ -76,14 +76,11 @@ Phase 2 — pages, media, menus, settings, SEO, revisions, and public rendering.
 - Production frontend build: passed.
 - PHP formatting: passed.
 
-### Known limitations
-- Section builder and project-specific section registry are not implemented yet.
-- Rich-text HTML sanitization remains pending.
-- Menu creation, item deletion, and internal/custom links are available, but menu updates, item reordering, and nested-item creation are not exposed in the admin UI. Project-specific public layouts may use template-defined navigation rather than saved menu locations.
-- Activity log core screen is pending.
-
-### Recommended next phase
-Phase 3 — registry-driven section builder and public section rendering.
+### Follow-up status
+- The section builder and section registry were completed in Phase 3 below.
+- Menu updates, item reordering, and nested items up to three levels are available in the admin UI.
+- The activity log core screen is implemented.
+- Rich text is stored as a constrained structured document; arbitrary HTML is not rendered.
 
 ## Phase 3 — Section builder
 
@@ -107,10 +104,9 @@ Phase 3 — registry-driven section builder and public section rendering.
 - Laravel Pint: passed.
 - Local server: HTTP 200 at `http://127.0.0.1:8000`.
 
-### Known limitations
-- Rich-text HTML sanitization is pending.
-- Section media picking is not connected to the media library UI yet.
-- More module-specific sections will be added in later phases.
+### Current scope
+- Rich text is stored as a constrained structured document and rendered through registered nodes; arbitrary HTML is not rendered.
+- The shared registry currently includes Hero, Rich Text, Image and Text, Feature Grid, and CTA sections.
 
 ### Recommended next phase
 Phase 4 — reusable domain modules and module activation boundaries.
@@ -147,7 +143,7 @@ Phase 4 — reusable domain modules and module activation boundaries.
 
 ## Project isolation and optional modules
 
-- The initial CCTV package implementation was a demo, not a CoreCMS capability. Its admin CRUD, permission, models, routes, seed records, and database tables are removed from the core baseline.
+- The initial project-specific package demo was not a CoreCMS capability. Its CRUD, permissions, models, routes, seed records, and database tables are removed from the core baseline.
 - The removal migration drops demo data; rolling it back restores empty tables, not sample records.
 - `DatabaseSeeder` uses an explicit project profile. The generic `blank` profile seeds CoreCMS only; project profiles must register their own seeder.
 - Optional modules default to disabled. Their routes, navigation, permissions, and seed content are enabled only by explicit configuration.

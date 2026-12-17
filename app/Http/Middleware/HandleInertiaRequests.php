@@ -73,6 +73,10 @@ class HandleInertiaRequests extends Middleware
                     ->where('enabled', true)
                     ->orderBy('sort_order'),
                 'items.children.page',
+                'items.children.children' => fn ($query) => $query
+                    ->where('enabled', true)
+                    ->orderBy('sort_order'),
+                'items.children.children.page',
             ])
             ->first();
 
@@ -96,7 +100,11 @@ class HandleInertiaRequests extends Middleware
         $module = match (true) {
             $scheme !== null => null,
             is_string($path) && ($path === '/blog' || str_starts_with($path, '/blog/')) => 'posts',
-            is_string($path) && in_array($path, ['/layanan', '/tim', '/testimoni', '/pengumuman', '/galeri'], true) => 'site_content',
+            is_string($path) && (
+                in_array($path, ['/layanan', '/tim', '/testimoni', '/pengumuman', '/galeri'], true)
+                || str_starts_with($path, '/layanan/')
+                || str_starts_with($path, '/pengumuman/')
+            ) => 'site_content',
             default => null,
         };
 
@@ -116,7 +124,7 @@ class HandleInertiaRequests extends Middleware
     /**
      * @return array<string, mixed>|null
      */
-    private function serializeMenuItem(MenuItem $item): ?array
+    private function serializeMenuItem(MenuItem $item, int $depth = 1): ?array
     {
         if ($item->link_type === 'page') {
             if (
@@ -148,11 +156,13 @@ class HandleInertiaRequests extends Middleware
             'label' => $item->label,
             'href' => $href,
             'open_in_new_tab' => $item->open_in_new_tab,
-            'children' => $item->children
-                ->map(fn (MenuItem $child) => $this->serializeMenuItem($child))
-                ->filter()
-                ->values()
-                ->all(),
+            'children' => $depth < 3
+                ? $item->children
+                    ->map(fn (MenuItem $child) => $this->serializeMenuItem($child, $depth + 1))
+                    ->filter()
+                    ->values()
+                    ->all()
+                : [],
         ];
     }
 }

@@ -39,7 +39,7 @@ class UserController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],
@@ -48,6 +48,8 @@ class UserController extends Controller
             'role_id' => ['required', 'integer', 'exists:roles,id'],
             'active' => ['required', 'boolean'],
         ]);
+
+        $this->ensureRoleIsAssignable($request, (int) $data['role_id']);
 
         User::query()->create($data);
 
@@ -75,6 +77,8 @@ class UserController extends Controller
      */
     public function update(Request $request, User $user): RedirectResponse
     {
+        $this->authorizeTargetUser($request, $user);
+
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
@@ -82,6 +86,8 @@ class UserController extends Controller
             'role_id' => ['required', 'integer', 'exists:roles,id'],
             'active' => ['required', 'boolean'],
         ]);
+
+        $this->ensureRoleIsAssignable($request, (int) $data['role_id']);
 
         if ($user->is($request->user())) {
             $errors = [];
@@ -111,14 +117,38 @@ class UserController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(User $user)
+    public function destroy(Request $request, User $user): RedirectResponse
     {
-        if ($user->is(auth()->user())) {
+        $this->authorizeTargetUser($request, $user);
+
+        if ($user->is($request->user())) {
             abort(422, 'You cannot delete your own account.');
         }
 
         $user->delete();
 
         return redirect()->route('admin.users.index')->with('success', 'User deleted.');
+    }
+
+    private function authorizeTargetUser(Request $request, User $user): void
+    {
+        $actor = $request->user();
+        abort_unless($actor instanceof User, 403);
+
+        abort_unless(
+            $user->role?->slug !== 'super-admin' || $actor->role?->slug === 'super-admin',
+            403,
+        );
+    }
+
+    private function ensureRoleIsAssignable(Request $request, int $roleId): void
+    {
+        $role = Role::query()->findOrFail($roleId);
+
+        if ($role->slug === 'super-admin' && $request->user()?->role?->slug !== 'super-admin') {
+            throw ValidationException::withMessages([
+                'role_id' => 'Only a Super Admin can assign the Super Admin role.',
+            ]);
+        }
     }
 }
