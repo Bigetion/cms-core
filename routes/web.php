@@ -32,6 +32,18 @@ use Illuminate\Support\Facades\Route;
 
 if (config('cms.project_profile') === 'desa') {
     Route::get('/', [VillageController::class, 'home'])->name('public.home');
+    Route::get('/profil-desa', [VillageController::class, 'profile'])->name('public.village.profile');
+    Route::get('/potensi-desa', [VillageController::class, 'potential'])->name('public.village.potential');
+    Route::get('/data-publik', [VillageController::class, 'information'])->name('public.village.information');
+    Route::get('/data-publik/{slug}', [VillageController::class, 'informationDetail'])->name('public.village.information.show');
+    Route::middleware('module:site_content')->group(function (): void {
+        Route::get('/layanan', [VillageController::class, 'services'])->name('public.village.services');
+        Route::get('/layanan/{slug}', [VillageController::class, 'service'])->name('public.village.services.show');
+        Route::get('/pengumuman', [VillageController::class, 'announcements'])->name('public.village.announcements');
+        Route::get('/pengumuman/{slug}', [VillageController::class, 'announcement'])->name('public.village.announcements.show');
+        Route::get('/pemerintahan', [VillageController::class, 'governance'])->name('public.village.governance');
+        Route::get('/galeri', [VillageController::class, 'gallery'])->name('public.village.gallery');
+    });
 } else {
     Route::get('/', [FrontendPageController::class, 'home'])->name('public.home');
 }
@@ -51,15 +63,17 @@ Route::get('/kontak', [ContactController::class, 'create'])->name('public.contac
 Route::post('/kontak', [ContactController::class, 'store'])
     ->middleware('throttle:3,1')
     ->name('public.contact.store');
-Route::middleware('module:site_content')->group(function (): void {
-    Route::get('/layanan', [PublicSiteContentController::class, 'services'])->name('public.services');
-    Route::get('/layanan/{slug}', [PublicSiteContentController::class, 'showService'])->name('public.services.show');
-    Route::get('/tim', [PublicSiteContentController::class, 'team'])->name('public.team');
-    Route::get('/testimoni', [PublicSiteContentController::class, 'testimonials'])->name('public.testimonials');
-    Route::get('/pengumuman', [PublicSiteContentController::class, 'announcements'])->name('public.announcements');
-    Route::get('/pengumuman/{slug}', [PublicSiteContentController::class, 'showAnnouncement'])->name('public.announcements.show');
-    Route::get('/galeri', [PublicSiteContentController::class, 'gallery'])->name('public.gallery');
-});
+if (config('cms.project_profile') !== 'desa') {
+    Route::middleware('module:site_content')->group(function (): void {
+        Route::get('/layanan', [PublicSiteContentController::class, 'services'])->name('public.services');
+        Route::get('/layanan/{slug}', [PublicSiteContentController::class, 'showService'])->name('public.services.show');
+        Route::get('/tim', [PublicSiteContentController::class, 'team'])->name('public.team');
+        Route::get('/testimoni', [PublicSiteContentController::class, 'testimonials'])->name('public.testimonials');
+        Route::get('/pengumuman', [PublicSiteContentController::class, 'announcements'])->name('public.announcements');
+        Route::get('/pengumuman/{slug}', [PublicSiteContentController::class, 'showAnnouncement'])->name('public.announcements.show');
+        Route::get('/galeri', [PublicSiteContentController::class, 'gallery'])->name('public.gallery');
+    });
+}
 
 Route::get('/login', LoginController::class)->name('login');
 Route::post('/login', LoginController::class);
