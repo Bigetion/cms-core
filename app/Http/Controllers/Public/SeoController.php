@@ -18,7 +18,8 @@ class SeoController extends Controller
             ? Page::query()->published()->where('slug', $homepageSlug)->first(['robots_index', 'updated_at'])
             : null;
         $urls = [];
-        $homepageIsIndexable = $homepage?->robots_index ?? false;
+        $homepageIsIndexable = $homepage?->robots_index
+            ?? ($homepageSlug === 'home' && config('cms.project_profile') === 'drinking_water');
 
         if ($indexingEnabled && $homepageIsIndexable) {
             $urls[] = [

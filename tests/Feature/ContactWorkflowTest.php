@@ -113,7 +113,7 @@ class ContactWorkflowTest extends TestCase
             'email' => 'visitor@example.test',
             'phone' => '+62 812 1234 5678',
             'subject' => 'General inquiry',
-            'message' => 'I would like to discuss a security camera setup.',
+            'message' => 'I would like to discuss your products.',
             ...$overrides,
         ];
     }

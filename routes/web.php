@@ -21,6 +21,7 @@ use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Frontend\PageController as FrontendPageController;
 use App\Http\Controllers\Public\BlogController;
 use App\Http\Controllers\Public\ContactController;
+use App\Http\Controllers\Public\NarmadaController;
 use App\Http\Controllers\Public\PostCommentController;
 use App\Http\Controllers\Public\SeoController;
 use App\Http\Controllers\Public\SiteContentController as PublicSiteContentController;
@@ -28,7 +29,13 @@ use App\Http\Middleware\RecordAdminActivity;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [FrontendPageController::class, 'home'])->name('public.home');
+if (config('cms.project_profile') === 'drinking_water') {
+    Route::get('/', [NarmadaController::class, 'home'])->name('public.home');
+    Route::get('/tentang', [NarmadaController::class, 'about'])->name('public.about');
+    Route::get('/produk', [NarmadaController::class, 'products'])->name('public.products');
+} else {
+    Route::get('/', [FrontendPageController::class, 'home'])->name('public.home');
+}
 
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('public.sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('public.robots');
@@ -41,10 +48,19 @@ Route::middleware('module:posts')->group(function (): void {
     Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('public.blog.show');
 });
 
-Route::get('/kontak', [ContactController::class, 'create'])->name('public.contact.create');
-Route::post('/kontak', [ContactController::class, 'store'])
-    ->middleware('throttle:3,1')
-    ->name('public.contact.store');
+if (config('cms.project_profile') === 'drinking_water') {
+    Route::get('/kontak-kami', [ContactController::class, 'create'])->name('public.contact.create');
+    Route::post('/kontak-kami', [ContactController::class, 'store'])
+        ->middleware('throttle:3,1')
+        ->name('public.contact.store');
+    Route::redirect('/kontak', '/kontak-kami', 301)->name('public.contact.legacy');
+} else {
+    Route::get('/kontak', [ContactController::class, 'create'])->name('public.contact.create');
+    Route::post('/kontak', [ContactController::class, 'store'])
+        ->middleware('throttle:3,1')
+        ->name('public.contact.store');
+}
+
 Route::middleware('module:site_content')->group(function (): void {
     Route::get('/layanan', [PublicSiteContentController::class, 'services'])->name('public.services');
     Route::get('/layanan/{slug}', [PublicSiteContentController::class, 'showService'])->name('public.services.show');
@@ -52,7 +68,11 @@ Route::middleware('module:site_content')->group(function (): void {
     Route::get('/testimoni', [PublicSiteContentController::class, 'testimonials'])->name('public.testimonials');
     Route::get('/pengumuman', [PublicSiteContentController::class, 'announcements'])->name('public.announcements');
     Route::get('/pengumuman/{slug}', [PublicSiteContentController::class, 'showAnnouncement'])->name('public.announcements.show');
-    Route::get('/galeri', [PublicSiteContentController::class, 'gallery'])->name('public.gallery');
+    if (config('cms.project_profile') === 'drinking_water') {
+        Route::get('/galeri', [NarmadaController::class, 'gallery'])->name('public.gallery');
+    } else {
+        Route::get('/galeri', [PublicSiteContentController::class, 'gallery'])->name('public.gallery');
+    }
 });
 
 Route::get('/login', LoginController::class)->name('login');

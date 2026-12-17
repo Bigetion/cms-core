@@ -13,4 +13,9 @@ class BaselineTest extends TestCase
     {
         $this->get('/')->assertNotFound();
     }
+
+    public function test_blank_profile_does_not_register_drinking_water_pages(): void
+    {
+        $this->get('/produk')->assertNotFound();
+    }
 }
