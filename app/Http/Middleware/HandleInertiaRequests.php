@@ -100,6 +100,10 @@ class HandleInertiaRequests extends Middleware
         $module = match (true) {
             $scheme !== null => null,
             is_string($path) && ($path === '/blog' || str_starts_with($path, '/blog/')) => 'posts',
+            is_string($path) && config('cms.project_profile') === 'company_profile' && (
+                $path === '/proyek'
+                || str_starts_with($path, '/proyek/')
+            ) => 'site_content',
             is_string($path) && (
                 in_array($path, ['/layanan', '/tim', '/testimoni', '/pengumuman', '/galeri'], true)
                 || str_starts_with($path, '/layanan/')

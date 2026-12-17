@@ -32,6 +32,15 @@ use Illuminate\Support\Facades\Route;
 
 if (config('cms.project_profile') === 'company_profile') {
     Route::get('/', [CompanyProfileController::class, 'home'])->name('public.home');
+    Route::get('/tentang', [CompanyProfileController::class, 'about'])->name('public.company.about');
+    Route::middleware('module:site_content')->group(function (): void {
+        Route::get('/layanan', [CompanyProfileController::class, 'services'])->name('public.company.services');
+        Route::get('/layanan/{slug}', [CompanyProfileController::class, 'service'])->name('public.company.services.show');
+        Route::get('/proyek', [CompanyProfileController::class, 'projects'])->name('public.company.projects');
+        Route::get('/proyek/{slug}', [CompanyProfileController::class, 'project'])->name('public.company.projects.show');
+        Route::get('/tim', [CompanyProfileController::class, 'team'])->name('public.company.team');
+        Route::get('/testimoni', [CompanyProfileController::class, 'testimonials'])->name('public.company.testimonials');
+    });
 } else {
     Route::get('/', [FrontendPageController::class, 'home'])->name('public.home');
 }
@@ -51,15 +60,17 @@ Route::get('/kontak', [ContactController::class, 'create'])->name('public.contac
 Route::post('/kontak', [ContactController::class, 'store'])
     ->middleware('throttle:3,1')
     ->name('public.contact.store');
-Route::middleware('module:site_content')->group(function (): void {
-    Route::get('/layanan', [PublicSiteContentController::class, 'services'])->name('public.services');
-    Route::get('/layanan/{slug}', [PublicSiteContentController::class, 'showService'])->name('public.services.show');
-    Route::get('/tim', [PublicSiteContentController::class, 'team'])->name('public.team');
-    Route::get('/testimoni', [PublicSiteContentController::class, 'testimonials'])->name('public.testimonials');
-    Route::get('/pengumuman', [PublicSiteContentController::class, 'announcements'])->name('public.announcements');
-    Route::get('/pengumuman/{slug}', [PublicSiteContentController::class, 'showAnnouncement'])->name('public.announcements.show');
-    Route::get('/galeri', [PublicSiteContentController::class, 'gallery'])->name('public.gallery');
-});
+if (config('cms.project_profile') !== 'company_profile') {
+    Route::middleware('module:site_content')->group(function (): void {
+        Route::get('/layanan', [PublicSiteContentController::class, 'services'])->name('public.services');
+        Route::get('/layanan/{slug}', [PublicSiteContentController::class, 'showService'])->name('public.services.show');
+        Route::get('/tim', [PublicSiteContentController::class, 'team'])->name('public.team');
+        Route::get('/testimoni', [PublicSiteContentController::class, 'testimonials'])->name('public.testimonials');
+        Route::get('/pengumuman', [PublicSiteContentController::class, 'announcements'])->name('public.announcements');
+        Route::get('/pengumuman/{slug}', [PublicSiteContentController::class, 'showAnnouncement'])->name('public.announcements.show');
+        Route::get('/galeri', [PublicSiteContentController::class, 'gallery'])->name('public.gallery');
+    });
+}
 
 Route::get('/login', LoginController::class)->name('login');
 Route::post('/login', LoginController::class);
