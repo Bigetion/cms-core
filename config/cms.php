@@ -1,5 +1,7 @@
 <?php
 
+use Database\Seeders\BlogProfileSeeder;
+
 return [
     'admin' => [
         'name' => env('CMS_ADMIN_NAME', 'CoreCMS Administrator'),
@@ -9,6 +11,7 @@ return [
     'project_profile' => env('CMS_PROJECT_PROFILE', 'blank'),
     'project_seeders' => [
         'blank' => null,
+        'blog' => BlogProfileSeeder::class,
     ],
     'modules' => [
         'posts' => env('CMS_MODULE_POSTS', false),
